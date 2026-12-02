@@ -476,6 +476,11 @@ check("English: the files, no keyboard for the prompt", "LANG=en_US.UTF-8" in sc
 app.set_language(writer, "/dev/sda1", "fr")
 check("without a request nothing beside it", "LANG=fr_FR.UTF-8" in scripts[1] and ".plinius-crypt" not in scripts[1])
 check("the message names what is missing", "init_boot_b, userdata" in app.backup_first(["init_boot_b", "userdata"]))
+check("a backup is the way back for any system inside but Plinius, and for one not known yet",
+      not app.backup_needed(types.SimpleNamespace(layout={"phone": {"kind": "plinius", "name": "Plinius"}}))
+      and all(app.backup_needed(types.SimpleNamespace(layout={"phone": {"kind": k}}))
+              for k in ("android", "ubuntu", "linux", "unknown"))
+      and app.backup_needed(types.SimpleNamespace(layout=None)) and app.backup_needed(types.SimpleNamespace()))
 shutil.rmtree(store)
 
 # The guided installation: choices on the card, sizes, the download and the order of the boot entries
@@ -1105,7 +1110,7 @@ if zstandard:
     except ValueError:
         check("only reading and writing", True)
 
-# The image of the guided installation (ImageSource): fetched from the start, not over a metered line
+# The image of the guided installation (ImageSource): named from the start, downloaded only on a click
 class Listener:
     def __init__(self):
         self.changes = self.progress = 0
@@ -1126,7 +1131,7 @@ def sync(work, done):
     done(result, error)
 
 
-real = (app.in_thread, app.download_image, app.metered, app.SystemImage, app.alert)
+real = (app.in_thread, app.download_image, app.SystemImage, app.alert)
 app.in_thread = sync
 downloads, checked = [], []
 app.download_image = lambda job, info: downloads.append(info["name"]) or os.path.join(app.IMAGES, info["name"])
@@ -1151,34 +1156,20 @@ app.SystemImage = FakeSystemImage
 real_card_problem, app.card_image_problem = app.card_image_problem, lambda image: ""
 offer = {"version": "2026.11.25", "name": "plinius-arch-25112026.img.zst", "size": 7, "sha256": "0" * 64,
          "url": "https://plinius.cais.de/images/plinius-arch-25112026.img.zst"}
-app.metered = lambda: True
 source, listener = app.ImageSource(None), Listener()
 source.listeners["page"] = listener
 source.show_offer(offer, None)
-check("at the start the newest image is only named", not downloads and not source.looking
-      and listener.changes == 1 and source.title() == "Plinius 2026.11.25")
-source.want()
-check("over a metered line the download waits for a click, also after deciding", not downloads)
-app.metered = lambda: False
-source = app.ImageSource(None)
-source.listeners["page"] = listener
-source.show_offer(offer, None)
-check("nothing is downloaded before the user decides", not downloads and not source.image)
-source.want()
-check("deciding downloads the newest image, then checks it", downloads == [offer["name"]]
+check("at the start the newest image is only named, nothing is downloaded", not downloads and not source.looking
+      and listener.changes == 1 and source.title() == "Plinius 2026.11.25" and not source.image and not source.job)
+source.start_download()
+check("a click downloads the newest image, then checks it", downloads == [offer["name"]]
       and checked == [os.path.join(app.IMAGES, offer["name"])] and source.image and not source.job)
-source.want()
-check("a second decision downloads nothing again", downloads == [offer["name"]])
-early = app.ImageSource(None)
-early.want()
-early.show_offer(offer, None)
-check("deciding before the newest image is known downloads it once it is", downloads == [offer["name"]] * 2)
 os.makedirs(app.IMAGES, exist_ok=True)
 with open(os.path.join(app.IMAGES, offer["name"]), "wb") as f:
     f.write(b"x" * offer["size"])
 here_already = app.ImageSource(None)
 here_already.show_offer(offer, None)
-check("an image downloaded before is checked without asking", downloads == [offer["name"]] * 3
+check("an image downloaded before is checked without asking", downloads == [offer["name"]] * 2
       and here_already.image)
 os.remove(os.path.join(app.IMAGES, offer["name"]))
 check("the image from the server is named by its version", source.title() == "Plinius 2026.11.25")
@@ -1201,8 +1192,8 @@ check("a running download is not paused", not paused.paused())
 paused.pause()
 check("pausing stops the running download", stopped == [True])
 paused.job = None
-paused.want()
-check("deciding goes on with a paused download", downloads[-1] == offer["name"] and paused.image)
+paused.start_download()
+check("resuming goes on with a paused download", downloads[-1] == offer["name"] and paused.image)
 os.remove(os.path.join(app.IMAGES, offer["name"]) + ".part")
 
 
@@ -1217,7 +1208,7 @@ source.offer = offer
 source.start_download()
 check("a download that fails says why and can start again", source.download_error == "connection lost"
       and not source.job and not source.image)
-app.in_thread, app.download_image, app.metered, app.SystemImage, app.alert = real
+app.in_thread, app.download_image, app.SystemImage, app.alert = real
 app.card_image_problem = real_card_problem
 
 # The details of an operation: each new step once, with the time
@@ -1691,6 +1682,36 @@ if app.Gdk.Display.get_default() is not None and os.environ.get("GDK_BACKEND") =
     check("the card read: the download once, under its own step",
           "Download Plinius" in groups() and "Download" not in groups() and len(download_rows()) == 1
           and install.download_row is download_rows()[0])
+    # Nothing is downloaded by itself: while the phone is checked, the download waits for a click, or a file
+    offered = app.ImageSource(None)
+    offered.show_offer(offer, None)
+    win.images, fresh.layout = offered, None
+    checking = app.InstallPage(win, fresh)
+    checking.start()
+    labels = {w.get_label() for w in widgets(checking) if isinstance(w, app.Gtk.Button)}
+    titles = {w.get_title() for w in widgets(checking) if isinstance(w, app.Adw.PreferencesRow)}
+    check("checking the phone downloads nothing; the download and a file of one's own are offered meanwhile",
+          not offered.job and not offered.image and "Download" in labels and "Choose an image file…" in titles)
+    offered.listeners.pop(checking)
+    reading.clear()
+    fresh.layout = dict(phone.layout)
+    # Inside the phone: with Plinius there the switch is enough, with Volla OS its backup comes first
+    real_problem, app.phone_install_problem = app.phone_install_problem, lambda *a: ""
+    win.backups, install.target = [], "phone"
+    install.source.image = types.SimpleNamespace(size=1, first_start=True)
+    for kind, name, needed in (("plinius", "Arch Linux ARM", False), ("android", "Volla OS", True)):
+        fresh.layout = dict(phone.layout, phone={"kind": kind, "name": name})
+        prefs = install.new_prefs()
+        install.add_phone_plan(prefs)
+        install.update_install()
+        before = install.go_button.get_sensitive()
+        find(prefs, app.Adw.SwitchRow, "I have copied what I still need").set_active(True)
+        shown = {w.get_title() for w in widgets(prefs) if isinstance(w, app.Adw.PreferencesGroup)}
+        check(f"{name} inside: " + ("its backup first, the switch alone is not enough" if needed else
+                                    "no backup asked for, the switch is enough"),
+              not before and install.go_button.get_sensitive() is not needed
+              and (f"Back up {name} first" in shown) is needed)
+    app.phone_install_problem, install.source.image = real_problem, None
     app.in_thread = real_thread
 else:
     print("  skipped: the pages of the way back (no gtk4-broadwayd)")

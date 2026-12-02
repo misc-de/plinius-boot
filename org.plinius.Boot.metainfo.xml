@@ -24,6 +24,11 @@
   <url type="homepage">https://github.com/misc-de/plinius-boot</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.41" date="2026-12-02">
+      <description>
+        <p>Plinius is downloaded only when you click Download; instead you can choose an image file on this computer, also while the phone is checked. With Plinius already inside the phone, installing it there again no longer asks for a backup of it: that backup is no way back to Volla OS, and confirming that you copied what you still need is enough.</p>
+      </description>
+    </release>
     <release version="0.40" date="2026-12-02">
       <description>
         <p>While the phone is checked, the download of Plinius is no longer shown twice once the memory card has been read.</p>

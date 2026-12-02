@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plinius-boot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 08:49+0100\n"
+"POT-Creation-Date: 2026-12-02 11:03+0100\n"
 "PO-Revision-Date: 2026-10-28 11:05+0100\n"
 "Last-Translator: plinius-boot\n"
 "Language-Team: none\n"
@@ -37,9 +37,9 @@ msgstr "Cadena de arranque y firmware"
 msgid "Bootloader, kernel, modem and other firmware."
 msgstr "Bootloader, kernel, módem y otro firmware."
 
-#: plinius-boot:297 plinius-boot:660 plinius-boot:6020 plinius-boot:6587
-#: plinius-boot:6906 plinius-boot:6955 plinius-boot:7476 plinius-boot:7509
-#: plinius-boot:7513 plinius-boot:7539 plinius-boot:8516
+#: plinius-boot:297 plinius-boot:660 plinius-boot:6028 plinius-boot:6595
+#: plinius-boot:6914 plinius-boot:6963 plinius-boot:7484 plinius-boot:7517
+#: plinius-boot:7521 plinius-boot:7547 plinius-boot:8524
 msgid "System"
 msgstr "Sistema"
 
@@ -47,7 +47,7 @@ msgstr "Sistema"
 msgid "The Android system and vendor partitions."
 msgstr "Las particiones del sistema Android y del fabricante (vendor)."
 
-#: plinius-boot:298 plinius-boot:6906 plinius-boot:7476
+#: plinius-boot:298 plinius-boot:6914 plinius-boot:7484
 msgid "User data"
 msgstr "Datos de usuario"
 
@@ -55,8 +55,8 @@ msgstr "Datos de usuario"
 msgid "Your files, apps and settings. Very large and often encrypted."
 msgstr "Tus archivos, aplicaciones y ajustes. Muy grandes y a menudo cifrados."
 
-#: plinius-boot:299 plinius-boot:6914 plinius-boot:6916 plinius-boot:7342
-#: plinius-boot:7514 plinius-boot:7566 plinius-boot:7604 plinius-boot:9053
+#: plinius-boot:299 plinius-boot:6922 plinius-boot:6924 plinius-boot:7350
+#: plinius-boot:7522 plinius-boot:7574 plinius-boot:7612 plinius-boot:9049
 msgid "Memory card"
 msgstr "Tarjeta de memoria"
 
@@ -187,12 +187,12 @@ msgstr "Modo de descarga de MediaTek"
 msgid "Not connected"
 msgstr "No conectado"
 
-#: plinius-boot:646 plinius-boot:6899
+#: plinius-boot:646 plinius-boot:6907
 #, python-brace-format
 msgid "build {number}"
 msgstr "compilación {number}"
 
-#: plinius-boot:650 plinius-boot:6900
+#: plinius-boot:650 plinius-boot:6908
 #, python-brace-format
 msgid "security patch {date}"
 msgstr "parche de seguridad {date}"
@@ -216,8 +216,8 @@ msgstr "Ranura {slot}"
 msgid "Not a regular file"
 msgstr "No es un archivo normal"
 
-#: plinius-boot:912 plinius-boot:6111 plinius-boot:6121 plinius-boot:6138
-#: plinius-boot:6155 plinius-boot:6214 plinius-boot:6379 plinius-boot:7769
+#: plinius-boot:912 plinius-boot:6119 plinius-boot:6129 plinius-boot:6146
+#: plinius-boot:6163 plinius-boot:6222 plinius-boot:6387 plinius-boot:7777
 msgid "Rescue system"
 msgstr "Sistema de rescate"
 
@@ -259,8 +259,8 @@ msgid "Does not work: {error}"
 msgstr "No funciona: {error}"
 
 #: plinius-boot:1332 plinius-boot:4015 plinius-boot:4032 plinius-boot:4138
-#: plinius-boot:4229 plinius-boot:4233 plinius-boot:4328 plinius-boot:4330
-#: plinius-boot:4340 plinius-boot:4995
+#: plinius-boot:4236 plinius-boot:4240 plinius-boot:4336 plinius-boot:4338
+#: plinius-boot:4348 plinius-boot:5003
 msgid "Reading the partition table"
 msgstr "La lectura de la tabla de particiones"
 
@@ -268,11 +268,11 @@ msgstr "La lectura de la tabla de particiones"
 msgid "Could not read the partition list."
 msgstr "No se pudo leer la lista de particiones."
 
-#: plinius-boot:1456 plinius-boot:6497
+#: plinius-boot:1456 plinius-boot:6505
 msgid "The phone was disconnected."
 msgstr "Se ha perdido la conexión con el teléfono."
 
-#: plinius-boot:1632 plinius-boot:9051
+#: plinius-boot:1632 plinius-boot:9047
 msgid "Bootloader"
 msgstr "Bootloader"
 
@@ -382,7 +382,7 @@ msgstr "{name} de la copia de seguridad del {date}"
 msgid "fastboot could not start the rescue system: {error}"
 msgstr "fastboot no pudo arrancar el sistema de rescate: {error}"
 
-#: plinius-boot:2166 plinius-boot:9189
+#: plinius-boot:2166 plinius-boot:9184
 msgid "Confirm on the phone: press Volume up to unlock."
 msgstr "Confirma en el teléfono: pulsa Subir volumen para desbloquear."
 
@@ -405,7 +405,7 @@ msgstr ""
 "teléfono, vuelve a empezar. Si no, reinicia el teléfono en el bootloader y "
 "vuelve a comprobarlo aquí."
 
-#: plinius-boot:2181 plinius-boot:4471 plinius-boot:4663
+#: plinius-boot:2181 plinius-boot:4479 plinius-boot:4671
 msgid "Formatting the data partition…"
 msgstr "Formateando la partición de datos…"
 
@@ -526,7 +526,7 @@ msgstr ""
 "La imagen que se iba a escribir es el sistema de rescate de esta app, no el "
 "original. No se ha escrito nada."
 
-#: plinius-boot:2537 plinius-boot:4469 plinius-boot:5647
+#: plinius-boot:2537 plinius-boot:4477 plinius-boot:5655
 msgid "Restarting into the bootloader…"
 msgstr "Reiniciando en el bootloader…"
 
@@ -547,12 +547,12 @@ msgstr ""
 "El teléfono en el bootloader no está en el estado esperado (ranura {slot}, "
 "partición {name}). No se escribió nada."
 
-#: plinius-boot:2557 plinius-boot:4469
+#: plinius-boot:2557 plinius-boot:4477
 #, python-brace-format
 msgid "Writing the original {name}…"
 msgstr "Escribiendo el {name} original…"
 
-#: plinius-boot:2566 plinius-boot:4472 plinius-boot:5647
+#: plinius-boot:2566 plinius-boot:4480 plinius-boot:5655
 msgid "Starting the phone…"
 msgstr "Iniciando el teléfono…"
 
@@ -615,7 +615,7 @@ msgstr "el nombre de la partición no es válido o aparece dos veces"
 msgid "the phone sent more data than the partition holds"
 msgstr "el teléfono envió más datos de los que contiene la partición"
 
-#: plinius-boot:2983 plinius-boot:3653 plinius-boot:3673 plinius-boot:4262
+#: plinius-boot:2983 plinius-boot:3653 plinius-boot:3673 plinius-boot:4269
 msgid "the data is incomplete"
 msgstr "los datos están incompletos"
 
@@ -628,7 +628,7 @@ msgstr "la suma de comprobación en el teléfono no coincide"
 msgid "{name}: {size}, saved as {file}"
 msgstr "{name}: {size}, guardado como {file}"
 
-#: plinius-boot:3007 plinius-boot:3053 plinius-boot:4467
+#: plinius-boot:3007 plinius-boot:3053 plinius-boot:4475
 #, python-brace-format
 msgid "Checking {name} ({i} of {n})"
 msgstr "Comprobando {name} ({i} de {n})"
@@ -643,11 +643,11 @@ msgstr "{name}: la suma de comprobación no coincide"
 msgid "{name}: OK"
 msgstr "{name}: correcto"
 
-#: plinius-boot:3036 plinius-boot:6400 plinius-boot:6675 plinius-boot:6676
+#: plinius-boot:3036 plinius-boot:6408 plinius-boot:6683 plinius-boot:6684
 msgid "Reading the partition list…"
 msgstr "Leyendo la lista de particiones…"
 
-#: plinius-boot:3040 plinius-boot:6660
+#: plinius-boot:3040 plinius-boot:6668
 #, python-brace-format
 msgid ""
 "This backup belongs to a {backup}, but the connected phone is a {device}."
@@ -693,7 +693,7 @@ msgstr ""
 "La copia de seguridad de {name} está dañada (la suma de comprobación no "
 "coincide). No se ha escrito nada en esta partición."
 
-#: plinius-boot:3091 plinius-boot:4468
+#: plinius-boot:3091 plinius-boot:4476
 #, python-brace-format
 msgid "Writing {name} ({i} of {n})"
 msgstr "Escribiendo {name} ({i} de {n})"
@@ -703,12 +703,12 @@ msgstr "Escribiendo {name} ({i} de {n})"
 msgid "fastboot could not write {name}."
 msgstr "fastboot no pudo escribir {name}."
 
-#: plinius-boot:3114 plinius-boot:4261
+#: plinius-boot:3114 plinius-boot:4268
 #, python-brace-format
 msgid "Writing {name} failed: {error}"
 msgstr "Error al escribir {name}: {error}"
 
-#: plinius-boot:3116 plinius-boot:4263
+#: plinius-boot:3116 plinius-boot:4270
 #, python-brace-format
 msgid "Verifying {name} on the phone"
 msgstr "Verificando {name} en el teléfono"
@@ -790,13 +790,13 @@ msgstr ""
 "sistema de la partición de datos nunca arrancaría."
 
 #: plinius-boot:3461 plinius-boot:4021 plinius-boot:4070 plinius-boot:4150
-#: plinius-boot:4617 plinius-boot:4784 plinius-boot:4849 plinius-boot:4947
-#: plinius-boot:4951 plinius-boot:5216 plinius-boot:5309 plinius-boot:5352
+#: plinius-boot:4625 plinius-boot:4792 plinius-boot:4857 plinius-boot:4955
+#: plinius-boot:4959 plinius-boot:5224 plinius-boot:5317 plinius-boot:5360
 msgid "The name of a partition is not valid."
 msgstr "El nombre de una partición no es válido."
 
-#: plinius-boot:3499 plinius-boot:3999 plinius-boot:6935 plinius-boot:6967
-#: plinius-boot:6971 plinius-boot:7015 plinius-boot:7306 plinius-boot:7996
+#: plinius-boot:3499 plinius-boot:3999 plinius-boot:6943 plinius-boot:6975
+#: plinius-boot:6979 plinius-boot:7023 plinius-boot:7314 plinius-boot:8004
 #: plinius-boot:9468
 msgid "Unnamed system"
 msgstr "Sistema sin nombre"
@@ -815,7 +815,7 @@ msgstr ""
 msgid "{what} failed: {error}"
 msgstr "{what} ha fallado: {error}"
 
-#: plinius-boot:3533 plinius-boot:3950 plinius-boot:4187 plinius-boot:4453
+#: plinius-boot:3533 plinius-boot:3950 plinius-boot:4194 plinius-boot:4461
 msgid "This only works in the rescue system. Nothing was changed."
 msgstr "Esto solo funciona en el sistema de rescate. No se ha cambiado nada."
 
@@ -840,7 +840,7 @@ msgstr ""
 "El sistema de archivos de la partición {number} tiene errores (e2fsck "
 "{code})."
 
-#: plinius-boot:3566 plinius-boot:4292 plinius-boot:4297
+#: plinius-boot:3566 plinius-boot:4299 plinius-boot:4304
 msgid "Resizing the file system"
 msgstr "El cambio de tamaño del sistema de archivos"
 
@@ -870,16 +870,16 @@ msgid ""
 msgstr ""
 "La partición {source} no se puede reducir y no cabe en la partición {target}."
 
-#: plinius-boot:3622 plinius-boot:5383
+#: plinius-boot:3622 plinius-boot:5391
 msgid "The memory card has no partition with boot entries."
 msgstr ""
 "La tarjeta de memoria no tiene ninguna partición con entradas de arranque."
 
-#: plinius-boot:3627 plinius-boot:3634 plinius-boot:5426
+#: plinius-boot:3627 plinius-boot:3634 plinius-boot:5434
 msgid "The name of a boot entry is not valid."
 msgstr "El nombre de una entrada de arranque no es válido."
 
-#: plinius-boot:3636 plinius-boot:5412 plinius-boot:5545 plinius-boot:5640
+#: plinius-boot:3636 plinius-boot:5420 plinius-boot:5553 plinius-boot:5648
 msgid "Writing the boot entries"
 msgstr "La escritura de las entradas de arranque"
 
@@ -963,28 +963,28 @@ msgstr "El sistema antiguo está guardado en {dir}."
 msgid "Writing the image to partition {number}"
 msgstr "Escribiendo la imagen en la partición {number}"
 
-#: plinius-boot:3861 plinius-boot:5574 plinius-boot:5588 plinius-boot:5628
-#: plinius-boot:5631
+#: plinius-boot:3861 plinius-boot:5582 plinius-boot:5596 plinius-boot:5636
+#: plinius-boot:5639
 msgid "Fitting the file system to the partition"
 msgstr "Ajustando el sistema de archivos a la partición"
 
-#: plinius-boot:3864 plinius-boot:4274 plinius-boot:4305 plinius-boot:5016
-#: plinius-boot:5613 plinius-boot:5639
+#: plinius-boot:3864 plinius-boot:4281 plinius-boot:4312 plinius-boot:5024
+#: plinius-boot:5621 plinius-boot:5647
 msgid "Copying the drivers of Volla OS"
 msgstr "Copiando los controladores de Volla OS"
 
-#: plinius-boot:3867 plinius-boot:4131 plinius-boot:5340
+#: plinius-boot:3867 plinius-boot:4131 plinius-boot:5348
 #, python-brace-format
 msgid "Emptying partition {number}"
 msgstr "Vaciando la partición {number}"
 
-#: plinius-boot:3870 plinius-boot:4133 plinius-boot:4618 plinius-boot:5341
-#: plinius-boot:5563 plinius-boot:5564 plinius-boot:5566 plinius-boot:5591
-#: plinius-boot:5592 plinius-boot:5627 plinius-boot:5633
+#: plinius-boot:3870 plinius-boot:4133 plinius-boot:4626 plinius-boot:5349
+#: plinius-boot:5571 plinius-boot:5572 plinius-boot:5574 plinius-boot:5599
+#: plinius-boot:5600 plinius-boot:5635 plinius-boot:5641
 msgid "Emptying the data partition"
 msgstr "El vaciado de la partición de datos"
 
-#: plinius-boot:3895 plinius-boot:3938 plinius-boot:4073 plinius-boot:4550
+#: plinius-boot:3895 plinius-boot:3938 plinius-boot:4073 plinius-boot:4558
 msgid "Nothing was changed."
 msgstr "No se ha cambiado nada."
 
@@ -999,7 +999,7 @@ msgstr ""
 "La tarjeta de memoria ha cambiado desde que empezó este intercambio. No se "
 "ha cambiado nada."
 
-#: plinius-boot:3994 plinius-boot:4537
+#: plinius-boot:3994 plinius-boot:4545
 msgid ""
 "A new system needs a kernel from an existing system on the memory card, and "
 "there is none."
@@ -1027,7 +1027,7 @@ msgid "Partition {number} holds {used}, so it cannot become that small."
 msgstr ""
 "La partición {number} contiene {used}, así que no se puede reducir tanto."
 
-#: plinius-boot:4077 plinius-boot:5220 plinius-boot:5311
+#: plinius-boot:4077 plinius-boot:5228 plinius-boot:5319
 msgid ""
 "The partition table of the memory card looks different than expected. "
 "Nothing was changed."
@@ -1035,7 +1035,7 @@ msgstr ""
 "La tabla de particiones de la tarjeta de memoria es distinta de lo esperado. "
 "No se ha cambiado nada."
 
-#: plinius-boot:4081 plinius-boot:6945 plinius-boot:7460 plinius-boot:7541
+#: plinius-boot:4081 plinius-boot:6953 plinius-boot:7468 plinius-boot:7549
 #, python-brace-format
 msgid "Partition {number}"
 msgstr "Partición {number}"
@@ -1045,13 +1045,13 @@ msgid "Making the file system smaller"
 msgstr "Reduciendo el sistema de archivos"
 
 #: plinius-boot:4094 plinius-boot:4098 plinius-boot:4127 plinius-boot:4128
-#: plinius-boot:4580 plinius-boot:4603 plinius-boot:4640 plinius-boot:4650
-#: plinius-boot:5221 plinius-boot:5229 plinius-boot:5236 plinius-boot:5318
-#: plinius-boot:5625
+#: plinius-boot:4588 plinius-boot:4611 plinius-boot:4648 plinius-boot:4658
+#: plinius-boot:5229 plinius-boot:5237 plinius-boot:5244 plinius-boot:5326
+#: plinius-boot:5633
 msgid "Changing the partition table"
 msgstr "El cambio de la tabla de particiones"
 
-#: plinius-boot:4105 plinius-boot:5232 plinius-boot:5321
+#: plinius-boot:4105 plinius-boot:5240 plinius-boot:5329
 msgid ""
 "The partition table does not show what was written. Restart the rescue "
 "system and check."
@@ -1069,18 +1069,18 @@ msgstr ""
 msgid "The partition table of the memory card is full."
 msgstr "La tabla de particiones de la tarjeta de memoria está llena."
 
-#: plinius-boot:4181
+#: plinius-boot:4188
 #, python-brace-format
 msgid "Back up {names} first: that is the way back. Nothing was changed."
 msgstr ""
 "Primero haz una copia de seguridad de {names}: es el camino de vuelta. No se "
 "ha cambiado nada."
 
-#: plinius-boot:4189 plinius-boot:4455 plinius-boot:4530
+#: plinius-boot:4196 plinius-boot:4463 plinius-boot:4538
 msgid "This is only made for the Volla Phone Plinius."
 msgstr "Esto solo está pensado para el Volla Phone Plinius."
 
-#: plinius-boot:4192 plinius-boot:4411 plinius-boot:4457
+#: plinius-boot:4199 plinius-boot:4419 plinius-boot:4465
 msgid ""
 "The app must know which partition holds the rescue system. Start the rescue "
 "system from the bootloader with this app."
@@ -1088,50 +1088,50 @@ msgstr ""
 "La aplicación debe saber qué partición contiene el sistema de rescate. "
 "Inicia el sistema de rescate desde el bootloader con esta aplicación."
 
-#: plinius-boot:4195
+#: plinius-boot:4202
 #, python-brace-format
 msgid "This image needs {need}, more than the size you chose for the system."
 msgstr ""
 "Esta imagen necesita {need}, más que el tamaño elegido para el sistema."
 
-#: plinius-boot:4264
+#: plinius-boot:4271
 msgid "Verifying"
 msgstr "Comprobación"
 
-#: plinius-boot:4266
+#: plinius-boot:4273
 #, python-brace-format
 msgid "{name} was written, but what is on the phone does not match."
 msgstr "{name} se escribió, pero lo que hay en el teléfono no coincide."
 
-#: plinius-boot:4272 plinius-boot:4287
+#: plinius-boot:4279 plinius-boot:4294
 msgid "Writing the Android image"
 msgstr "Escribiendo la imagen de Android"
 
-#: plinius-boot:4272 plinius-boot:4290 plinius-boot:4308 plinius-boot:4310
-#: plinius-boot:5569 plinius-boot:5601 plinius-boot:5606
+#: plinius-boot:4279 plinius-boot:4297 plinius-boot:4315 plinius-boot:4317
+#: plinius-boot:5577 plinius-boot:5609 plinius-boot:5614
 msgid "Writing the system"
 msgstr "Escribiendo el sistema"
 
-#: plinius-boot:4273 plinius-boot:4299 plinius-boot:4797 plinius-boot:5594
-#: plinius-boot:5635
+#: plinius-boot:4280 plinius-boot:4306 plinius-boot:4805 plinius-boot:5602
+#: plinius-boot:5643
 msgid "Setting the PIN"
 msgstr "La configuración del PIN"
 
-#: plinius-boot:4273 plinius-boot:4302 plinius-boot:4869 plinius-boot:5604
-#: plinius-boot:5610 plinius-boot:5637
+#: plinius-boot:4280 plinius-boot:4309 plinius-boot:4877 plinius-boot:5612
+#: plinius-boot:5618 plinius-boot:5645
 msgid "Setting the language"
 msgstr "Configurando el idioma"
 
-#: plinius-boot:4294
+#: plinius-boot:4301
 msgid "Checking the file system"
 msgstr "Comprobando el sistema de archivos"
 
-#: plinius-boot:4296
+#: plinius-boot:4303
 #, python-brace-format
 msgid "The file system of the system has errors (e2fsck {code})."
 msgstr "El sistema de archivos del sistema tiene errores (e2fsck {code})."
 
-#: plinius-boot:4332
+#: plinius-boot:4340
 #, python-brace-format
 msgid ""
 "The phone's data partition holds {size}, too little for this system. Nothing "
@@ -1140,45 +1140,45 @@ msgstr ""
 "La partición de datos del teléfono tiene {size}, demasiado poco para este "
 "sistema. No se cambió nada."
 
-#: plinius-boot:4342
+#: plinius-boot:4350
 #, python-brace-format
 msgid "{name} does not fit into its partition. Nothing was changed."
 msgstr "{name} no cabe en su partición. No se cambió nada."
 
-#: plinius-boot:4346
+#: plinius-boot:4354
 msgid "Fitting the file system to the size you chose"
 msgstr "Ajustando el sistema de archivos al tamaño elegido"
 
-#: plinius-boot:4347 plinius-boot:4350 plinius-boot:4351
+#: plinius-boot:4355 plinius-boot:4358 plinius-boot:4359
 msgid "Formatting the phone's data partition"
 msgstr "Formateando la partición de datos del teléfono"
 
-#: plinius-boot:4348 plinius-boot:4362
+#: plinius-boot:4356 plinius-boot:4370
 #, python-brace-format
 msgid "Writing {name}"
 msgstr "Escribiendo {name}"
 
-#: plinius-boot:4353
+#: plinius-boot:4361
 msgid "Mounting the phone's data partition"
 msgstr "Montando la partición de datos del teléfono"
 
-#: plinius-boot:4414
+#: plinius-boot:4422
 msgid "This backup was not made of this phone on this computer."
 msgstr "Esta copia de seguridad no se hizo de este teléfono en este ordenador."
 
-#: plinius-boot:4418
+#: plinius-boot:4426
 #, python-brace-format
 msgid "This backup does not hold {names}."
 msgstr "Esta copia de seguridad no contiene {names}."
 
-#: plinius-boot:4423 plinius-boot:5987
+#: plinius-boot:4431 plinius-boot:5995
 #, python-brace-format
 msgid "The phone's {vbmeta} holds no checksum for {name}."
 msgstr ""
 "El {vbmeta} del teléfono no contiene ninguna suma de comprobación para "
 "{name}."
 
-#: plinius-boot:4426 plinius-boot:4430
+#: plinius-boot:4434 plinius-boot:4438
 #, python-brace-format
 msgid ""
 "The {name} in this backup is not the one of Volla OS that the phone expects."
@@ -1186,11 +1186,11 @@ msgstr ""
 "La {name} de esta copia de seguridad no es la de Volla OS que espera el "
 "teléfono."
 
-#: plinius-boot:4528
+#: plinius-boot:4536
 msgid "The partition userdata was not found on this phone."
 msgstr "No se encontró la partición userdata en este teléfono."
 
-#: plinius-boot:4532
+#: plinius-boot:4540
 msgid ""
 "The app must know the original of the rescue partition, so that it can "
 "format userdata afterwards. Start the rescue system from the bootloader with "
@@ -1200,16 +1200,16 @@ msgstr ""
 "formatear userdata después. Arranca el sistema de rescate desde el "
 "bootloader con esta aplicación."
 
-#: plinius-boot:4535
+#: plinius-boot:4543
 msgid "The partition table of the phone is full."
 msgstr "La tabla de particiones del teléfono está llena."
 
-#: plinius-boot:4539
+#: plinius-boot:4547
 #, python-brace-format
 msgid "That leaves less than {size} for Volla OS."
 msgstr "Eso deja menos de {size} para Volla OS."
 
-#: plinius-boot:4558 plinius-boot:4583 plinius-boot:4630
+#: plinius-boot:4566 plinius-boot:4591 plinius-boot:4638
 msgid ""
 "The partition table of the phone looks different than expected. Nothing was "
 "changed."
@@ -1217,15 +1217,15 @@ msgstr ""
 "La tabla de particiones del teléfono es distinta de lo esperado. No se ha "
 "cambiado nada."
 
-#: plinius-boot:4561 plinius-boot:4563 plinius-boot:4564
+#: plinius-boot:4569 plinius-boot:4571 plinius-boot:4572
 msgid "Saving the partition table"
 msgstr "El guardado de la tabla de particiones"
 
-#: plinius-boot:4569 plinius-boot:4578
+#: plinius-boot:4577 plinius-boot:4586
 msgid "The partition table could not be saved. Nothing was changed."
 msgstr "No se pudo guardar la tabla de particiones. No se ha cambiado nada."
 
-#: plinius-boot:4612
+#: plinius-boot:4620
 msgid ""
 "The partition table does not show what was written. Put it back under Copies "
 "on this PC."
@@ -1233,29 +1233,29 @@ msgstr ""
 "La tabla de particiones no muestra lo que se escribió. Restáurala en «Copias "
 "en este PC»."
 
-#: plinius-boot:4613
+#: plinius-boot:4621
 msgid "Emptying the new partitions"
 msgstr "Vaciando las particiones nuevas"
 
-#: plinius-boot:4635
+#: plinius-boot:4643
 msgid ""
 "The copy of the partition table on this PC is damaged. Nothing was changed."
 msgstr ""
 "La copia de la tabla de particiones en este PC está dañada. No se ha "
 "cambiado nada."
 
-#: plinius-boot:4636
+#: plinius-boot:4644
 msgid "Changing the boot entries"
 msgstr "Cambiando las entradas de arranque"
 
-#: plinius-boot:4646 plinius-boot:4648
+#: plinius-boot:4654 plinius-boot:4656
 msgid ""
 "The partition table could not be sent to the phone. Nothing was changed."
 msgstr ""
 "No se pudo enviar la tabla de particiones al teléfono. No se ha cambiado "
 "nada."
 
-#: plinius-boot:4666
+#: plinius-boot:4674
 #, python-brace-format
 msgid ""
 "The data partition could not be formatted: {error}\n"
@@ -1265,35 +1265,35 @@ msgstr ""
 "Ejecuta «fastboot -w» en el bootloader; si no, Volla OS se reiniciará una y "
 "otra vez."
 
-#: plinius-boot:4680
+#: plinius-boot:4688
 msgid ""
 "The memory card has changed since this copy was made. Nothing was changed."
 msgstr ""
 "La tarjeta de memoria ha cambiado desde que se hizo esta copia. No se ha "
 "cambiado nada."
 
-#: plinius-boot:4772
+#: plinius-boot:4780
 msgid "The PIN needs 4 to 12 digits."
 msgstr "El PIN necesita de 4 a 12 dígitos."
 
-#: plinius-boot:4774
+#: plinius-boot:4782
 msgid "The two PINs are not the same."
 msgstr "Los dos PIN no coinciden."
 
-#: plinius-boot:4782
+#: plinius-boot:4790
 msgid "The PIN could not be prepared."
 msgstr "No se pudo preparar el PIN."
 
-#: plinius-boot:4847
+#: plinius-boot:4855
 msgid "That language is not offered."
 msgstr "Ese idioma no está disponible."
 
-#: plinius-boot:4975
+#: plinius-boot:4983
 #, python-brace-format
 msgid "{path} could not be read."
 msgstr "No se pudo leer {path}."
 
-#: plinius-boot:5000
+#: plinius-boot:5008
 msgid ""
 "The partitions of Volla OS (super) could not be read, so vendor and "
 "vendor_dlkm were not copied. Plinius takes them from Volla OS's partitions "
@@ -1303,7 +1303,7 @@ msgstr ""
 "vendor_dlkm no se copiaron. Plinius las toma de las particiones de Volla OS "
 "al arrancar."
 
-#: plinius-boot:5011
+#: plinius-boot:5019
 #, python-brace-format
 msgid ""
 "{name} was not found among the partitions of Volla OS on this phone. Some of "
@@ -1312,7 +1312,7 @@ msgstr ""
 "{name} no se encontró entre las particiones de Volla OS en este teléfono. "
 "Puede que parte del hardware no funcione."
 
-#: plinius-boot:5018
+#: plinius-boot:5026
 #, python-brace-format
 msgid ""
 "vendor and vendor_dlkm could not be copied ({error}). Plinius takes them "
@@ -1321,7 +1321,7 @@ msgstr ""
 "No se pudieron copiar vendor y vendor_dlkm ({error}). Plinius las toma de "
 "las particiones de Volla OS al arrancar."
 
-#: plinius-boot:5025
+#: plinius-boot:5033
 msgid ""
 "Volla OS on this phone has not finished an update, so its drivers may be "
 "copied as they were before it. If some of the hardware does not work: bring "
@@ -1334,7 +1334,7 @@ msgstr ""
 "iniciarlo una vez hasta que termine la actualización e instalar Plinius de "
 "nuevo."
 
-#: plinius-boot:5029
+#: plinius-boot:5037
 msgid ""
 "Volla OS has not finished an update, but its drivers are the ones Plinius "
 "was tested with."
@@ -1342,7 +1342,7 @@ msgstr ""
 "Volla OS no ha terminado una actualización, pero sus controladores son los "
 "que se probaron con Plinius."
 
-#: plinius-boot:5031
+#: plinius-boot:5039
 #, python-brace-format
 msgid ""
 "{name} of Volla OS on this phone is not the one Plinius was tested with. It "
@@ -1355,35 +1355,35 @@ msgstr ""
 "OS desde la copia de seguridad, actualizarlo a su versión más reciente e "
 "instalar Plinius de nuevo."
 
-#: plinius-boot:5048 plinius-boot:5056
+#: plinius-boot:5056 plinius-boot:5064
 msgid "The download server sent something unexpected."
 msgstr "El servidor de descargas envió algo inesperado."
 
-#: plinius-boot:5075
+#: plinius-boot:5083
 msgid "Checking the image that was downloaded earlier"
 msgstr "Comprobando la imagen descargada antes"
 
-#: plinius-boot:5084
+#: plinius-boot:5092
 msgid "Checking what was downloaded so far"
 msgstr "Comprobando lo descargado hasta ahora"
 
-#: plinius-boot:5093 plinius-boot:8849
+#: plinius-boot:5101 plinius-boot:8842
 msgid "Downloading Plinius"
 msgstr "Descargando Plinius"
 
-#: plinius-boot:5099
+#: plinius-boot:5107
 msgid "The download is larger than the server said. Nothing was kept."
 msgstr ""
 "La descarga es más grande de lo que dijo el servidor. No se ha guardado nada."
 
-#: plinius-boot:5101
+#: plinius-boot:5109
 msgid ""
 "The download stopped before the end. Try again: it goes on where it stopped."
 msgstr ""
 "La descarga se detuvo antes de terminar. Vuelve a intentarlo: continuará "
 "donde se quedó."
 
-#: plinius-boot:5104
+#: plinius-boot:5112
 msgid ""
 "The downloaded image is damaged: its checksum does not match. It was "
 "deleted, try again."
@@ -1391,7 +1391,7 @@ msgstr ""
 "La imagen descargada está dañada: su suma de comprobación no coincide. Se ha "
 "borrado; vuelve a intentarlo."
 
-#: plinius-boot:5157
+#: plinius-boot:5165
 #, python-brace-format
 msgid ""
 "This image does not bring {name}, so it cannot start from the memory card."
@@ -1399,128 +1399,128 @@ msgstr ""
 "Esta imagen no incluye {name}, así que no puede arrancar desde la tarjeta de "
 "memoria."
 
-#: plinius-boot:5254
+#: plinius-boot:5262
 #, python-brace-format
 msgid "{n} GB"
 msgstr "{n} GB"
 
-#: plinius-boot:5297
+#: plinius-boot:5305
 msgid "It holds no partitions."
 msgstr "No tiene particiones."
 
-#: plinius-boot:5298
+#: plinius-boot:5306
 #, python-brace-format
 msgid "It holds {n} partition."
 msgid_plural "It holds {n} partitions."
 msgstr[0] "Tiene {n} partición."
 msgstr[1] "Tiene {n} particiones."
 
-#: plinius-boot:5300
+#: plinius-boot:5308
 #, python-brace-format
 msgid "Systems on it: {names}."
 msgstr "Sistemas en ella: {names}."
 
-#: plinius-boot:5315 plinius-boot:5322 plinius-boot:5339 plinius-boot:5623
+#: plinius-boot:5323 plinius-boot:5330 plinius-boot:5347 plinius-boot:5631
 msgid "Setting up the memory card"
 msgstr "La preparación de la tarjeta de memoria"
 
-#: plinius-boot:5364
+#: plinius-boot:5372
 msgid "Reading the boot entries failed."
 msgstr "No se pudieron leer las entradas de arranque."
 
-#: plinius-boot:5366
+#: plinius-boot:5374
 msgid "Reading the boot entries"
 msgstr "La lectura de las entradas de arranque"
 
-#: plinius-boot:5400
+#: plinius-boot:5408
 msgid "The new boot entry is not on the memory card."
 msgstr "La nueva entrada de arranque no está en la tarjeta de memoria."
 
-#: plinius-boot:5430 plinius-boot:5437 plinius-boot:5640
+#: plinius-boot:5438 plinius-boot:5445 plinius-boot:5648
 msgid "Copying the kernel"
 msgstr "La copia del kernel"
 
-#: plinius-boot:5506
+#: plinius-boot:5514
 msgid "The memory card was set up, but it does not show what was written."
 msgstr "La tarjeta de memoria se preparó, pero no muestra lo que se escribió."
 
-#: plinius-boot:5515
+#: plinius-boot:5523
 msgid "The new place is not on the memory card."
 msgstr "El lugar nuevo no está en la tarjeta de memoria."
 
-#: plinius-boot:5524 plinius-boot:8152 plinius-boot:8214
+#: plinius-boot:5532 plinius-boot:8160 plinius-boot:8222
 msgid "That is not possible"
 msgstr "Eso no es posible"
 
-#: plinius-boot:5587 plinius-boot:5630
+#: plinius-boot:5595 plinius-boot:5638
 msgid "Writing Plinius to the memory card"
 msgstr "Escribiendo Plinius en la tarjeta de memoria"
 
-#: plinius-boot:5714
+#: plinius-boot:5722
 msgid "Connect the phone to this computer with a USB-C cable."
 msgstr "Conecta el teléfono a este ordenador con un cable USB-C."
 
-#: plinius-boot:5715
+#: plinius-boot:5723
 msgid "Turn the phone off completely."
 msgstr "Apaga el teléfono por completo."
 
-#: plinius-boot:5716
+#: plinius-boot:5724
 msgid ""
 "Press and hold Volume down and Power at the same time until a menu appears."
 msgstr ""
 "Mantén pulsados a la vez Bajar volumen y el botón de encendido hasta que "
 "aparezca un menú."
 
-#: plinius-boot:5717
+#: plinius-boot:5725
 msgid "Select “fastboot” with Volume down and confirm with Power."
 msgstr ""
 "Elige «fastboot» con Bajar volumen y confirma con el botón de encendido."
 
-#: plinius-boot:5718
+#: plinius-boot:5726
 msgid "The phone appears here by itself after a few seconds."
 msgstr "El teléfono aparecerá aquí por sí solo al cabo de unos segundos."
 
-#: plinius-boot:5760 plinius-boot:7841
+#: plinius-boot:5768 plinius-boot:7849
 #, python-brace-format
 msgid "{n} partition"
 msgid_plural "{n} partitions"
 msgstr[0] "{n} partición"
 msgstr[1] "{n} particiones"
 
-#: plinius-boot:5779
+#: plinius-boot:5787
 msgid "All"
 msgstr "Todas"
 
-#: plinius-boot:5865
+#: plinius-boot:5873
 msgid "Details"
 msgstr "Detalles"
 
-#: plinius-boot:5867 plinius-boot:6093 plinius-boot:6201 plinius-boot:6299
-#: plinius-boot:6356 plinius-boot:6510 plinius-boot:6524 plinius-boot:6753
-#: plinius-boot:6774 plinius-boot:7091 plinius-boot:7121 plinius-boot:7144
-#: plinius-boot:8057 plinius-boot:8079 plinius-boot:8170 plinius-boot:8226
-#: plinius-boot:8248 plinius-boot:8264 plinius-boot:8538 plinius-boot:9196
+#: plinius-boot:5875 plinius-boot:6101 plinius-boot:6209 plinius-boot:6307
+#: plinius-boot:6364 plinius-boot:6518 plinius-boot:6532 plinius-boot:6761
+#: plinius-boot:6782 plinius-boot:7099 plinius-boot:7129 plinius-boot:7152
+#: plinius-boot:8065 plinius-boot:8087 plinius-boot:8178 plinius-boot:8234
+#: plinius-boot:8256 plinius-boot:8272 plinius-boot:8546 plinius-boot:9191
 #: plinius-boot:9495 plinius-boot:9899
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: plinius-boot:5880
+#: plinius-boot:5888
 msgid "Cancelling…"
 msgstr "Cancelando…"
 
-#: plinius-boot:5915
+#: plinius-boot:5923
 #, python-brace-format
 msgid "{rate}/s, about {left} left"
 msgstr "{rate}/s, tiempo restante: aprox. {left}"
 
-#: plinius-boot:5916
+#: plinius-boot:5924
 #, python-brace-format
 msgid "{n} minute"
 msgid_plural "{n} minutes"
 msgstr[0] "{n} minuto"
 msgstr[1] "{n} minutos"
 
-#: plinius-boot:5989
+#: plinius-boot:5997
 #, python-brace-format
 msgid ""
 "Inside the phone is {system}, not Volla OS, and the app never saw its "
@@ -1533,11 +1533,11 @@ msgstr ""
 "rescate se queda. Escribe el {name} correcto desde un archivo en Avanzado, "
 "Sistema de rescate."
 
-#: plinius-boot:5992 plinius-boot:7183
+#: plinius-boot:6000 plinius-boot:7191
 msgid "the current system"
 msgstr "el sistema actual"
 
-#: plinius-boot:5997
+#: plinius-boot:6005
 #, python-brace-format
 msgid ""
 "Start the rescue system once more, so that the app can read which {name} the "
@@ -1546,43 +1546,43 @@ msgstr ""
 "Inicia el sistema de rescate una vez más para que la aplicación pueda leer "
 "qué {name} espera el teléfono."
 
-#: plinius-boot:6014 plinius-boot:7720 plinius-boot:7778
+#: plinius-boot:6022 plinius-boot:7728 plinius-boot:7786
 msgid "Rescue system and bootloader"
 msgstr "Sistema de rescate y bootloader"
 
-#: plinius-boot:6018 plinius-boot:6588 plinius-boot:6610
+#: plinius-boot:6026 plinius-boot:6596 plinius-boot:6618
 msgid "Phone"
 msgstr "Teléfono"
 
-#: plinius-boot:6020
+#: plinius-boot:6028
 msgid "Model"
 msgstr "Modelo"
 
-#: plinius-boot:6021 plinius-boot:6588
+#: plinius-boot:6029 plinius-boot:6596
 msgid "Serial number"
 msgstr "Número de serie"
 
-#: plinius-boot:6021
+#: plinius-boot:6029
 msgid "Chip"
 msgstr "Chip"
 
-#: plinius-boot:6022
+#: plinius-boot:6030
 msgid "Active slot"
 msgstr "Ranura activa"
 
-#: plinius-boot:6022
+#: plinius-boot:6030
 msgid "Connection"
 msgstr "Conexión"
 
-#: plinius-boot:6039 plinius-boot:6356 plinius-boot:7731
+#: plinius-boot:6047 plinius-boot:6364 plinius-boot:7739
 msgid "Restart"
 msgstr "Reiniciar"
 
-#: plinius-boot:6041 plinius-boot:7734 plinius-boot:9167
+#: plinius-boot:6049 plinius-boot:7742 plinius-boot:9162
 msgid "Unlock the bootloader"
 msgstr "Desbloquear el bootloader"
 
-#: plinius-boot:6042
+#: plinius-boot:6050
 msgid ""
 "The rescue system and restoring need an unlocked bootloader. Unlocking "
 "erases all personal data on the phone: apps, photos, messages and accounts. "
@@ -1595,45 +1595,45 @@ msgstr ""
 "dispositivo, como el IMEI, se conservan. Antes, copia fuera del teléfono "
 "todo lo que aún necesites."
 
-#: plinius-boot:6048
+#: plinius-boot:6056
 msgid "OEM unlocking is turned on: continue with step 5."
 msgstr "El desbloqueo de OEM está activado: continúa con el paso 5."
 
-#: plinius-boot:6049
+#: plinius-boot:6057
 msgid "OEM unlocking is not turned on yet: start with step 1."
 msgstr "El desbloqueo de OEM aún no está activado: empieza por el paso 1."
 
-#: plinius-boot:6055
+#: plinius-boot:6063
 msgid "Unlock bootloader…"
 msgstr "Desbloquear bootloader…"
 
-#: plinius-boot:6079
+#: plinius-boot:6087
 msgid "Unlocking did not finish"
 msgstr "El desbloqueo no ha terminado"
 
-#: plinius-boot:6079 plinius-boot:6084 plinius-boot:6188 plinius-boot:6286
-#: plinius-boot:6335 plinius-boot:7046 plinius-boot:7060 plinius-boot:7974
-#: plinius-boot:8120 plinius-boot:8152 plinius-boot:8214 plinius-boot:8814
+#: plinius-boot:6087 plinius-boot:6092 plinius-boot:6196 plinius-boot:6294
+#: plinius-boot:6343 plinius-boot:7054 plinius-boot:7068 plinius-boot:7982
+#: plinius-boot:8128 plinius-boot:8160 plinius-boot:8222 plinius-boot:8814
 #: plinius-boot:9855 plinius-boot:9958
 msgid "Close"
 msgstr "Cerrar"
 
-#: plinius-boot:6082 plinius-boot:9051
+#: plinius-boot:6090 plinius-boot:9047
 msgid "Bootloader unlocked"
 msgstr "Bootloader desbloqueado"
 
-#: plinius-boot:6083
+#: plinius-boot:6091
 msgid ""
 "The data partition has been formatted. The rescue system can be started now."
 msgstr ""
 "La partición de datos se ha formateado. Ahora se puede iniciar el sistema de "
 "rescate."
 
-#: plinius-boot:6090 plinius-boot:9193
+#: plinius-boot:6098 plinius-boot:9188
 msgid "Unlock the bootloader?"
 msgstr "¿Desbloquear el bootloader?"
 
-#: plinius-boot:6091 plinius-boot:9194
+#: plinius-boot:6099 plinius-boot:9189
 msgid ""
 "This erases all personal data on the phone: apps, photos, messages and "
 "accounts. It cannot be undone. The phone then asks once more; press Volume "
@@ -1643,11 +1643,11 @@ msgstr ""
 "mensajes y cuentas. No se puede deshacer. Después, el teléfono vuelve a "
 "preguntar; pulsa allí Subir volumen para desbloquear."
 
-#: plinius-boot:6093 plinius-boot:9196
+#: plinius-boot:6101 plinius-boot:9191
 msgid "Unlock and erase"
 msgstr "Desbloquear y borrar"
 
-#: plinius-boot:6112
+#: plinius-boot:6120
 msgid ""
 "Runs only in memory. No partition is in use, so all of them can be backed up "
 "and restored. Restart the phone to leave the rescue system."
@@ -1656,16 +1656,16 @@ msgstr ""
 "copiar y restaurar todas. Reinicia el teléfono para salir del sistema de "
 "rescate."
 
-#: plinius-boot:6114 plinius-boot:6806 plinius-boot:8324
+#: plinius-boot:6122 plinius-boot:6814 plinius-boot:8332
 msgid "Restart phone"
 msgstr "Reiniciar el teléfono"
 
-#: plinius-boot:6117 plinius-boot:6141 plinius-boot:6228 plinius-boot:7744
-#: plinius-boot:7755 plinius-boot:7911
+#: plinius-boot:6125 plinius-boot:6149 plinius-boot:6236 plinius-boot:7752
+#: plinius-boot:7763 plinius-boot:7919
 msgid "Restart into bootloader"
 msgstr "Reiniciar en el bootloader"
 
-#: plinius-boot:6122
+#: plinius-boot:6130
 msgid ""
 "Starts a small system only in memory; nothing is written to the phone. "
 "Afterwards all partitions can be backed up and restored. The kernel comes "
@@ -1677,19 +1677,19 @@ msgstr ""
 "kernel procede de una imagen de arranque de este teléfono, por ejemplo de "
 "una copia de seguridad anterior o del boot.img de Ubuntu Touch."
 
-#: plinius-boot:6125 plinius-boot:7525
+#: plinius-boot:6133 plinius-boot:7533
 msgid "Kernel"
 msgstr "Kernel"
 
-#: plinius-boot:6126 plinius-boot:6218 plinius-boot:7958
+#: plinius-boot:6134 plinius-boot:6226 plinius-boot:7966
 msgid "Choose file…"
 msgstr "Elegir archivo…"
 
-#: plinius-boot:6130 plinius-boot:6164 plinius-boot:6201 plinius-boot:7952
+#: plinius-boot:6138 plinius-boot:6172 plinius-boot:6209 plinius-boot:7960
 msgid "Start rescue system"
 msgstr "Arrancar el sistema de rescate"
 
-#: plinius-boot:6139
+#: plinius-boot:6147
 msgid ""
 "For a complete backup without a running system, restart into the bootloader "
 "and start the rescue system there."
@@ -1697,13 +1697,13 @@ msgstr ""
 "Para una copia de seguridad completa sin un sistema en ejecución, reinicia "
 "en el bootloader y arranca allí el sistema de rescate."
 
-#: plinius-boot:6152
+#: plinius-boot:6160
 msgid "Or start the rescue system once more, for example for another backup."
 msgstr ""
 "O inicia el sistema de rescate una vez más, por ejemplo para otra copia de "
 "seguridad."
 
-#: plinius-boot:6156 plinius-boot:7940
+#: plinius-boot:6164 plinius-boot:7948
 #, python-brace-format
 msgid ""
 "This phone's bootloader cannot start a system from memory. The rescue system "
@@ -1717,21 +1717,21 @@ msgstr ""
 "actualizaciones o de un archivo que elijas, y solo si coincide con la suma "
 "de comprobación que espera el teléfono."
 
-#: plinius-boot:6188 plinius-boot:6335 plinius-boot:7974
+#: plinius-boot:6196 plinius-boot:6343 plinius-boot:7982
 msgid "The rescue system could not be started"
 msgstr "No se pudo arrancar el sistema de rescate"
 
-#: plinius-boot:6191 plinius-boot:6338
+#: plinius-boot:6199 plinius-boot:6346
 msgid "The rescue system is starting. The phone appears in a moment."
 msgstr ""
 "El sistema de rescate se está iniciando. El teléfono aparecerá en un momento."
 
-#: plinius-boot:6198
+#: plinius-boot:6206
 #, python-brace-format
 msgid "Write the rescue system to {name}?"
 msgstr "¿Escribir el sistema de rescate en {name}?"
 
-#: plinius-boot:6199
+#: plinius-boot:6207
 msgid ""
 "Until the original is written back, the phone starts only the rescue system. "
 "The app does that from the phone's page when you are done."
@@ -1739,7 +1739,7 @@ msgstr ""
 "Hasta que se restaure el original, el teléfono solo inicia el sistema de "
 "rescate. La aplicación lo hace desde la página del teléfono cuando termines."
 
-#: plinius-boot:6209
+#: plinius-boot:6217
 #, python-brace-format
 msgid ""
 "The rescue system is in {name}, so the phone does not start its own system "
@@ -1750,7 +1750,7 @@ msgstr ""
 "propio sistema hasta que se restaure el original. Haz primero la copia de "
 "seguridad; también recibe el original de {name}."
 
-#: plinius-boot:6212
+#: plinius-boot:6220
 #, python-brace-format
 msgid ""
 "The rescue system is still in {name}, so the phone does not start its own "
@@ -1759,20 +1759,20 @@ msgstr ""
 "El sistema de rescate sigue en {name}, así que el teléfono no inicia su "
 "propio sistema hasta que se restaure el original."
 
-#: plinius-boot:6215 plinius-boot:6382
+#: plinius-boot:6223 plinius-boot:6390
 #, python-brace-format
 msgid "Original {name}"
 msgstr "{name} original"
 
-#: plinius-boot:6215 plinius-boot:6382 plinius-boot:7683
+#: plinius-boot:6223 plinius-boot:6390 plinius-boot:7691
 msgid "Searching…"
 msgstr "Buscando…"
 
-#: plinius-boot:6222 plinius-boot:7772 plinius-boot:8321 plinius-boot:8476
+#: plinius-boot:6230 plinius-boot:7780 plinius-boot:8329 plinius-boot:8484
 msgid "Write original back and restart"
 msgstr "Restaurar el original y reiniciar"
 
-#: plinius-boot:6241
+#: plinius-boot:6249
 msgid ""
 "Not found on the update server. Choose the init_boot.img or the full update "
 "package of the installed system."
@@ -1780,32 +1780,32 @@ msgstr ""
 "No se encontró en el servidor de actualizaciones. Elige el init_boot.img o "
 "el paquete de actualización completo del sistema instalado."
 
-#: plinius-boot:6245 plinius-boot:6430
+#: plinius-boot:6253 plinius-boot:6438
 #, python-brace-format
 msgid "{source}, checksum matches"
 msgstr "{source}, la suma de comprobación coincide"
 
-#: plinius-boot:6250
+#: plinius-boot:6258
 msgid "Original image or update package"
 msgstr "Imagen original o paquete de actualización"
 
-#: plinius-boot:6258
+#: plinius-boot:6266
 msgid "Checking…"
 msgstr "Comprobando…"
 
-#: plinius-boot:6286
+#: plinius-boot:6294
 msgid "The original was not written back"
 msgstr "No se restauró el original"
 
-#: plinius-boot:6289
+#: plinius-boot:6297
 msgid "The original is back; the phone is starting its own system."
 msgstr "El original está restaurado; el teléfono inicia su propio sistema."
 
-#: plinius-boot:6296
+#: plinius-boot:6304
 msgid "Write the original back?"
 msgstr "¿Restaurar el original?"
 
-#: plinius-boot:6297
+#: plinius-boot:6305
 #, python-brace-format
 msgid ""
 "The phone restarts into the bootloader, gets the original {name} and then "
@@ -1814,50 +1814,50 @@ msgstr ""
 "El teléfono se reinicia en el bootloader, recibe el {name} original y "
 "después inicia su propio sistema. Luego el sistema de rescate desaparece."
 
-#: plinius-boot:6299
+#: plinius-boot:6307
 msgid "Write back and restart"
 msgstr "Restaurar y reiniciar"
 
-#: plinius-boot:6305 plinius-boot:7957
+#: plinius-boot:6313 plinius-boot:7965
 msgid ""
 "No boot image found in the backups of this phone. Choose a boot image file."
 msgstr ""
 "No se ha encontrado ninguna imagen de arranque en las copias de seguridad de "
 "este teléfono. Elige un archivo de imagen de arranque."
 
-#: plinius-boot:6310
+#: plinius-boot:6318
 msgid "Boot image with kernel"
 msgstr "Imagen de arranque con kernel"
 
-#: plinius-boot:6322
+#: plinius-boot:6330
 msgid "This file is not a boot image with a kernel."
 msgstr "Este archivo no es una imagen de arranque con kernel."
 
-#: plinius-boot:6345
+#: plinius-boot:6353
 msgid "Restart into bootloader?"
 msgstr "¿Reiniciar en el bootloader?"
 
-#: plinius-boot:6345
+#: plinius-boot:6353
 msgid "Restart phone?"
 msgstr "¿Reiniciar el teléfono?"
 
-#: plinius-boot:6346
+#: plinius-boot:6354
 msgid "The phone restarts into the bootloader (fastboot mode)."
 msgstr "El teléfono se reinicia en el bootloader (modo fastboot)."
 
-#: plinius-boot:6347
+#: plinius-boot:6355
 msgid "The phone restarts into its normal system."
 msgstr "El teléfono se reinicia en su sistema normal."
 
-#: plinius-boot:6354 plinius-boot:6798 plinius-boot:7796 plinius-boot:7930
+#: plinius-boot:6362 plinius-boot:6806 plinius-boot:7804 plinius-boot:7938
 msgid "The phone is restarting"
 msgstr "El teléfono se está reiniciando"
 
-#: plinius-boot:6367 plinius-boot:6410
+#: plinius-boot:6375 plinius-boot:6418
 msgid "Create backup"
 msgstr "Crear copia de seguridad"
 
-#: plinius-boot:6380
+#: plinius-boot:6388
 #, python-brace-format
 msgid ""
 "The rescue system is in {name}. The backup gets the original of {name} as "
@@ -1866,71 +1866,71 @@ msgstr ""
 "El sistema de rescate está en {name}. La copia de seguridad incluye también "
 "el original de {name}, si se encuentra."
 
-#: plinius-boot:6392 plinius-boot:7802
+#: plinius-boot:6400 plinius-boot:7810
 msgid "Storage location"
 msgstr "Ubicación de almacenamiento"
 
-#: plinius-boot:6394 plinius-boot:7804
+#: plinius-boot:6402 plinius-boot:7812
 msgid "Change…"
 msgstr "Cambiar…"
 
-#: plinius-boot:6399 plinius-boot:7538
+#: plinius-boot:6407 plinius-boot:7546
 msgid "Partitions"
 msgstr "Particiones"
 
-#: plinius-boot:6400 plinius-boot:9073
+#: plinius-boot:6408 plinius-boot:9068
 msgid "One moment…"
 msgstr "Un momento…"
 
-#: plinius-boot:6427
+#: plinius-boot:6435
 msgid "Not found on the update server; the backup is made without it."
 msgstr ""
 "No se encontró en el servidor de actualizaciones; la copia se hace sin él."
 
-#: plinius-boot:6437 plinius-boot:6668
+#: plinius-boot:6445 plinius-boot:6676
 #, python-brace-format
 msgid "Could not read the partition list: {error}"
 msgstr "No se pudo leer la lista de particiones: {error}"
 
-#: plinius-boot:6442
+#: plinius-boot:6450
 msgid "What is backed up"
 msgstr "Qué se copia"
 
-#: plinius-boot:6443
+#: plinius-boot:6451
 msgid "Everything Plinius overwrites"
 msgstr "Todo lo que Plinius sobrescribe"
 
-#: plinius-boot:6443
+#: plinius-boot:6451
 #, python-brace-format
 msgid "{size}; packed, the backup is mostly much smaller."
 msgstr "{size}; comprimida, la copia suele ser mucho más pequeña."
 
-#: plinius-boot:6458
+#: plinius-boot:6466
 msgid "backup only"
 msgstr "solo copia de seguridad"
 
-#: plinius-boot:6476 plinius-boot:6705
+#: plinius-boot:6484 plinius-boot:6713
 #, python-brace-format
 msgid "{n} partition selected, {size}"
 msgid_plural "{n} partitions selected, {size}"
 msgstr[0] "{n} partición seleccionada, {size}"
 msgstr[1] "{n} particiones seleccionadas, {size}"
 
-#: plinius-boot:6481
+#: plinius-boot:6489
 #, python-brace-format
 msgid "Waiting for the original of {name}…"
 msgstr "Esperando el original de {name}…"
 
-#: plinius-boot:6483
+#: plinius-boot:6491
 #, python-brace-format
 msgid "{size} to back up"
 msgstr "{size} por copiar"
 
-#: plinius-boot:6487
+#: plinius-boot:6495
 msgid "Getting the last part from the update server…"
 msgstr "Obteniendo la última parte del servidor de actualizaciones…"
 
-#: plinius-boot:6489
+#: plinius-boot:6497
 msgid ""
 "A part is not on the update server, so this backup is no way back. Advanced "
 "in the menu has more ways."
@@ -1938,11 +1938,11 @@ msgstr ""
 "Una parte no está en el servidor de actualizaciones, así que esta copia no "
 "sirve para volver. Avanzado, en el menú, ofrece más opciones."
 
-#: plinius-boot:6506
+#: plinius-boot:6514
 msgid "Some partitions are in use"
 msgstr "Algunas particiones están en uso"
 
-#: plinius-boot:6507
+#: plinius-boot:6515
 #, python-brace-format
 msgid ""
 "{names} are mounted by the running system and can change while they are "
@@ -1953,15 +1953,15 @@ msgstr ""
 "se leen. Su copia de seguridad puede quedar incoherente. Para una copia de "
 "seguridad coherente, arranca el sistema de rescate desde el bootloader."
 
-#: plinius-boot:6510
+#: plinius-boot:6518
 msgid "Back up anyway"
 msgstr "Copiar de todos modos"
 
-#: plinius-boot:6520
+#: plinius-boot:6528
 msgid "Possibly not enough space"
 msgstr "Puede que no haya suficiente espacio"
 
-#: plinius-boot:6521
+#: plinius-boot:6529
 #, python-brace-format
 msgid ""
 "The selected partitions hold {total}, but only {free} are free in {dir}. "
@@ -1971,46 +1971,46 @@ msgstr ""
 "{free} libres. Las copias de seguridad se comprimen y suelen ser mucho más "
 "pequeñas. ¿Continuar de todos modos?"
 
-#: plinius-boot:6524 plinius-boot:9123 plinius-boot:9564
+#: plinius-boot:6532 plinius-boot:9118 plinius-boot:9564
 msgid "Continue"
 msgstr "Continuar"
 
-#: plinius-boot:6534
+#: plinius-boot:6542
 msgid "Creating backup"
 msgstr "Creando copia de seguridad"
 
-#: plinius-boot:6558
+#: plinius-boot:6566
 msgid "Backup created"
 msgstr "Copia de seguridad creada"
 
-#: plinius-boot:6559 plinius-boot:6600
+#: plinius-boot:6567 plinius-boot:6608
 msgid "Show folder"
 msgstr "Mostrar carpeta"
 
-#: plinius-boot:6560 plinius-boot:8299 plinius-boot:8574 plinius-boot:9301
+#: plinius-boot:6568 plinius-boot:8307 plinius-boot:8582 plinius-boot:9300
 #: plinius-boot:9559
 msgid "Done"
 msgstr "Hecho"
 
-#: plinius-boot:6562
+#: plinius-boot:6570
 msgid "Backup cancelled"
 msgstr "Copia de seguridad cancelada"
 
-#: plinius-boot:6562
+#: plinius-boot:6570
 msgid "Nothing was saved."
 msgstr "No se ha guardado nada."
 
-#: plinius-boot:6563 plinius-boot:6568 plinius-boot:6722 plinius-boot:6803
-#: plinius-boot:8303 plinius-boot:8306 plinius-boot:8578 plinius-boot:8582
+#: plinius-boot:6571 plinius-boot:6576 plinius-boot:6730 plinius-boot:6811
+#: plinius-boot:8311 plinius-boot:8314 plinius-boot:8586 plinius-boot:8590
 #: plinius-boot:9568 plinius-boot:9572
 msgid "Back"
 msgstr "Atrás"
 
-#: plinius-boot:6565
+#: plinius-boot:6573
 msgid "Backup failed"
 msgstr "La copia de seguridad ha fallado"
 
-#: plinius-boot:6566
+#: plinius-boot:6574
 #, python-brace-format
 msgid ""
 "{error}\n"
@@ -2021,129 +2021,129 @@ msgstr ""
 "\n"
 "Las particiones guardadas hasta ahora se conservan en {dir}."
 
-#: plinius-boot:6583
+#: plinius-boot:6591
 msgid "Backup"
 msgstr "Copia de seguridad"
 
-#: plinius-boot:6589
+#: plinius-boot:6597
 msgid "Created"
 msgstr "Fecha de creación"
 
-#: plinius-boot:6590
+#: plinius-boot:6598
 msgid "Size on disk"
 msgstr "Espacio en disco"
 
-#: plinius-boot:6590
+#: plinius-boot:6598
 msgid "Folder"
 msgstr "Carpeta"
 
-#: plinius-boot:6593
+#: plinius-boot:6601
 msgid "Incomplete"
 msgstr "Incompleta"
 
-#: plinius-boot:6593
+#: plinius-boot:6601
 msgid "This backup was interrupted. Only the listed partitions were saved."
 msgstr ""
 "Esta copia de seguridad se interrumpió. Solo se guardaron las particiones de "
 "la lista."
 
-#: plinius-boot:6599
+#: plinius-boot:6607
 msgid "Check backup"
 msgstr "Comprobar copia de seguridad"
 
-#: plinius-boot:6602
+#: plinius-boot:6610
 msgid "Delete backup"
 msgstr "Eliminar copia de seguridad"
 
-#: plinius-boot:6608 plinius-boot:6774
+#: plinius-boot:6616 plinius-boot:6782
 msgid "Restore"
 msgstr "Restaurar"
 
-#: plinius-boot:6609
+#: plinius-boot:6617
 msgid "Select a connected phone and the partitions to write back."
 msgstr ""
 "Selecciona un teléfono conectado y las particiones que se van a volver a "
 "escribir."
 
-#: plinius-boot:6621
+#: plinius-boot:6629
 msgid "Restore…"
 msgstr "Restaurar…"
 
-#: plinius-boot:6642
+#: plinius-boot:6650
 msgid "No phone connected"
 msgstr "Ningún teléfono conectado"
 
-#: plinius-boot:6684
+#: plinius-boot:6692
 msgid "bootloader, only with confirmation"
 msgstr "bootloader, solo con confirmación"
 
-#: plinius-boot:6686
+#: plinius-boot:6694
 msgid "saved while in use"
 msgstr "guardada mientras estaba en uso"
 
-#: plinius-boot:6688
+#: plinius-boot:6696
 msgid "Connect a phone to restore."
 msgstr "Conecta un teléfono para restaurar."
 
-#: plinius-boot:6703
+#: plinius-boot:6711
 msgid "Connect the phone with a USB cable to restore this backup."
 msgstr ""
 "Conecta el teléfono con un cable USB para restaurar esta copia de seguridad."
 
-#: plinius-boot:6711
+#: plinius-boot:6719
 msgid "Checking backup"
 msgstr "Comprobando copia de seguridad"
 
-#: plinius-boot:6724
+#: plinius-boot:6732
 msgid "Check failed"
 msgstr "La comprobación ha fallado"
 
-#: plinius-boot:6726
+#: plinius-boot:6734
 msgid "Check cancelled"
 msgstr "Comprobación cancelada"
 
-#: plinius-boot:6728
+#: plinius-boot:6736
 msgid "Backup damaged"
 msgstr "Copia de seguridad dañada"
 
-#: plinius-boot:6729
+#: plinius-boot:6737
 #, python-brace-format
 msgid "These partitions do not match their checksum: {names}"
 msgstr "La suma de comprobación de estas particiones no coincide: {names}"
 
-#: plinius-boot:6732
+#: plinius-boot:6740
 msgid "Backup is intact"
 msgstr "La copia de seguridad está intacta"
 
-#: plinius-boot:6732
+#: plinius-boot:6740
 msgid "All partitions match their checksums."
 msgstr "Todas las particiones coinciden con sus sumas de comprobación."
 
-#: plinius-boot:6743
+#: plinius-boot:6751
 msgid "Backup deleted"
 msgstr "Copia de seguridad eliminada"
 
-#: plinius-boot:6745
+#: plinius-boot:6753
 #, python-brace-format
 msgid "The backup could not be deleted completely: {error}"
 msgstr "No se pudo eliminar la copia de seguridad por completo: {error}"
 
-#: plinius-boot:6750
+#: plinius-boot:6758
 msgid "Delete backup?"
 msgstr "¿Eliminar la copia de seguridad?"
 
-#: plinius-boot:6751
+#: plinius-boot:6759
 #, python-brace-format
 msgid "The backup from {date} is deleted from {dir}. This cannot be undone."
 msgstr ""
 "La copia de seguridad del {date} se eliminará de {dir}. Esto no se puede "
 "deshacer."
 
-#: plinius-boot:6753
+#: plinius-boot:6761
 msgid "Delete"
 msgstr "Eliminar"
 
-#: plinius-boot:6759
+#: plinius-boot:6767
 #, python-brace-format
 msgid ""
 "The current content of these partitions on the {device} is overwritten: "
@@ -2156,7 +2156,7 @@ msgstr ""
 "\n"
 "Esto no se puede deshacer. No desconectes el cable hasta que termine."
 
-#: plinius-boot:6763
+#: plinius-boot:6771
 #, python-brace-format
 msgid ""
 "Note: this backup was made on a different phone (serial number {serial})."
@@ -2164,7 +2164,7 @@ msgstr ""
 "Nota: esta copia de seguridad se hizo en otro teléfono (número de serie "
 "{serial})."
 
-#: plinius-boot:6768
+#: plinius-boot:6776
 #, python-brace-format
 msgid ""
 "{names} belong to the bootloader and its security settings. Writing an older "
@@ -2178,34 +2178,34 @@ msgstr ""
 "antiguo puede volver a bloquear el bootloader. Restáuralas solo si "
 "corresponden al sistema instalado ahora."
 
-#: plinius-boot:6772
+#: plinius-boot:6780
 msgid "I understand the risk"
 msgstr "Entiendo el riesgo"
 
-#: plinius-boot:6773
+#: plinius-boot:6781
 #, python-brace-format
 msgid "Restore {n} partition?"
 msgid_plural "Restore {n} partitions?"
 msgstr[0] "¿Restaurar {n} partición?"
 msgstr[1] "¿Restaurar {n} particiones?"
 
-#: plinius-boot:6783
+#: plinius-boot:6791
 msgid "Restoring backup"
 msgstr "Restaurando copia de seguridad"
 
-#: plinius-boot:6805
+#: plinius-boot:6813
 msgid "Backup restored"
 msgstr "Copia de seguridad restaurada"
 
-#: plinius-boot:6805
+#: plinius-boot:6813
 msgid "Restart the phone to use the restored partitions."
 msgstr "Reinicia el teléfono para usar las particiones restauradas."
 
-#: plinius-boot:6808
+#: plinius-boot:6816
 msgid "Restore cancelled"
 msgstr "Restauración cancelada"
 
-#: plinius-boot:6809
+#: plinius-boot:6817
 msgid ""
 "The partition being written may now be incomplete. Restore it again before "
 "restarting the phone."
@@ -2213,15 +2213,15 @@ msgstr ""
 "Es posible que la partición que se estaba escribiendo esté incompleta. "
 "Restáurala de nuevo antes de reiniciar el teléfono."
 
-#: plinius-boot:6812
+#: plinius-boot:6820
 msgid "Restore failed"
 msgstr "La restauración ha fallado"
 
-#: plinius-boot:6829 plinius-boot:7919
+#: plinius-boot:6837 plinius-boot:7927
 msgid "Back up first"
 msgstr "Primero haz una copia de seguridad"
 
-#: plinius-boot:6830
+#: plinius-boot:6838
 msgid ""
 "A backup made in this run of the rescue system counts: of these partitions "
 "alone, or of the whole phone."
@@ -2229,44 +2229,44 @@ msgstr ""
 "Cuenta una copia de seguridad hecha en esta ejecución del sistema de "
 "rescate: solo de estas particiones o del teléfono entero."
 
-#: plinius-boot:6831
+#: plinius-boot:6839
 msgid "A backup made in this run of the rescue system holds them."
 msgstr ""
 "Una copia de seguridad hecha en esta ejecución del sistema de rescate las "
 "contiene."
 
-#: plinius-boot:6834
+#: plinius-boot:6842
 msgid "Erased when the bootloader was unlocked: nothing to back up"
 msgstr "Borrada al desbloquear el gestor de arranque: nada que guardar"
 
-#: plinius-boot:6836
+#: plinius-boot:6844
 msgid "Backed up"
 msgstr "Guardada"
 
-#: plinius-boot:6838
+#: plinius-boot:6846
 msgid ""
 "Not backed up yet. It counts with the original only, not with the rescue "
 "system."
 msgstr ""
 "Aún sin copia. Solo cuenta con el original, no con el sistema de rescate."
 
-#: plinius-boot:6840 plinius-boot:9445
+#: plinius-boot:6848 plinius-boot:9445
 msgid "Not backed up yet"
 msgstr "Aún sin copia"
 
-#: plinius-boot:6846
+#: plinius-boot:6854
 msgid "Back up these partitions…"
 msgstr "Copiar estas particiones…"
 
-#: plinius-boot:6849
+#: plinius-boot:6857
 msgid "Back up the whole phone…"
 msgstr "Copiar el teléfono entero…"
 
-#: plinius-boot:6882 plinius-boot:6883
+#: plinius-boot:6890 plinius-boot:6891
 msgid "Restart the phone into its normal system (Volla OS or Android)."
 msgstr "Reinicia el teléfono en su sistema normal (Volla OS o Android)."
 
-#: plinius-boot:6884
+#: plinius-boot:6892
 msgid ""
 "Open Settings → About phone and tap “Build number” seven times until the "
 "developer options are turned on."
@@ -2274,13 +2274,13 @@ msgstr ""
 "Abre Ajustes → Información del teléfono y toca siete veces «Número de "
 "compilación» hasta que se activen las opciones para desarrolladores."
 
-#: plinius-boot:6886 plinius-boot:9122
+#: plinius-boot:6894 plinius-boot:9117
 msgid "Open Settings → System → Developer options and turn on “OEM unlocking”."
 msgstr ""
 "Abre Ajustes → Sistema → Opciones para desarrolladores y activa «Desbloqueo "
 "de OEM»."
 
-#: plinius-boot:6887
+#: plinius-boot:6895
 msgid ""
 "Start the bootloader again: turn the phone off, hold Volume down and Power "
 "until a menu appears, select “fastboot” with Volume down and confirm with "
@@ -2290,14 +2290,14 @@ msgstr ""
 "volumen y el botón de encendido hasta que aparezca un menú, elige «fastboot» "
 "con Bajar volumen y confirma con el botón de encendido."
 
-#: plinius-boot:6889
+#: plinius-boot:6897
 msgid ""
 "Click “Unlock bootloader” below and confirm on the phone with Volume up."
 msgstr ""
 "Haz clic abajo en «Desbloquear bootloader» y confirma en el teléfono con "
 "Subir volumen."
 
-#: plinius-boot:6890
+#: plinius-boot:6898
 msgid ""
 "The app then formats the data partition. Without this step Volla OS keeps "
 "restarting."
@@ -2305,85 +2305,85 @@ msgstr ""
 "Después, la aplicación formatea la partición de datos. Sin este paso, Volla "
 "OS se reinicia una y otra vez."
 
-#: plinius-boot:6896
+#: plinius-boot:6904
 msgid "On the phone"
 msgstr "En el teléfono"
 
-#: plinius-boot:6905
+#: plinius-boot:6913
 msgid "Android or Volla OS"
 msgstr "Android o Volla OS"
 
-#: plinius-boot:6905 plinius-boot:7509
+#: plinius-boot:6913 plinius-boot:7517
 msgid "The version shows once the rescue system runs."
 msgstr "La versión aparece cuando se ejecuta el sistema de rescate."
 
-#: plinius-boot:6914
+#: plinius-boot:6922
 msgid "No memory card found."
 msgstr "No se ha encontrado ninguna tarjeta de memoria."
 
-#: plinius-boot:6916 plinius-boot:7441 plinius-boot:7604
+#: plinius-boot:6924 plinius-boot:7449 plinius-boot:7612
 #, python-brace-format
 msgid "{size}, of which {free} are free"
 msgstr "{size}, de los que {free} están libres"
 
-#: plinius-boot:6931
+#: plinius-boot:6939
 #, python-brace-format
 msgid "System: partition {number}, {size}"
 msgstr "Sistema: partición {number}, {size}"
 
-#: plinius-boot:6933
+#: plinius-boot:6941
 #, python-brace-format
 msgid "Data: partition {number}, {size}"
 msgstr "Datos: partición {number}, {size}"
 
-#: plinius-boot:6938 plinius-boot:7378 plinius-boot:7527 plinius-boot:7597
+#: plinius-boot:6946 plinius-boot:7386 plinius-boot:7535 plinius-boot:7605
 msgid "running now"
 msgstr "en ejecución"
 
-#: plinius-boot:6947 plinius-boot:7339 plinius-boot:7513
+#: plinius-boot:6955 plinius-boot:7347 plinius-boot:7521
 msgid "no system found"
 msgstr "no se ha encontrado ningún sistema"
 
-#: plinius-boot:6955 plinius-boot:7539
+#: plinius-boot:6963 plinius-boot:7547
 msgid "Data"
 msgstr "Datos"
 
-#: plinius-boot:6957 plinius-boot:7371 plinius-boot:8023
+#: plinius-boot:6965 plinius-boot:7379 plinius-boot:8031
 #, python-brace-format
 msgid "{used} of {size} in use"
 msgstr "{used} de {size} en uso"
 
-#: plinius-boot:6959
+#: plinius-boot:6967
 #, python-brace-format
 msgid "{label}: partition {number}, {size}"
 msgstr "{label}: partición {number}, {size}"
 
-#: plinius-boot:6979
+#: plinius-boot:6987
 #, python-brace-format
 msgid "{others} starts with the kernel of this system. It stays in place."
 msgstr ""
 "{others} arranca con el kernel de este sistema. El kernel se queda en su "
 "lugar."
 
-#: plinius-boot:6983
+#: plinius-boot:6991
 msgid "Install a system here"
 msgstr "Instalar un sistema aquí"
 
-#: plinius-boot:6984
+#: plinius-boot:6992
 msgid "Replaces the system on this place with an image file. The kernel stays."
 msgstr ""
 "Sustituye el sistema de este lugar por un archivo de imagen. El kernel se "
 "queda."
 
-#: plinius-boot:6985 plinius-boot:8102
+#: plinius-boot:6993 plinius-boot:8110
 msgid "Choose image…"
 msgstr "Elegir imagen…"
 
-#: plinius-boot:6994
+#: plinius-boot:7002
 msgid "Move this system"
 msgstr "Mover este sistema"
 
-#: plinius-boot:6995
+#: plinius-boot:7003
 msgid ""
 "Copies it to another place. This place stays as it is until you use it for "
 "something else."
@@ -2391,19 +2391,19 @@ msgstr ""
 "Lo copia a otro lugar. Este lugar se queda como está hasta que lo uses para "
 "otra cosa."
 
-#: plinius-boot:6998
+#: plinius-boot:7006
 msgid "Free partitions"
 msgstr "Particiones libres"
 
-#: plinius-boot:7004
+#: plinius-boot:7012
 msgid "There is no other place on this memory card."
 msgstr "No hay ningún otro lugar en esta tarjeta de memoria."
 
-#: plinius-boot:7008
+#: plinius-boot:7016
 msgid "Swap places"
 msgstr "Intercambiar lugares"
 
-#: plinius-boot:7009
+#: plinius-boot:7017
 msgid ""
 "Both systems change places, through copies on this PC. They stay there until "
 "you delete them."
@@ -2411,39 +2411,39 @@ msgstr ""
 "Los dos sistemas intercambian su lugar mediante copias en este PC. Las "
 "copias se quedan ahí hasta que las elimines."
 
-#: plinius-boot:7033 plinius-boot:8106
+#: plinius-boot:7041 plinius-boot:8114
 msgid "Image of a system"
 msgstr "Imagen de un sistema"
 
-#: plinius-boot:7040 plinius-boot:8113
+#: plinius-boot:7048 plinius-boot:8121
 msgid "Checking the image…"
 msgstr "Comprobando la imagen…"
 
-#: plinius-boot:7046 plinius-boot:7060 plinius-boot:8120 plinius-boot:8814
+#: plinius-boot:7054 plinius-boot:7068 plinius-boot:8128 plinius-boot:8814
 msgid "This image cannot be installed"
 msgstr "Esta imagen no se puede instalar"
 
-#: plinius-boot:7063
+#: plinius-boot:7071
 msgid "Name in the boot menu"
 msgstr "Nombre en el menú de arranque"
 
-#: plinius-boot:7067
+#: plinius-boot:7075
 msgid "Empty the data of the old system"
 msgstr "Vaciar los datos del sistema antiguo"
 
-#: plinius-boot:7068
+#: plinius-boot:7076
 msgid "Old data rarely fits another system."
 msgstr "Los datos antiguos rara vez sirven para otro sistema."
 
-#: plinius-boot:7070 plinius-boot:7096 plinius-boot:8042
+#: plinius-boot:7078 plinius-boot:7104 plinius-boot:8050
 msgid "Keep a copy on this PC"
 msgstr "Guardar una copia en este PC"
 
-#: plinius-boot:7071
+#: plinius-boot:7079
 msgid "The way back if the new system does not start."
 msgstr "El camino de vuelta si el nuevo sistema no arranca."
 
-#: plinius-boot:7073
+#: plinius-boot:7081
 #, python-brace-format
 msgid ""
 "{new} goes to partitions {system} and {data}, which get a new entry in the "
@@ -2452,37 +2452,37 @@ msgstr ""
 "{new} va a las particiones {system} y {data}, que tendrán una nueva entrada "
 "en el menú de arranque."
 
-#: plinius-boot:7075
+#: plinius-boot:7083
 #, python-brace-format
 msgid "{old} on partition {number} will be overwritten with {new}."
 msgstr "{old} en la partición {number} se sobrescribirá con {new}."
 
-#: plinius-boot:7085
+#: plinius-boot:7093
 msgid "Installing a system"
 msgstr "Instalando un sistema"
 
-#: plinius-boot:7087 plinius-boot:8165
+#: plinius-boot:7095 plinius-boot:8173
 msgid "The system is installed"
 msgstr "El sistema está instalado"
 
-#: plinius-boot:7088
+#: plinius-boot:7096
 msgid "Restart the phone and choose it in the boot menu."
 msgstr "Reinicia el teléfono y elígelo en el menú de arranque."
 
-#: plinius-boot:7090
+#: plinius-boot:7098
 #, python-brace-format
 msgid "Install {name}?"
 msgstr "¿Instalar {name}?"
 
-#: plinius-boot:7091 plinius-boot:8624
+#: plinius-boot:7099 plinius-boot:8632
 msgid "Install"
 msgstr "Instalar"
 
-#: plinius-boot:7097
+#: plinius-boot:7105
 msgid "The way back for what is overwritten."
 msgstr "El camino de vuelta para lo que se sobrescribe."
 
-#: plinius-boot:7100
+#: plinius-boot:7108
 #, python-brace-format
 msgid ""
 "{old} will be overwritten and leaves the boot menu. {new} then starts from "
@@ -2491,12 +2491,12 @@ msgstr ""
 "{old} se sobrescribirá y saldrá del menú de arranque. Después, {new} "
 "arrancará desde ahí."
 
-#: plinius-boot:7103
+#: plinius-boot:7111
 #, python-brace-format
 msgid "{new} then starts from partitions {system} and {data}."
 msgstr "Después, {new} arrancará desde las particiones {system} y {data}."
 
-#: plinius-boot:7107
+#: plinius-boot:7115
 #, python-brace-format
 msgid ""
 "For copying, the file system on partition {numbers} is made smaller for a "
@@ -2505,15 +2505,15 @@ msgstr ""
 "Para copiarlo, el sistema de archivos de la partición {numbers} se reduce "
 "temporalmente. Su contenido no cambia."
 
-#: plinius-boot:7115
+#: plinius-boot:7123
 msgid "Moving a system"
 msgstr "Moviendo un sistema"
 
-#: plinius-boot:7117
+#: plinius-boot:7125
 msgid "The system is moved"
 msgstr "El sistema se ha movido"
 
-#: plinius-boot:7117
+#: plinius-boot:7125
 msgid ""
 "Restart the phone and check that it starts. The old partitions stay as they "
 "are until you use them."
@@ -2521,16 +2521,16 @@ msgstr ""
 "Reinicia el teléfono y comprueba que arranca. Las particiones antiguas se "
 "quedan como están hasta que las uses."
 
-#: plinius-boot:7120
+#: plinius-boot:7128
 #, python-brace-format
 msgid "Move {name}?"
 msgstr "¿Mover {name}?"
 
-#: plinius-boot:7121
+#: plinius-boot:7129
 msgid "Move"
 msgstr "Mover"
 
-#: plinius-boot:7126
+#: plinius-boot:7134
 #, python-brace-format
 msgid ""
 "{a} and {b} change places. Both are first copied to this PC and checked; "
@@ -2540,15 +2540,15 @@ msgstr ""
 "comprueban; solo entonces se sobrescribe algo. Si se detiene, puede "
 "continuar desde ahí."
 
-#: plinius-boot:7140 plinius-boot:8234
+#: plinius-boot:7148 plinius-boot:8242
 msgid "Swapping systems"
 msgstr "Intercambiando sistemas"
 
-#: plinius-boot:7140 plinius-boot:8235
+#: plinius-boot:7148 plinius-boot:8243
 msgid "The systems have swapped places"
 msgstr "Los sistemas han intercambiado su lugar"
 
-#: plinius-boot:7141 plinius-boot:8236
+#: plinius-boot:7149 plinius-boot:8244
 msgid ""
 "Restart the phone and check that both start. The copies stay on this PC "
 "until you delete them."
@@ -2556,20 +2556,20 @@ msgstr ""
 "Reinicia el teléfono y comprueba que los dos arrancan. Las copias se quedan "
 "en este PC hasta que las elimines."
 
-#: plinius-boot:7143
+#: plinius-boot:7151
 #, python-brace-format
 msgid "Swap {a} and {b}?"
 msgstr "¿Intercambiar {a} y {b}?"
 
-#: plinius-boot:7144
+#: plinius-boot:7152
 msgid "Swap"
 msgstr "Intercambiar"
 
-#: plinius-boot:7183
+#: plinius-boot:7191
 msgid "The current system"
 msgstr "El sistema actual"
 
-#: plinius-boot:7239
+#: plinius-boot:7247
 #, python-brace-format
 msgid ""
 "With a memory card in the phone, its boot menu appears for a few seconds. "
@@ -2584,7 +2584,7 @@ msgstr ""
 "nombre. Cualquier otra entrada arranca otra cosa, también otro sistema de "
 "rescate. Si ocurre, reinicia el teléfono y vuelve a elegir."
 
-#: plinius-boot:7245
+#: plinius-boot:7253
 msgid ""
 "With a memory card in the phone, its boot menu appears for a few seconds. "
 "Choose the entry for the system inside the phone there, usually the first "
@@ -2601,119 +2601,119 @@ msgstr ""
 "Cualquier otra entrada arranca otra cosa, también otro sistema de rescate. "
 "Si ocurre, reinicia el teléfono y vuelve a elegir."
 
-#: plinius-boot:7250
+#: plinius-boot:7258
 msgid "Choose in the boot menu"
 msgstr "Elige en el menú de arranque"
 
-#: plinius-boot:7252
+#: plinius-boot:7260
 msgid "Waiting for the phone. If nothing happens, check the cable."
 msgstr "Esperando al teléfono. Si no ocurre nada, comprueba el cable."
 
-#: plinius-boot:7262
+#: plinius-boot:7270
 msgid "Reading what is installed…"
 msgstr "Leyendo lo que está instalado…"
 
-#: plinius-boot:7271
+#: plinius-boot:7279
 msgid "Could not read what is installed"
 msgstr "No se ha podido leer lo que está instalado"
 
-#: plinius-boot:7306
+#: plinius-boot:7314
 msgid "Volla OS"
 msgstr "Volla OS"
 
-#: plinius-boot:7337
+#: plinius-boot:7345
 msgid "The phone's own system"
 msgstr "El sistema propio del teléfono"
 
-#: plinius-boot:7341
+#: plinius-boot:7349
 msgid "Its partitions are not there"
 msgstr "Sus particiones no están"
 
-#: plinius-boot:7342 plinius-boot:7475 plinius-boot:7510 plinius-boot:7514
+#: plinius-boot:7350 plinius-boot:7483 plinius-boot:7518 plinius-boot:7522
 msgid "Phone storage"
 msgstr "Almacenamiento del teléfono"
 
-#: plinius-boot:7374
+#: plinius-boot:7382
 msgid "type Linux /home"
 msgstr "tipo Linux /home"
 
-#: plinius-boot:7440
+#: plinius-boot:7448
 msgid "Partitioning of the memory card"
 msgstr "Particiones de la tarjeta de memoria"
 
-#: plinius-boot:7446
+#: plinius-boot:7454
 msgid "Free space"
 msgstr "Espacio libre"
 
-#: plinius-boot:7454
+#: plinius-boot:7462
 msgid "Boot menu and kernels"
 msgstr "Menú de arranque y kernels"
 
-#: plinius-boot:7456 plinius-boot:7485
+#: plinius-boot:7464 plinius-boot:7493
 #, python-brace-format
 msgid "System of {title}"
 msgstr "Sistema de {title}"
 
-#: plinius-boot:7456 plinius-boot:7485
+#: plinius-boot:7464 plinius-boot:7493
 #, python-brace-format
 msgid "Data of {title}"
 msgstr "Datos de {title}"
 
-#: plinius-boot:7459 plinius-boot:7486
+#: plinius-boot:7467 plinius-boot:7494
 msgid "Not used by any boot entry"
 msgstr "Ninguna entrada de arranque la usa"
 
-#: plinius-boot:7491
+#: plinius-boot:7499
 msgid "The partitions show once the rescue system runs."
 msgstr "Las particiones aparecen cuando el sistema de rescate está en marcha."
 
-#: plinius-boot:7510 plinius-boot:7514
+#: plinius-boot:7518 plinius-boot:7522
 msgid "Medium"
 msgstr "Soporte"
 
-#: plinius-boot:7519
+#: plinius-boot:7527
 #, python-brace-format
 msgid "Folder {folder} in the boot menu partition"
 msgstr "Carpeta {folder} en la partición del menú de arranque"
 
-#: plinius-boot:7521
+#: plinius-boot:7529
 #, python-brace-format
 msgid "the kernel of {title}"
 msgstr "el kernel de {title}"
 
-#: plinius-boot:7524
+#: plinius-boot:7532
 #, python-brace-format
 msgid "also starts {titles}"
 msgstr "también arranca {titles}"
 
-#: plinius-boot:7527
+#: plinius-boot:7535
 msgid "State"
 msgstr "Estado"
 
-#: plinius-boot:7529 plinius-boot:7548
+#: plinius-boot:7537 plinius-boot:7556
 msgid "Boot entry"
 msgstr "Entrada de arranque"
 
-#: plinius-boot:7545
+#: plinius-boot:7553
 msgid "The partitions of this entry are not on the memory card."
 msgstr "Las particiones de esta entrada no están en la tarjeta de memoria."
 
-#: plinius-boot:7548
+#: plinius-boot:7556
 msgid "As the bootloader reads it."
 msgstr "Tal como la lee el bootloader."
 
-#: plinius-boot:7585
+#: plinius-boot:7593
 msgid "The systems the phone offers when it starts, in this order."
 msgstr "Los sistemas que el teléfono ofrece al arrancar, en este orden."
 
-#: plinius-boot:7587
+#: plinius-boot:7595
 msgid ""
 "Without a memory card the phone shows no boot menu and starts its own system."
 msgstr ""
 "Sin tarjeta de memoria el teléfono no muestra menú de arranque y arranca su "
 "propio sistema."
 
-#: plinius-boot:7589
+#: plinius-boot:7597
 msgid ""
 "The boot menu is on the memory card. It shows once the rescue system runs, "
 "or with an administrator login to Linux on the phone."
@@ -2722,11 +2722,11 @@ msgstr ""
 "de rescate está en marcha, o con un inicio de sesión de administrador en el "
 "Linux del teléfono."
 
-#: plinius-boot:7592 plinius-boot:7643 plinius-boot:7790
+#: plinius-boot:7600 plinius-boot:7651 plinius-boot:7798
 msgid "Boot menu"
 msgstr "Menú de arranque"
 
-#: plinius-boot:7613
+#: plinius-boot:7621
 msgid ""
 "The complete picture, including the memory card, shows once the rescue "
 "system runs."
@@ -2734,15 +2734,15 @@ msgstr ""
 "La información completa, incluida la tarjeta de memoria, aparece cuando se "
 "ejecuta el sistema de rescate."
 
-#: plinius-boot:7641
+#: plinius-boot:7649
 msgid "Systems"
 msgstr "Sistemas"
 
-#: plinius-boot:7644
+#: plinius-boot:7652
 msgid "Backups"
 msgstr "Copias de seguridad"
 
-#: plinius-boot:7681
+#: plinius-boot:7689
 msgid ""
 "Not connected. Connect the phone with a USB cable to see its systems. Its "
 "backups are on the Backups tab."
@@ -2750,23 +2750,23 @@ msgstr ""
 "No conectado. Conecta el teléfono con un cable USB para ver sus sistemas. "
 "Sus copias de seguridad están en la pestaña Copias de seguridad."
 
-#: plinius-boot:7690
+#: plinius-boot:7698
 msgid "The tools work"
 msgstr "Las herramientas funcionan"
 
-#: plinius-boot:7691
+#: plinius-boot:7699
 msgid "This is a Volla Phone Plinius"
 msgstr "Este es un Volla Phone Plinius"
 
-#: plinius-boot:7692 plinius-boot:8996
+#: plinius-boot:7700 plinius-boot:8989
 msgid "This is not a Volla Phone Plinius"
 msgstr "Este no es un Volla Phone Plinius"
 
-#: plinius-boot:7693
+#: plinius-boot:7701
 msgid "Not known yet in this mode."
 msgstr "Aún no se sabe en este modo."
 
-#: plinius-boot:7694
+#: plinius-boot:7702
 msgid ""
 "Backing up and restoring works, changing systems is only made for the "
 "Plinius."
@@ -2774,28 +2774,28 @@ msgstr ""
 "Hacer copias de seguridad y restaurar funciona; cambiar de sistema solo está "
 "pensado para el Plinius."
 
-#: plinius-boot:7697
+#: plinius-boot:7705
 msgid "The bootloader is unlocked"
 msgstr "El bootloader está desbloqueado"
 
-#: plinius-boot:7697 plinius-boot:7935 plinius-boot:9048
+#: plinius-boot:7705 plinius-boot:7943 plinius-boot:9044
 msgid "The bootloader is locked"
 msgstr "El bootloader está bloqueado"
 
-#: plinius-boot:7698
+#: plinius-boot:7706
 msgid "Whether the bootloader is unlocked is not known yet"
 msgstr "Aún no se sabe si el bootloader está desbloqueado"
 
-#: plinius-boot:7703 plinius-boot:9002 plinius-boot:9778
+#: plinius-boot:7711 plinius-boot:8995 plinius-boot:9778
 msgid "Log in…"
 msgstr "Iniciar sesión…"
 
-#: plinius-boot:7719
+#: plinius-boot:7727
 msgid "Backing up and restoring works on the Backups tab."
 msgstr ""
 "Las copias y la restauración se hacen en la pestaña Copias de seguridad."
 
-#: plinius-boot:7735
+#: plinius-boot:7743
 msgid ""
 "Changing systems needs an unlocked bootloader. Unlocking erases all personal "
 "data on the phone: apps, photos, messages and accounts. Device data such as "
@@ -2806,11 +2806,11 @@ msgstr ""
 "mensajes y cuentas. Los datos del dispositivo, como el IMEI, se conservan. "
 "Antes, copia fuera del teléfono todo lo que aún necesites."
 
-#: plinius-boot:7740
+#: plinius-boot:7748
 msgid "Continue to unlocking"
 msgstr "Continuar con el desbloqueo"
 
-#: plinius-boot:7753
+#: plinius-boot:7761
 msgid ""
 "The phone's system does not tell whether the bootloader is unlocked. The "
 "bootloader itself does."
@@ -2818,12 +2818,12 @@ msgstr ""
 "El sistema del teléfono no indica si el bootloader está desbloqueado. El "
 "propio bootloader sí."
 
-#: plinius-boot:7760 plinius-boot:7868 plinius-boot:7909 plinius-boot:7915
-#: plinius-boot:8427 plinius-boot:8454 plinius-boot:9132
+#: plinius-boot:7768 plinius-boot:7876 plinius-boot:7917 plinius-boot:7923
+#: plinius-boot:8435 plinius-boot:8462 plinius-boot:9127
 msgid "Start the bootloader"
 msgstr "Arrancar el bootloader"
 
-#: plinius-boot:7770 plinius-boot:8319
+#: plinius-boot:7778 plinius-boot:8327
 #, python-brace-format
 msgid ""
 "The rescue system is in {name}, so the phone does not start its own system "
@@ -2832,11 +2832,11 @@ msgstr ""
 "El sistema de rescate está en {name}, así que el teléfono no inicia su "
 "propio sistema hasta que se restaure el original."
 
-#: plinius-boot:7776
+#: plinius-boot:7784
 msgid "Change or install systems"
 msgstr "Cambiar o instalar sistemas"
 
-#: plinius-boot:7791
+#: plinius-boot:7799
 msgid ""
 "The boot menu shows once the phone is connected and what is installed has "
 "been read."
@@ -2844,15 +2844,15 @@ msgstr ""
 "El menú de arranque aparece cuando el teléfono está conectado y se ha leído "
 "lo que está instalado."
 
-#: plinius-boot:7810 plinius-boot:7922
+#: plinius-boot:7818 plinius-boot:7930
 msgid "Create backup…"
 msgstr "Crear copia de seguridad…"
 
-#: plinius-boot:7822
+#: plinius-boot:7830
 msgid "Connect the phone to create a backup."
 msgstr "Conecta el teléfono para crear una copia de seguridad."
 
-#: plinius-boot:7824
+#: plinius-boot:7832
 msgid ""
 "The bootloader cannot read partitions. Start the rescue system on the "
 "Systems tab, or the phone's own system."
@@ -2860,7 +2860,7 @@ msgstr ""
 "El bootloader no puede leer particiones. Inicia el sistema de rescate en la "
 "pestaña Sistemas, o el sistema propio del teléfono."
 
-#: plinius-boot:7827
+#: plinius-boot:7835
 msgid ""
 "For a consistent backup of all partitions, start the rescue system on the "
 "Systems tab first."
@@ -2868,31 +2868,31 @@ msgstr ""
 "Para una copia coherente de todas las particiones, inicia primero el sistema "
 "de rescate en la pestaña Sistemas."
 
-#: plinius-boot:7837
+#: plinius-boot:7845
 msgid "Backups of this phone"
 msgstr "Copias de seguridad de este teléfono"
 
-#: plinius-boot:7845
+#: plinius-boot:7853
 msgid "incomplete"
 msgstr "incompleta"
 
-#: plinius-boot:7852
+#: plinius-boot:7860
 msgid "No backups of this phone yet"
 msgstr "Aún no hay copias de este teléfono"
 
-#: plinius-boot:7862
+#: plinius-boot:7870
 msgid "Change systems"
 msgstr "Cambiar de sistema"
 
-#: plinius-boot:7868 plinius-boot:7947 plinius-boot:8454 plinius-boot:9852
+#: plinius-boot:7876 plinius-boot:7955 plinius-boot:8462 plinius-boot:9852
 msgid "Start the rescue system"
 msgstr "Arrancar el sistema de rescate"
 
-#: plinius-boot:7868
+#: plinius-boot:7876
 msgid "See and change the systems"
 msgstr "Ver y cambiar los sistemas"
 
-#: plinius-boot:7871
+#: plinius-boot:7879
 msgid ""
 "Your systems stay untouched until you decide otherwise. The rescue system "
 "only runs while you need it."
@@ -2900,11 +2900,11 @@ msgstr ""
 "Tus sistemas no se tocan hasta que decidas otra cosa. El sistema de rescate "
 "solo se ejecuta mientras lo necesites."
 
-#: plinius-boot:7910
+#: plinius-boot:7918
 msgid "The phone restarts into its bootloader. Nothing on it changes."
 msgstr "El teléfono se reinicia en su bootloader. No cambia nada en él."
 
-#: plinius-boot:7920
+#: plinius-boot:7928
 msgid ""
 "A backup is the way back if something goes wrong. Internal partitions such "
 "as the IMEI data cannot be restored from anywhere else."
@@ -2913,21 +2913,21 @@ msgstr ""
 "particiones internas, como los datos del IMEI, no se pueden restaurar desde "
 "ningún otro sitio."
 
-#: plinius-boot:7936
+#: plinius-boot:7944
 msgid "Go back one page: it explains how to unlock it."
 msgstr "Vuelve una página atrás: allí se explica cómo desbloquearlo."
 
-#: plinius-boot:7945
+#: plinius-boot:7953
 msgid "Starts a small system only in memory; nothing is written to the phone."
 msgstr ""
 "Inicia un pequeño sistema solo en la memoria RAM; no se escribe nada en el "
 "teléfono."
 
-#: plinius-boot:7986
+#: plinius-boot:7994
 msgid "Change a system"
 msgstr "Modificar un sistema"
 
-#: plinius-boot:7987
+#: plinius-boot:7995
 msgid ""
 "Choose a system to install another one on its place, to move it, or to swap "
 "it with another one."
@@ -2935,23 +2935,23 @@ msgstr ""
 "Elige un sistema para instalar otro en su lugar, moverlo o intercambiarlo "
 "con otro."
 
-#: plinius-boot:7989
+#: plinius-boot:7997
 msgid "Free place"
 msgstr "Lugar libre"
 
-#: plinius-boot:8003
+#: plinius-boot:8011
 msgid "There is no system on this memory card yet."
 msgstr "Todavía no hay ningún sistema en esta tarjeta de memoria."
 
-#: plinius-boot:8008
+#: plinius-boot:8016
 msgid "Copies on this PC"
 msgstr "Copias en este PC"
 
-#: plinius-boot:8015
+#: plinius-boot:8023
 msgid "Make room on the memory card"
 msgstr "Liberar espacio en la tarjeta de memoria"
 
-#: plinius-boot:8016
+#: plinius-boot:8024
 #, python-brace-format
 msgid ""
 "{free} are free. A partition that uses little of its space can become "
@@ -2960,46 +2960,46 @@ msgstr ""
 "Hay {free} libres. Una partición que usa poco de su espacio se puede "
 "reducir; el espacio liberado puede alojar un lugar nuevo."
 
-#: plinius-boot:8022
+#: plinius-boot:8030
 #, python-brace-format
 msgid "Make partition {number} smaller"
 msgstr "Reducir la partición {number}"
 
-#: plinius-boot:8028 plinius-boot:8078
+#: plinius-boot:8036 plinius-boot:8086
 msgid "Add a new place"
 msgstr "Añadir un lugar nuevo"
 
-#: plinius-boot:8028
+#: plinius-boot:8036
 #, python-brace-format
 msgid "Two partitions for a system and its data, up to {size} together."
 msgstr "Dos particiones para un sistema y sus datos, hasta {size} en total."
 
-#: plinius-boot:8040
+#: plinius-boot:8048
 msgid "New size in GiB"
 msgstr "Nuevo tamaño en GiB"
 
-#: plinius-boot:8043
+#: plinius-boot:8051
 msgid "Of what the partition holds, in case this goes wrong."
 msgstr "De lo que contiene la partición, por si algo sale mal."
 
-#: plinius-boot:8051
+#: plinius-boot:8059
 msgid "Making room"
 msgstr "Liberando espacio"
 
-#: plinius-boot:8053
+#: plinius-boot:8061
 msgid "There is more room now"
 msgstr "Ahora hay más espacio"
 
-#: plinius-boot:8053
+#: plinius-boot:8061
 msgid "The system on this partition stays as it was."
 msgstr "El sistema de esta partición sigue como estaba."
 
-#: plinius-boot:8055
+#: plinius-boot:8063
 #, python-brace-format
 msgid "Make partition {number} smaller?"
 msgstr "¿Reducir la partición {number}?"
 
-#: plinius-boot:8056
+#: plinius-boot:8064
 msgid ""
 "Its contents stay. It takes a while, and it must not be stopped halfway: "
 "keep the phone connected."
@@ -3007,39 +3007,39 @@ msgstr ""
 "Su contenido se conserva. Tarda un rato y no debe interrumpirse a medias: "
 "mantén el teléfono conectado."
 
-#: plinius-boot:8057
+#: plinius-boot:8065
 msgid "Make smaller"
 msgstr "Reducir"
 
-#: plinius-boot:8062 plinius-boot:8131
+#: plinius-boot:8070 plinius-boot:8139
 msgid "System in GiB"
 msgstr "Sistema en GiB"
 
-#: plinius-boot:8065
+#: plinius-boot:8073
 msgid "Data in GiB"
 msgstr "Datos en GiB"
 
-#: plinius-boot:8074
+#: plinius-boot:8082
 msgid "Adding a place"
 msgstr "Añadiendo un lugar"
 
-#: plinius-boot:8076
+#: plinius-boot:8084
 msgid "The new place is ready"
 msgstr "El lugar nuevo está listo"
 
-#: plinius-boot:8076
+#: plinius-boot:8084
 msgid "You can now install or move a system there."
 msgstr "Ya puedes instalar o mover un sistema allí."
 
-#: plinius-boot:8078
+#: plinius-boot:8086
 msgid "The new partitions are empty and do not touch anything else."
 msgstr "Las particiones nuevas están vacías y no afectan a nada más."
 
-#: plinius-boot:8079
+#: plinius-boot:8087
 msgid "Add"
 msgstr "Añadir"
 
-#: plinius-boot:8091
+#: plinius-boot:8099
 msgid ""
 "Places on the phone itself and a system instead of Volla OS overwrite these "
 "partitions."
@@ -3047,11 +3047,11 @@ msgstr ""
 "Los espacios en el propio teléfono y un sistema en lugar de Volla OS "
 "sobrescriben estas particiones."
 
-#: plinius-boot:8099
+#: plinius-boot:8107
 msgid "Install on the phone itself"
 msgstr "Instalar en el propio teléfono"
 
-#: plinius-boot:8100
+#: plinius-boot:8108
 msgid ""
 "Replaces Volla OS with a system from an image file. It then starts without a "
 "memory card, from storage that is much faster. All data of Volla OS is "
@@ -3061,23 +3061,23 @@ msgstr ""
 "tarjeta de memoria, desde un almacenamiento mucho más rápido. Se borran "
 "todos los datos de Volla OS. Nadie lo ha probado aún en un teléfono real."
 
-#: plinius-boot:8132
+#: plinius-boot:8140
 msgid "The rest of the storage is for your data."
 msgstr "El resto del almacenamiento es para tus datos."
 
-#: plinius-boot:8134 plinius-boot:8199
+#: plinius-boot:8142 plinius-boot:8207
 msgid "I have a backup and accept the loss"
 msgstr "Tengo una copia de seguridad y acepto la pérdida"
 
-#: plinius-boot:8135 plinius-boot:8200
+#: plinius-boot:8143 plinius-boot:8208
 msgid "All data of Volla OS on this phone will be erased."
 msgstr "Se borrarán todos los datos de Volla OS en este teléfono."
 
-#: plinius-boot:8146 plinius-boot:8209
+#: plinius-boot:8154 plinius-boot:8217
 msgid "Nothing was changed: the switch was not turned on."
 msgstr "No se ha cambiado nada: el interruptor no estaba activado."
 
-#: plinius-boot:8156
+#: plinius-boot:8164
 #, python-brace-format
 msgid ""
 "The phone is restarting. Without a memory card it starts the new system. "
@@ -3089,7 +3089,7 @@ msgstr ""
 "arranca ahora el nuevo sistema, diga lo que diga su nombre. Las demás "
 "entradas quedan como están."
 
-#: plinius-boot:8160
+#: plinius-boot:8168
 msgid ""
 "The phone is restarting. Without a memory card it starts the new system. "
 "With one, choose the entry for the system inside the phone in the boot menu, "
@@ -3101,16 +3101,16 @@ msgstr ""
 "hay dentro del teléfono, normalmente la primera: ahora arranca el nuevo "
 "sistema, diga lo que diga su nombre. Las demás entradas quedan como están."
 
-#: plinius-boot:8163
+#: plinius-boot:8171
 msgid "Installing on the phone"
 msgstr "Instalando en el teléfono"
 
-#: plinius-boot:8167
+#: plinius-boot:8175
 #, python-brace-format
 msgid "Replace Volla OS with {name}?"
 msgstr "¿Sustituir Volla OS por {name}?"
 
-#: plinius-boot:8168
+#: plinius-boot:8176
 msgid ""
 "Volla OS can no longer start, and all its data is erased. The way back is a "
 "backup of it, or the Volla OS package. The bootloader and the partition "
@@ -3120,15 +3120,15 @@ msgstr ""
 "necesitas una copia de seguridad o el paquete de Volla OS. El bootloader y "
 "la tabla de particiones no cambian, ni los sistemas de la tarjeta de memoria."
 
-#: plinius-boot:8170
+#: plinius-boot:8178
 msgid "Replace Volla OS"
 msgstr "Sustituir Volla OS"
 
-#: plinius-boot:8177
+#: plinius-boot:8185
 msgid "Places on the phone itself"
 msgstr "Lugares en el propio teléfono"
 
-#: plinius-boot:8178
+#: plinius-boot:8186
 msgid ""
 "An experiment. This takes room from Volla OS and erases all its data. The "
 "boot menu stays on the memory card, so it is needed for these systems too."
@@ -3137,36 +3137,36 @@ msgstr ""
 "borra todos sus datos. El menú de arranque sigue en la tarjeta de memoria, "
 "así que la tarjeta también hace falta para estos sistemas."
 
-#: plinius-boot:8181
+#: plinius-boot:8189
 msgid "Make places on the phone"
 msgstr "Crear lugares en el teléfono"
 
-#: plinius-boot:8181
+#: plinius-boot:8189
 #, python-brace-format
 msgid "Up to {size} can be taken from Volla OS."
 msgstr "Se pueden quitar hasta {size} a Volla OS."
 
-#: plinius-boot:8192
+#: plinius-boot:8200
 msgid "How many places"
 msgstr "Cuántos lugares"
 
-#: plinius-boot:8194
+#: plinius-boot:8202
 msgid "System in GiB, each"
 msgstr "Sistema en GiB, por lugar"
 
-#: plinius-boot:8197
+#: plinius-boot:8205
 msgid "Data in GiB, each"
 msgstr "Datos en GiB, por lugar"
 
-#: plinius-boot:8216
+#: plinius-boot:8224
 msgid "Making places on the phone"
 msgstr "Creando lugares en el teléfono"
 
-#: plinius-boot:8218
+#: plinius-boot:8226
 msgid "The places are ready"
 msgstr "Los lugares están listos"
 
-#: plinius-boot:8219
+#: plinius-boot:8227
 msgid ""
 "Volla OS will be formatted when you write the original back. Check that it "
 "starts, before you install anything: nobody has tried this on a real phone "
@@ -3175,11 +3175,11 @@ msgstr ""
 "Volla OS se formateará cuando restaures el original. Comprueba que arranca "
 "antes de instalar nada: nadie lo ha probado todavía en un teléfono real."
 
-#: plinius-boot:8222
+#: plinius-boot:8230
 msgid "Make places on the phone?"
 msgstr "¿Crear lugares en el teléfono?"
 
-#: plinius-boot:8223
+#: plinius-boot:8231
 msgid ""
 "An experiment: it is not known yet whether Volla OS and its updates get "
 "along with this. All data of Volla OS is erased. The app saves the partition "
@@ -3192,61 +3192,61 @@ msgstr ""
 "desde aquí, pero los datos no vuelven. Haz antes una copia de seguridad de "
 "lo que necesites."
 
-#: plinius-boot:8226
+#: plinius-boot:8234
 msgid "Make places"
 msgstr "Crear lugares"
 
-#: plinius-boot:8231
+#: plinius-boot:8239
 #, python-brace-format
 msgid "Unfinished swap: {titles}"
 msgstr "Intercambio sin terminar: {titles}"
 
-#: plinius-boot:8244
+#: plinius-boot:8252
 msgid "Putting a system back"
 msgstr "Restaurando un sistema"
 
-#: plinius-boot:8246
+#: plinius-boot:8254
 msgid "The system is back"
 msgstr "El sistema ha vuelto"
 
-#: plinius-boot:8246
+#: plinius-boot:8254
 msgid "Restart the phone and check that it starts."
 msgstr "Reinicia el teléfono y comprueba que arranca."
 
-#: plinius-boot:8247
+#: plinius-boot:8255
 #, python-brace-format
 msgid "Put {name} back?"
 msgstr "¿Restaurar {name}?"
 
-#: plinius-boot:8248
+#: plinius-boot:8256
 msgid "What is on its partitions now will be overwritten."
 msgstr "Se sobrescribirá lo que hay ahora en sus particiones."
 
-#: plinius-boot:8248 plinius-boot:8264
+#: plinius-boot:8256 plinius-boot:8272
 msgid "Put back"
 msgstr "Restaurar"
 
-#: plinius-boot:8252
+#: plinius-boot:8260
 msgid "Partition table from before the places on the phone"
 msgstr "Tabla de particiones de antes de los lugares en el teléfono"
 
-#: plinius-boot:8258
+#: plinius-boot:8266
 msgid "Putting the partition table back"
 msgstr "Restaurando la tabla de particiones"
 
-#: plinius-boot:8260
+#: plinius-boot:8268
 msgid "The partition table is back"
 msgstr "La tabla de particiones se ha restaurado"
 
-#: plinius-boot:8261
+#: plinius-boot:8269
 msgid "Volla OS will be formatted when you write the original back."
 msgstr "Volla OS se formateará cuando restaures el original."
 
-#: plinius-boot:8262
+#: plinius-boot:8270
 msgid "Put the partition table back?"
 msgstr "¿Restaurar la tabla de particiones?"
 
-#: plinius-boot:8263
+#: plinius-boot:8271
 msgid ""
 "The places on the phone and the systems on them are gone afterwards, and "
 "Volla OS is formatted once more."
@@ -3254,21 +3254,21 @@ msgstr ""
 "Después, los lugares en el teléfono y los sistemas que contienen "
 "desaparecen, y Volla OS se formatea una vez más."
 
-#: plinius-boot:8269
+#: plinius-boot:8277
 #, python-brace-format
 msgid "Kept in {dir}"
 msgstr "Guardado en {dir}"
 
-#: plinius-boot:8271
+#: plinius-boot:8279
 #, python-brace-format
 msgid "Finished swap, kept in {dir}"
 msgstr "Intercambio terminado, guardado en {dir}"
 
-#: plinius-boot:8301 plinius-boot:8576 plinius-boot:9566
+#: plinius-boot:8309 plinius-boot:8584 plinius-boot:9566
 msgid "Cancelled"
 msgstr "Cancelado"
 
-#: plinius-boot:8302
+#: plinius-boot:8310
 msgid ""
 "The boot menu still shows what it showed before. The partition that was "
 "being written may be incomplete, and a copy on this PC stays."
@@ -3277,7 +3277,7 @@ msgstr ""
 "partición que se estaba escribiendo esté incompleta, y queda una copia en "
 "este PC."
 
-#: plinius-boot:8305
+#: plinius-boot:8313
 #, python-brace-format
 msgid ""
 "{error}\n"
@@ -3290,47 +3290,47 @@ msgstr ""
 "El menú de arranque solo cambia en el último paso, así que sigue mostrando "
 "lo de antes."
 
-#: plinius-boot:8317
+#: plinius-boot:8325
 msgid "When you are done"
 msgstr "Cuando termines"
 
-#: plinius-boot:8333 plinius-boot:8348
+#: plinius-boot:8341 plinius-boot:8356
 msgid "Back to Volla OS or Ubuntu Touch"
 msgstr "Volver a Volla OS o Ubuntu Touch"
 
-#: plinius-boot:8333
+#: plinius-boot:8341
 msgid "How a phone with Plinius gets its system from before back"
 msgstr "Cómo recupera un teléfono con Plinius el sistema que tenía antes"
 
-#: plinius-boot:8367
+#: plinius-boot:8375
 msgid "Where is Plinius now?"
 msgstr "¿Dónde está Plinius ahora?"
 
-#: plinius-boot:8368
+#: plinius-boot:8376
 msgid "When Plinius was installed, the app asked where it should go."
 msgstr "Al instalar Plinius, la aplicación preguntó dónde debía ir."
 
-#: plinius-boot:8369 plinius-boot:9244
+#: plinius-boot:8377 plinius-boot:9243
 msgid "On the memory card"
 msgstr "En la tarjeta de memoria"
 
-#: plinius-boot:8370
+#: plinius-boot:8378
 msgid "The system inside the phone stayed as it was."
 msgstr "El sistema del propio teléfono se quedó como estaba."
 
-#: plinius-boot:8371 plinius-boot:9247 plinius-boot:9410
+#: plinius-boot:8379 plinius-boot:9246 plinius-boot:9409
 msgid "Inside the phone"
 msgstr "En el propio teléfono"
 
-#: plinius-boot:8372
+#: plinius-boot:8380
 msgid "Plinius replaced Volla OS there."
 msgstr "Plinius sustituyó allí a Volla OS."
 
-#: plinius-boot:8396
+#: plinius-boot:8404
 msgid "The system from before is still there"
 msgstr "El sistema de antes sigue ahí"
 
-#: plinius-boot:8397
+#: plinius-boot:8405
 msgid ""
 "Installing on the memory card left the inside of the phone as it was: Volla "
 "OS or Ubuntu Touch, with all its data."
@@ -3338,24 +3338,24 @@ msgstr ""
 "La instalación en la tarjeta de memoria dejó el propio teléfono como estaba: "
 "Volla OS o Ubuntu Touch, con todos sus datos."
 
-#: plinius-boot:8400
+#: plinius-boot:8408
 msgid "Take the memory card out"
 msgstr "Saca la tarjeta de memoria"
 
-#: plinius-boot:8401
+#: plinius-boot:8409
 msgid "Without it the phone starts the system inside, as before."
 msgstr "Sin ella, el teléfono arranca el sistema que lleva dentro, como antes."
 
-#: plinius-boot:8402
+#: plinius-boot:8410
 #, python-brace-format
 msgid "Or choose “{title}” in the boot menu"
 msgstr "O elige «{title}» en el menú de arranque"
 
-#: plinius-boot:8403
+#: plinius-boot:8411
 msgid "Or choose the system inside in the boot menu"
 msgstr "O elige el sistema interno en el menú de arranque"
 
-#: plinius-boot:8404
+#: plinius-boot:8412
 msgid ""
 "With the card in the phone, its boot menu shows for five seconds at every "
 "start. That entry starts the system inside the phone; after five seconds "
@@ -3365,11 +3365,11 @@ msgstr ""
 "cada inicio. Esa entrada arranca el sistema del propio teléfono; pasados "
 "cinco segundos, Plinius arranca solo."
 
-#: plinius-boot:8406
+#: plinius-boot:8414
 msgid "No longer need Plinius?"
 msgstr "¿Ya no necesitas Plinius?"
 
-#: plinius-boot:8407
+#: plinius-boot:8415
 msgid ""
 "Erase the memory card on a computer or in Volla OS, and use it for something "
 "else. Without its boot menu the phone starts only the system inside."
@@ -3378,11 +3378,11 @@ msgstr ""
 "cosa. Sin su menú de arranque, el teléfono solo arranca el sistema que lleva "
 "dentro."
 
-#: plinius-boot:8416
+#: plinius-boot:8424
 msgid "Volla OS from its backup"
 msgstr "Volla OS desde su copia de seguridad"
 
-#: plinius-boot:8417
+#: plinius-boot:8425
 msgid ""
 "Before Plinius went inside the phone, the app made a backup of Volla OS on "
 "this computer. Writing it back erases Plinius with all its files, and Volla "
@@ -3393,16 +3393,16 @@ msgstr ""
 "todos sus archivos, y Volla OS vuelve tal como estaba entonces. Nadie lo ha "
 "probado todavía en un teléfono real."
 
-#: plinius-boot:8421
+#: plinius-boot:8429
 #, python-brace-format
 msgid "Continue with {phone}"
 msgstr "Continuar con {phone}"
 
-#: plinius-boot:8425 plinius-boot:9755
+#: plinius-boot:8433 plinius-boot:9755
 msgid "Waiting for the phone…"
 msgstr "Esperando al teléfono…"
 
-#: plinius-boot:8428
+#: plinius-boot:8436
 msgid ""
 "If the phone does not show up here while Plinius runs, start its bootloader "
 "by hand."
@@ -3410,11 +3410,11 @@ msgstr ""
 "Si el teléfono no aparece aquí mientras funciona Plinius, inicia su "
 "bootloader a mano."
 
-#: plinius-boot:8430
+#: plinius-boot:8438
 msgid "Without a backup"
 msgstr "Sin copia de seguridad"
 
-#: plinius-boot:8431
+#: plinius-boot:8439
 msgid ""
 "Then Volla OS comes back only with Volla's own installation package for this "
 "phone and its instructions. Volla OS starts anew that way: its data from "
@@ -3424,11 +3424,11 @@ msgstr ""
 "para este teléfono y sus instrucciones. Así Volla OS empieza de cero: sus "
 "datos de antes se pierden."
 
-#: plinius-boot:8435
+#: plinius-boot:8443
 msgid "Ubuntu Touch"
 msgstr "Ubuntu Touch"
 
-#: plinius-boot:8436
+#: plinius-boot:8444
 msgid ""
 "Ubuntu Touch comes with its own program for the computer, the UBports "
 "Installer. It installs Ubuntu Touch inside the phone and erases what is "
@@ -3438,15 +3438,15 @@ msgstr ""
 "Installer. Instala Ubuntu Touch en el propio teléfono y borra lo que haya "
 "ahora allí. Esta aplicación no instala Ubuntu Touch."
 
-#: plinius-boot:8451 plinius-boot:8471
+#: plinius-boot:8459 plinius-boot:8479
 msgid "Back to Volla OS"
 msgstr "Volver a Volla OS"
 
-#: plinius-boot:8454
+#: plinius-boot:8462
 msgid "Write Volla OS back"
 msgstr "Restaurar Volla OS"
 
-#: plinius-boot:8457
+#: plinius-boot:8465
 msgid ""
 "Nothing is erased before you confirm it. The rescue system only runs while "
 "it is needed."
@@ -3454,11 +3454,11 @@ msgstr ""
 "No se borra nada hasta que lo confirmes. El sistema de rescate solo funciona "
 "mientras hace falta."
 
-#: plinius-boot:8460
+#: plinius-boot:8468
 msgid "Copy what you still need"
 msgstr "Copia lo que todavía necesites"
 
-#: plinius-boot:8461
+#: plinius-boot:8469
 msgid ""
 "Writing Volla OS back erases Plinius on the phone with all its files. Copy "
 "what you still need to this computer first."
@@ -3466,11 +3466,11 @@ msgstr ""
 "Restaurar Volla OS borra Plinius del teléfono con todos sus archivos. Copia "
 "antes a este ordenador lo que todavía necesites."
 
-#: plinius-boot:8474
+#: plinius-boot:8482
 msgid "Volla OS is inside the phone"
 msgstr "Volla OS está en el teléfono"
 
-#: plinius-boot:8475
+#: plinius-boot:8483
 msgid ""
 "There is nothing to write back. Leave the rescue system, and the phone "
 "starts Volla OS."
@@ -3478,15 +3478,15 @@ msgstr ""
 "No hay nada que restaurar. Sal del sistema de rescate y el teléfono "
 "arrancará Volla OS."
 
-#: plinius-boot:8483
+#: plinius-boot:8491
 msgid "Looking for the backup of Volla OS…"
 msgstr "Buscando la copia de seguridad de Volla OS…"
 
-#: plinius-boot:8501
+#: plinius-boot:8509
 msgid "No backup of Volla OS found"
 msgstr "No se encontró ninguna copia de seguridad de Volla OS"
 
-#: plinius-boot:8502
+#: plinius-boot:8510
 #, python-brace-format
 msgid ""
 "The app finds no backup in {dir} that it made of this phone while Volla OS "
@@ -3500,15 +3500,15 @@ msgstr ""
 "instalación propio de Volla para este teléfono y sus instrucciones; sus "
 "datos de antes se pierden."
 
-#: plinius-boot:8506
+#: plinius-boot:8514
 msgid "Choose the storage location…"
 msgstr "Elegir la ubicación de almacenamiento…"
 
-#: plinius-boot:8512
+#: plinius-boot:8520
 msgid "The backup of Volla OS"
 msgstr "La copia de seguridad de Volla OS"
 
-#: plinius-boot:8513
+#: plinius-boot:8521
 #, python-brace-format
 msgid ""
 "Made on {date}, while Volla OS was inside the phone. These partitions are "
@@ -3517,40 +3517,40 @@ msgstr ""
 "Hecha el {date}, cuando Volla OS estaba en el teléfono. Se restauran estas "
 "particiones; nadie lo ha probado todavía en un teléfono real."
 
-#: plinius-boot:8520
+#: plinius-boot:8528
 msgid "Without your data from then"
 msgstr "Sin tus datos de entonces"
 
-#: plinius-boot:8521
+#: plinius-boot:8529
 msgid ""
 "Unlocking the bootloader had erased it. Volla OS starts as on its first day."
 msgstr ""
 "Desbloquear el bootloader los había borrado. Volla OS arranca como el primer "
 "día."
 
-#: plinius-boot:8523
+#: plinius-boot:8531
 msgid "With much data this takes a long time. Keep the phone connected."
 msgstr "Con muchos datos esto tarda bastante. Mantén el teléfono conectado."
 
-#: plinius-boot:8524 plinius-boot:9425
+#: plinius-boot:8532 plinius-boot:9425
 msgid "I have copied what I still need"
 msgstr "He copiado lo que todavía necesito"
 
-#: plinius-boot:8525 plinius-boot:9426
+#: plinius-boot:8533 plinius-boot:9426
 #, python-brace-format
 msgid "{Name} is erased with all its data."
 msgstr "{Name} se borra con todos sus datos."
 
-#: plinius-boot:8526
+#: plinius-boot:8534
 #, python-brace-format
 msgid "Erase {name} and write Volla OS back"
 msgstr "Borrar {name} y restaurar Volla OS"
 
-#: plinius-boot:8535
+#: plinius-boot:8543
 msgid "Write Volla OS back?"
 msgstr "¿Restaurar Volla OS?"
 
-#: plinius-boot:8536
+#: plinius-boot:8544
 #, python-brace-format
 msgid ""
 "{Name} and everything on it is erased: apps, files and settings. Volla OS "
@@ -3559,19 +3559,19 @@ msgstr ""
 "{Name} y todo lo que contiene se borran: aplicaciones, archivos y ajustes. "
 "Volla OS vuelve tal como estaba el {date}. Esto no se puede deshacer."
 
-#: plinius-boot:8538
+#: plinius-boot:8546
 msgid "Erase and write back"
 msgstr "Borrar y restaurar"
 
-#: plinius-boot:8544
+#: plinius-boot:8552
 msgid "Writing Volla OS back"
 msgstr "Restaurando Volla OS"
 
-#: plinius-boot:8568
+#: plinius-boot:8576
 msgid "Volla OS is back"
 msgstr "Volla OS ha vuelto"
 
-#: plinius-boot:8569
+#: plinius-boot:8577
 #, python-brace-format
 msgid ""
 "The phone is starting Volla OS; the first start can take a few minutes. With "
@@ -3581,7 +3581,7 @@ msgstr ""
 "minutos. Con una tarjeta de memoria en el teléfono, elige «{title}» en su "
 "menú de arranque."
 
-#: plinius-boot:8571
+#: plinius-boot:8579
 msgid ""
 "The phone is starting Volla OS; the first start can take a few minutes. With "
 "a memory card in the phone, choose the entry for the system inside the phone "
@@ -3592,7 +3592,7 @@ msgstr ""
 "arranque la entrada del sistema que hay dentro del teléfono, normalmente la "
 "primera."
 
-#: plinius-boot:8577
+#: plinius-boot:8585
 msgid ""
 "The phone still starts the rescue system. A partition that was being written "
 "may be incomplete: write the backup back once more before you use the phone."
@@ -3601,7 +3601,7 @@ msgstr ""
 "estaba escribiendo puede estar incompleta: restaura la copia de seguridad "
 "otra vez antes de usar el teléfono."
 
-#: plinius-boot:8580 plinius-boot:9571
+#: plinius-boot:8588 plinius-boot:9571
 #, python-brace-format
 msgid ""
 "{error}\n"
@@ -3613,18 +3613,18 @@ msgstr ""
 "El teléfono aún tiene el sistema de rescate, así que puedes volver a "
 "intentarlo."
 
-#: plinius-boot:8582
+#: plinius-boot:8590
 msgid "Volla OS was not written back"
 msgstr "Volla OS no se ha restaurado"
 
-#: plinius-boot:8594 plinius-boot:9121
+#: plinius-boot:8602 plinius-boot:9116
 msgid ""
 "On the phone, open Settings → About phone and tap “Build number” seven times."
 msgstr ""
 "En el teléfono, abre Ajustes → Información del teléfono y toca siete veces "
 "«Número de compilación»."
 
-#: plinius-boot:8595
+#: plinius-boot:8603
 msgid ""
 "Open Settings → System → Developer options and turn on “OEM unlocking” and "
 "“USB debugging”."
@@ -3632,7 +3632,7 @@ msgstr ""
 "Abre Ajustes → Sistema → Opciones para desarrolladores y activa «Desbloqueo "
 "de OEM» y «Depuración por USB»."
 
-#: plinius-boot:8596
+#: plinius-boot:8604
 msgid ""
 "Connect the phone to this computer with a USB-C cable and allow USB "
 "debugging on the phone."
@@ -3640,15 +3640,15 @@ msgstr ""
 "Conecta el teléfono a este ordenador con un cable USB-C y permite la "
 "depuración por USB en el teléfono."
 
-#: plinius-boot:8624
+#: plinius-boot:8632
 msgid "Connect"
 msgstr "Conectar"
 
-#: plinius-boot:8624
+#: plinius-boot:8632
 msgid "Check"
 msgstr "Comprobar"
 
-#: plinius-boot:8624 plinius-boot:8891 plinius-boot:9024
+#: plinius-boot:8632 plinius-boot:8884 plinius-boot:9017
 msgid "Download"
 msgstr "Descargar"
 
@@ -3661,110 +3661,105 @@ msgstr "Imagen de Plinius"
 msgid "Plinius {version}"
 msgstr "Plinius {version}"
 
-#: plinius-boot:8831 plinius-boot:9300
+#: plinius-boot:8831 plinius-boot:9299
 msgid "Plinius"
 msgstr "Plinius"
 
-#: plinius-boot:8847
+#: plinius-boot:8840
 msgid "Checking the image… A compressed one takes a few minutes."
 msgstr "Comprobando la imagen… Una comprimida tarda unos minutos."
 
-#: plinius-boot:8853
+#: plinius-boot:8846
 msgid "Pause"
 msgstr "Pausar"
 
-#: plinius-boot:8860
+#: plinius-boot:8853
 #, python-brace-format
 msgid "{size}, ready"
 msgstr "{size}, listo"
 
-#: plinius-boot:8862 plinius-boot:8882
+#: plinius-boot:8855 plinius-boot:8875
 msgid "Other file…"
 msgstr "Otro archivo…"
 
-#: plinius-boot:8867
+#: plinius-boot:8860
 msgid "Looking for the newest version…"
 msgstr "Buscando la versión más reciente…"
 
-#: plinius-boot:8869
+#: plinius-boot:8862
 #, python-brace-format
 msgid "Paused: {done} of {total}"
 msgstr "En pausa: {done} de {total}"
 
-#: plinius-boot:8873
+#: plinius-boot:8866
 msgid "Resume"
 msgstr "Reanudar"
 
-#: plinius-boot:8878
-#, python-brace-format
-msgid "{size}, downloaded when you check the phone"
-msgstr "{size}, se descarga al comprobar el teléfono"
-
-#: plinius-boot:8887
-#, python-brace-format
-msgid "The download did not finish: {error}"
-msgstr "La descarga no terminó: {error}"
-
-#: plinius-boot:8888
+#: plinius-boot:8871 plinius-boot:8881
 #, python-brace-format
 msgid "{size} to download, from {host}"
 msgstr "{size} para descargar, desde {host}"
 
-#: plinius-boot:8891 plinius-boot:9071
+#: plinius-boot:8880
+#, python-brace-format
+msgid "The download did not finish: {error}"
+msgstr "La descarga no terminó: {error}"
+
+#: plinius-boot:8884 plinius-boot:9066
 msgid "Try again"
 msgstr "Volver a intentarlo"
 
-#: plinius-boot:8896
+#: plinius-boot:8889
 msgid "No download is offered right now"
 msgstr "Ahora no se ofrece ninguna descarga"
 
-#: plinius-boot:8896
+#: plinius-boot:8889
 msgid "none published yet"
 msgstr "aún no se ha publicado ninguna"
 
-#: plinius-boot:8898
+#: plinius-boot:8891
 msgid "Choose a file…"
 msgstr "Elegir un archivo…"
 
-#: plinius-boot:8908
+#: plinius-boot:8901
 #, python-brace-format
 msgid "{done} of {total}"
 msgstr "{done} de {total}"
 
-#: plinius-boot:8920 plinius-boot:9398
+#: plinius-boot:8913 plinius-boot:9397
 msgid "Install Plinius"
 msgstr "Instalar Plinius"
 
-#: plinius-boot:8923
+#: plinius-boot:8916
 msgid "Back to Volla OS or Ubuntu Touch…"
 msgstr "Volver a Volla OS o Ubuntu Touch…"
 
-#: plinius-boot:8924
+#: plinius-boot:8917
 msgid "Advanced…"
 msgstr "Avanzado…"
 
-#: plinius-boot:8934
+#: plinius-boot:8927
 msgid "Systems, boot menu, backups and the rescue system"
 msgstr ""
 "Sistemas, menú de arranque, copias de seguridad y el sistema de rescate"
 
-#: plinius-boot:8974
+#: plinius-boot:8967
 msgid "paused"
 msgstr "en pausa"
 
-#: plinius-boot:8983 plinius-boot:9559
+#: plinius-boot:8976 plinius-boot:9559
 msgid "Plinius is installed"
 msgstr "Plinius está instalado"
 
-#: plinius-boot:8984
+#: plinius-boot:8977
 msgid "You can disconnect the phone."
 msgstr "Puedes desconectar el teléfono."
 
-#: plinius-boot:8988
+#: plinius-boot:8981
 msgid "Installing… The progress is on the page in front."
 msgstr "Instalando… El progreso se ve en la página de delante."
 
-#: plinius-boot:8997
+#: plinius-boot:8990
 msgid ""
 "Plinius is made for the Volla Phone Plinius and Plinius Plus only. Backups "
 "of this phone are under Advanced, in the menu at the top right."
@@ -3773,15 +3768,19 @@ msgstr ""
 "copias de seguridad de este teléfono están en Avanzado, en el menú de arriba "
 "a la derecha."
 
-#: plinius-boot:9006
+#: plinius-boot:8999
 msgid "The phone cannot be used yet"
 msgstr "Todavía no se puede usar el teléfono"
 
-#: plinius-boot:9037
+#: plinius-boot:9020 plinius-boot:9214
+msgid "Choose an image file…"
+msgstr "Elegir un archivo de imagen…"
+
+#: plinius-boot:9033
 msgid "Check the memory card"
 msgstr "Comprobar la tarjeta de memoria"
 
-#: plinius-boot:9038
+#: plinius-boot:9034
 msgid ""
 "Only the rescue system can read the memory card, so the phone restarts into "
 "it. Nothing is erased without asking you first."
@@ -3789,11 +3788,11 @@ msgstr ""
 "Solo el sistema de rescate puede leer la tarjeta de memoria, así que el "
 "teléfono se reinicia en él. No se borra nada sin preguntarte antes."
 
-#: plinius-boot:9041 plinius-boot:9044
+#: plinius-boot:9037 plinius-boot:9040
 msgid "Check the phone"
 msgstr "Comprobar el teléfono"
 
-#: plinius-boot:9042
+#: plinius-boot:9038
 msgid ""
 "Click “Check the phone” below. The phone restarts a few times for this; "
 "nothing is erased without asking you first."
@@ -3801,30 +3800,30 @@ msgstr ""
 "Haz clic abajo en «Comprobar el teléfono». El teléfono se reinicia varias "
 "veces; no se borra nada sin preguntarte antes."
 
-#: plinius-boot:9045
+#: plinius-boot:9041
 msgid "Volla Phone Plinius"
 msgstr "Volla Phone Plinius"
 
-#: plinius-boot:9045
+#: plinius-boot:9041
 msgid "Phone model"
 msgstr "Modelo de teléfono"
 
-#: plinius-boot:9046 plinius-boot:9052 plinius-boot:9053
+#: plinius-boot:9042 plinius-boot:9048 plinius-boot:9049
 msgid "Checked after the click below"
 msgstr "Se comprueba tras hacer clic abajo"
 
-#: plinius-boot:9049
+#: plinius-boot:9045
 msgid ""
 "Unlocking it erases all data on the phone. Copy what you still need first."
 msgstr ""
 "Desbloquearlo borra todos los datos del teléfono. Copia antes lo que aún "
 "necesites."
 
-#: plinius-boot:9119
+#: plinius-boot:9114
 msgid "Turn on OEM unlocking"
 msgstr "Activa el desbloqueo OEM"
 
-#: plinius-boot:9120
+#: plinius-boot:9115
 msgid ""
 "On the phone, then continue here. The phone restarts into the bootloader by "
 "itself."
@@ -3832,11 +3831,11 @@ msgstr ""
 "En el teléfono; luego sigue aquí. El teléfono se reinicia solo en el "
 "bootloader."
 
-#: plinius-boot:9127
+#: plinius-boot:9122
 msgid "Restarting into the bootloader"
 msgstr "Reiniciando en el bootloader"
 
-#: plinius-boot:9133
+#: plinius-boot:9128
 msgid ""
 "The system on the phone does not let the app restart it. Please start the "
 "bootloader by hand."
@@ -3844,23 +3843,23 @@ msgstr ""
 "El sistema del teléfono no deja que la aplicación lo reinicie. Arranca el "
 "bootloader a mano, por favor."
 
-#: plinius-boot:9148
+#: plinius-boot:9143
 msgid "The bootloader does not answer as expected"
 msgstr "El bootloader no responde como se esperaba"
 
-#: plinius-boot:9149
+#: plinius-boot:9144
 msgid "Restart the phone into the bootloader and connect it again."
 msgstr "Reinicia el teléfono en el bootloader y vuelve a conectarlo."
 
-#: plinius-boot:9151
+#: plinius-boot:9146
 msgid "Starting the rescue system"
 msgstr "Arrancando el sistema de rescate"
 
-#: plinius-boot:9162
+#: plinius-boot:9157
 msgid "OEM unlocking is still off"
 msgstr "El desbloqueo OEM sigue desactivado"
 
-#: plinius-boot:9163
+#: plinius-boot:9158
 msgid ""
 "It is turned on in Volla OS. The phone restarts into it, then this page "
 "shows what to do."
@@ -3868,11 +3867,11 @@ msgstr ""
 "Se activa en Volla OS. El teléfono se reinicia en él y luego esta página "
 "muestra qué hacer."
 
-#: plinius-boot:9164
+#: plinius-boot:9159
 msgid "Restart into Volla OS"
 msgstr "Reiniciar en Volla OS"
 
-#: plinius-boot:9168
+#: plinius-boot:9163
 msgid ""
 "Plinius needs it. Unlocking erases all data on the phone: apps, photos, "
 "messages and accounts."
@@ -3880,15 +3879,15 @@ msgstr ""
 "Plinius lo necesita. Desbloquear borra todos los datos del teléfono: apps, "
 "fotos, mensajes y cuentas."
 
-#: plinius-boot:9172
+#: plinius-boot:9167
 msgid "Unlock and erase…"
 msgstr "Desbloquear y borrar…"
 
-#: plinius-boot:9211
+#: plinius-boot:9210
 msgid "Download Plinius"
 msgstr "Descargar Plinius"
 
-#: plinius-boot:9212
+#: plinius-boot:9211
 msgid ""
 "The phone is ready. Once Plinius is downloaded and checked, it goes on by "
 "itself."
@@ -3896,15 +3895,11 @@ msgstr ""
 "El teléfono está listo. En cuanto Plinius esté descargado y comprobado, "
 "sigue solo."
 
-#: plinius-boot:9215
-msgid "Choose an image file…"
-msgstr "Elegir un archivo de imagen…"
-
-#: plinius-boot:9243
+#: plinius-boot:9242
 msgid "Where should Plinius go?"
 msgstr "¿Dónde debe ir Plinius?"
 
-#: plinius-boot:9245
+#: plinius-boot:9244
 #, python-brace-format
 msgid ""
 "Recommended. {Name} stays inside the phone, and at each start a menu lets "
@@ -3913,7 +3908,7 @@ msgstr ""
 "Recomendado. {Name} se queda en el teléfono y en cada arranque un menú te "
 "deja elegir."
 
-#: plinius-boot:9248
+#: plinius-boot:9247
 #, python-brace-format
 msgid ""
 "Replaces {name}: everything on it is erased. Plinius then starts without a "
@@ -3922,15 +3917,15 @@ msgstr ""
 "Reemplaza {name}: se borra todo lo que contiene. Plinius arranca entonces "
 "sin tarjeta de memoria, y más rápido."
 
-#: plinius-boot:9258
+#: plinius-boot:9257
 msgid "Look again"
 msgstr "Volver a mirar"
 
-#: plinius-boot:9270
+#: plinius-boot:9269
 msgid "There is no free space on the card. Choose what Plinius should replace:"
 msgstr "No hay espacio libre en la tarjeta. Elige qué debe reemplazar Plinius:"
 
-#: plinius-boot:9289
+#: plinius-boot:9288
 #, python-brace-format
 msgid ""
 "No memory card found. Put one of {size} or more into the phone, then look "
@@ -3939,7 +3934,7 @@ msgstr ""
 "No se encontró ninguna tarjeta de memoria. Pon una de {size} o más en el "
 "teléfono y vuelve a buscar."
 
-#: plinius-boot:9292
+#: plinius-boot:9291
 #, python-brace-format
 msgid ""
 "The memory card is too small: Plinius needs {need} or more, this one has "
@@ -3948,7 +3943,7 @@ msgstr ""
 "La tarjeta de memoria es demasiado pequeña: Plinius necesita {need} o más, "
 "esta tiene {size}."
 
-#: plinius-boot:9295
+#: plinius-boot:9294
 msgid ""
 "There is no free space on the card, and none of its systems can be replaced. "
 "Setting it up anew would erase everything on it; that is under Advanced in "
@@ -3958,23 +3953,23 @@ msgstr ""
 "reemplazar. Configurarla de nuevo borraría todo; eso está en Avanzado, en el "
 "menú."
 
-#: plinius-boot:9301
+#: plinius-boot:9300
 msgid "Change"
 msgstr "Cambiar"
 
-#: plinius-boot:9312 plinius-boot:9351
+#: plinius-boot:9311 plinius-boot:9350
 msgid "Language"
 msgstr "Idioma"
 
-#: plinius-boot:9351
+#: plinius-boot:9350
 msgid "The keyboard follows it. Settings on the phone change both later."
 msgstr "El teclado la sigue. Los Ajustes del teléfono cambian ambos más tarde."
 
-#: plinius-boot:9362 plinius-boot:9364
+#: plinius-boot:9361 plinius-boot:9363
 msgid "PIN"
 msgstr "PIN"
 
-#: plinius-boot:9363
+#: plinius-boot:9362
 msgid ""
 "Plinius asks for it on the lock screen. Choose 4 to 12 digits and keep it in "
 "mind."
@@ -3982,23 +3977,23 @@ msgstr ""
 "Plinius lo pide en la pantalla de bloqueo. Elige de 4 a 12 dígitos y "
 "recuérdalo bien."
 
-#: plinius-boot:9364
+#: plinius-boot:9363
 msgid "Repeat PIN"
 msgstr "Repetir PIN"
 
-#: plinius-boot:9392
+#: plinius-boot:9391
 msgid "Choose above where Plinius should go."
 msgstr "Elige arriba dónde debe ir Plinius."
 
-#: plinius-boot:9394
+#: plinius-boot:9393
 msgid "Choose above what Plinius should replace."
 msgstr "Elige arriba qué debe reemplazar Plinius."
 
-#: plinius-boot:9396 plinius-boot:9416
+#: plinius-boot:9395 plinius-boot:9416
 msgid "This takes up to an hour. Keep the phone connected."
 msgstr "Esto tarda hasta una hora. Mantén el teléfono conectado."
 
-#: plinius-boot:9398
+#: plinius-boot:9397
 msgid "Erase and install Plinius"
 msgstr "Borrar e instalar Plinius"
 
@@ -4361,6 +4356,10 @@ msgstr "Todas las herramientas funcionan."
 #: plinius-boot:9972
 msgid "Back up and flash Volla and FuriLabs phones."
 msgstr "Copias de seguridad y flasheo de teléfonos Volla y FuriLabs."
+
+#, python-brace-format
+#~ msgid "{size}, downloaded when you check the phone"
+#~ msgstr "{size}, se descarga al comprobar el teléfono"
 
 #~ msgid ""
 #~ "With a memory card in the phone, its boot menu appears for a few seconds. "

@@ -197,7 +197,7 @@ if zstd is None:
 APP_ID = "org.plinius.Boot"
 # A proper name, not translated
 APP_NAME = "Plinius Boot"
-VERSION = "0.40"
+VERSION = "0.41"
 HERE = os.path.dirname(os.path.realpath(__file__))
 # Data lies next to the bin folder: /usr/share for the package, ~/.local/share after install.sh,
 # /app/share in the Flatpak
@@ -4176,6 +4176,13 @@ def missing_backup(backups, device, names, empty=()):
     return [n for n in names if n not in held]
 
 
+def backup_needed(device):
+    """Whether putting a system in place of the one inside the phone waits for a backup of it, the way back.
+    Not when that is Plinius, which this app put there: a backup of it is no way back to Volla OS (see
+    volla_way_back), and what the user still needs of it they confirm to have copied."""
+    return ((getattr(device, "layout", None) or {}).get("phone") or {}).get("kind") != "plinius"
+
+
 def backup_first(names):
     """The message when a change of the phone's own storage waits for a backup of names."""
     return _("Back up {names} first: that is the way back. Nothing was changed.").format(names=", ".join(names))
@@ -4315,14 +4322,15 @@ def run_install_phone(job, device, config, image, system_size, restart=True, pin
     """Puts a system in place of Volla OS. Until the last step the phone still starts the rescue system, so
     a failure or a cancel can simply be repeated. Each file goes in under another name and is renamed last,
     and init_boot, which holds the rescue system, is written last of all. Only once a backup holds what it
-    overwrites (see missing_backup; empty is passed on)."""
+    overwrites (see missing_backup; empty is passed on), unless that is Plinius (see backup_needed)."""
     access, serial = device.access, device.serial
     problem = phone_install_problem(device, config, image, system_size)
     if problem:
         raise Failed(problem)
     check_identity(device)
     suffix = pending_rescue(config, serial)["partition"][len("init_boot"):]
-    missing = missing_backup(list_backups(backup_dir(config)), device, phone_changes(suffix), empty)
+    missing = missing_backup(list_backups(backup_dir(config)), device, phone_changes(suffix), empty) \
+        if backup_needed(device) else []
     if missing:
         raise Failed(backup_first(missing))
     run_checked(access, "plinius-partlinks", 120, _("Reading the partition table"))
@@ -8700,17 +8708,15 @@ class DownloadProgress:
 
 class ImageSource:
     """The image of Plinius for the guided installation, one for the whole app: the newest one on the
-    server, or a file the user chose. The newest one is only looked up at the start; it is downloaded
-    once the user decides to install (want), not over a metered connection, and is only checked if it is
-    here already. Pages that show it register in listeners and get image_changed() and image_progress()."""
+    server, or a file the user chose. The newest one is only looked up at the start; it is downloaded only
+    when the user clicks Download (start_download), and is only checked if it is here already. Pages that
+    show it register in listeners and get image_changed() and image_progress()."""
 
     def __init__(self, win):
         self.win = win
         self.image, self.problems, self.checking = None, {}, False
         self.offer, self.offer_error, self.looking = None, "", True
         self.job, self.downloaded, self.download_error = None, (0, 0), ""
-        # The user decided to install before the newest image was known: download it once it is
-        self.wanted = False
         self.listeners = {}
 
     def changed(self):
@@ -8725,7 +8731,7 @@ class ImageSource:
         if offer and not self.image and not self.job:
             path = os.path.join(IMAGES, offer["name"])
             complete = os.path.isfile(path) and os.path.getsize(path) == offer["size"]
-            if complete or self.wanted and not metered():
+            if complete:
                 self.start_download()
                 return False
         if not offer and not self.image:
@@ -8735,12 +8741,6 @@ class ImageSource:
                 return False
         self.changed()
         return False
-
-    def want(self):
-        """The user decided to install: now the newest image is downloaded, unless there is one already."""
-        self.wanted = True
-        if self.offer and not (self.image or self.job or self.checking) and not metered():
-            self.start_download()
 
     def start_download(self):
         self.job = job = Job(DownloadProgress(self))
@@ -8831,13 +8831,6 @@ class ImageSource:
         return self.offer["name"] if self.offer else _("Plinius")
 
 
-def metered():
-    try:
-        return Gio.NetworkMonitor.get_default().get_network_metered()
-    except GLib.Error:
-        return False
-
-
 def image_row(source, owner, change=False, pending=False):
     """One row for where the image stands: looking, downloading (with a bar), checking, ready, or what
     to do. pending: before the user decided to install, the newest image is only named, not offered for
@@ -8875,8 +8868,8 @@ def image_row(source, owner, change=False, pending=False):
             r.add_suffix(resume)
         return r
     if source.offer and pending and not source.download_error:
-        r = row(source.title(), _("{size}, downloaded when you check the phone").format(
-            size=size_text(source.offer["size"])))
+        r = row(source.title(), _("{size} to download, from {host}").format(
+            size=size_text(source.offer["size"]), host=urllib.parse.urlsplit(IMAGE_INDEX).netloc))
         r.add_prefix(Gtk.Image(icon_name="folder-download-symbolic"))
         if change:
             other = Gtk.Button(label=_("Other file…"), valign=Gtk.Align.CENTER)
@@ -8910,8 +8903,8 @@ def show_image_progress(source, owner):
 
 class InstallPage(FollowingPage):
     """Plinius on the phone in four steps (STEPS). Connect is the start page; here: Check (into the
-    bootloader, unlock if needed, start the rescue system and read the memory card), Download (started
-    by Check and running meanwhile; shown only if the phone is ready first), then Install (a summary
+    bootloader, unlock if needed, start the rescue system and read the memory card), Download (only on a
+    click, which can come during Check already; shown only if the phone is ready first), then Install (a summary
     with one button, details behind Change). It follows the phone through its
     restarts (see FollowingPage) and does each automatic step once. Unlocking and erasing something
     wait for a click."""
@@ -9019,10 +9012,13 @@ class InstallPage(FollowingPage):
             self.in_bootloader(prefs)
         else:
             self.in_system(prefs)
-        # Meanwhile the download: to pause or resume it without waiting for its own step
-        if self.current == CHECK and (self.source.job or self.source.paused()):
+        # Meanwhile the download: to start, pause or resume it, or choose a file, without waiting for its own step
+        if self.current == CHECK and not self.source.image:
             self.meanwhile = Adw.PreferencesGroup(title=_("Download"))
             self.meanwhile.add(image_row(self.source, self))
+            if self.source.offer:
+                self.meanwhile.add(button_row(_("Choose an image file…"), "document-open-symbolic",
+                                              self.source.choose_file))
             prefs.add(self.meanwhile)
 
     # Step 2: check
@@ -9061,7 +9057,6 @@ class InstallPage(FollowingPage):
 
     def start(self):
         self.started = True
-        self.source.want()
         self.render()
 
     def add_status(self, prefs, title):
@@ -9416,7 +9411,8 @@ class InstallPage(FollowingPage):
         inside = self.inside()
         empty = INTERNAL_CHANGES if self.erased else ()
         names = phone_changes(pending_rescue(config, d.serial)["partition"][len("init_boot"):])
-        missing = self.add_volla_backup(prefs, names, empty)
+        # Plinius inside already: no backup of it is asked for, the switch below is enough
+        missing = self.add_volla_backup(prefs, names, empty) if backup_needed(d) else []
         group = Adw.PreferencesGroup(description=_("This takes up to an hour. Keep the phone connected."))
         self.go_button = button_row(_("Erase {name} and install").format(**inside), "system-software-install-symbolic",
                                     lambda: self.run(lambda job: run_install_phone(

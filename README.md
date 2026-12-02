@@ -16,8 +16,9 @@ reaches the phone over the USB network and mounts nothing, which makes a backup 
 ## Installing Plinius
 
 The app goes in four steps, shown as a bar at the top: **Connect, Check, Download, Install**. One button
-per step; what is not needed right away is folded away. The download runs while the phone is checked: the
-bar shows its progress under its step, and ticks it when it is done before the check.
+per step; what is not needed right away is folded away. The download starts only on a click, which can
+come while the phone is checked: the bar shows its progress under its step, and ticks it when it is done
+before the check.
 
 1. **Connect:** the start page asks for the cable; how to turn on the developer options, "OEM unlocking"
    and "USB debugging" is folded under it. It names the newest image from
@@ -26,15 +27,15 @@ bar shows its progress under its step, and ticks it when it is done before the c
    once the app knows phones: connected ones are listed with what to do (a phone in the USB network whose
    system needs a login says so, with the button), the known ones that are not connected are folded under
    "Earlier phones and backups".
-2. **Check:** what is known about the phone so far, then one click. That click decides: only now the image
-   starts downloading (step 3). The app goes on by itself while the phone restarts: into the bootloader, unlocking it if it is still locked (this erases the phone's data and
+2. **Check:** what is known about the phone so far, then one click. The app goes on by itself while the
+   phone restarts: into the bootloader, unlocking it if it is still locked (this erases the phone's data and
    waits for a click and Volume up on the phone), into the rescue system, which reads the memory card. If
    "OEM unlocking" is still off, the app restarts the phone into Volla OS, shows the two taps there, and
    after "Continue" takes it back to the bootloader.
-3. **Download:** into `~/.local/share/plinius-boot/images`, over a metered connection only on a click; an
-   image downloaded before is only checked. **Pause** keeps what came so far as `.part`, and **Resume** goes
+3. **Download:** into `~/.local/share/plinius-boot/images`, only when **Download** is clicked; **Choose an
+   image file…** takes one from this computer instead. An image downloaded before is only checked. **Pause** keeps what came so far as `.part`, and **Resume** goes
    on from there, as does a download that stopped by itself or with the app; a damaged one is deleted.
-   Pausing and resuming also work during step 2, below what the page shows there. The folder keeps two images, the new one and the one before it; older ones and unfinished
+   Starting, pausing, resuming and choosing a file also work during step 2, below what the page shows there. The folder keeps two images, the new one and the one before it; older ones and unfinished
    downloads of them leave. If nothing is published, an image file is chosen instead. The step shows only if
    the phone is ready before the image, and goes on by itself once the image is checked.
 4. **Install:** first the question where Plinius should go, with nothing chosen: **on the memory card**
@@ -47,7 +48,8 @@ bar shows its progress under its step, and ticks it when it is done before the c
    the phone, the page first asks for a backup of Volla OS on this computer, as the way back: one status, one
    button, and a page with only the storage location and the size. Which partitions that is (the boot
    partitions of the slot, `userdata` unless unlocking just erased it, `init_boot` with its original) is said
-   on the Advanced pages only. Where it
+   on the Advanced pages only. With Plinius inside already, no backup is asked for: one of Plinius is no way
+   back to Volla OS, and the switch "I have copied what I still need" is enough. Where it
    goes on the card is chosen by the app, the safest way first, and said without partition numbers:
    - **A card with a boot menu** (set up by the Volla Boot Manager or by this app): unused partitions, or
      free space for a new place, both shown as "into the free space", where nothing is lost. If neither is
