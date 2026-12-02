@@ -1669,6 +1669,28 @@ if app.Gdk.Display.get_default() is not None and os.environ.get("GDK_BACKEND") =
     returning.render()
     check("Volla OS inside already: only the way out of the rescue system", "Volla OS is inside the phone" in
           texts(returning) and "Write original back and restart" in texts(returning))
+    # In the rescue system while the card is still read: the download shows meanwhile, then once under its step
+    reading = []
+    app.in_thread = lambda work, done: reading.append(done)
+    win.images = app.ImageSource(None)
+    win.images.looking, win.images.job = False, object()
+    fresh = app.Device("ssh:fresh", "ssh", WayBackAccess(), {"serial": "S1", "os_id": app.RESCUE_ID, "slot": "b",
+                                                             "codename": "ansuz"})
+    install = app.InstallPage(win, fresh)
+
+    def download_rows():
+        return [w for w in widgets(install) if isinstance(w, app.Adw.ActionRow)
+                and w.get_title() == "Downloading Plinius"]
+
+    def groups():
+        return [w.get_title() for w in widgets(install) if isinstance(w, app.Adw.PreferencesGroup)]
+
+    check("the card still being read: the download shows meanwhile",
+          len(reading) == 1 and "Download" in groups() and len(download_rows()) == 1)
+    reading.pop()(dict(phone.layout), None)
+    check("the card read: the download once, under its own step",
+          "Download Plinius" in groups() and "Download" not in groups() and len(download_rows()) == 1
+          and install.download_row is download_rows()[0])
     app.in_thread = real_thread
 else:
     print("  skipped: the pages of the way back (no gtk4-broadwayd)")

@@ -197,7 +197,7 @@ if zstd is None:
 APP_ID = "org.plinius.Boot"
 # A proper name, not translated
 APP_NAME = "Plinius Boot"
-VERSION = "0.39"
+VERSION = "0.40"
 HERE = os.path.dirname(os.path.realpath(__file__))
 # Data lies next to the bin folder: /usr/share for the package, ~/.local/share after install.sh,
 # /app/share in the Flatpak
@@ -8945,7 +8945,7 @@ class InstallPage(FollowingPage):
         self.erased = False
         # OEM unlocking was off: the phone went to Volla OS to turn it on, and waits there for Continue
         self.need_oem = False
-        self.download_bar = self.download_row = self.go_button = self.pin_note = None
+        self.download_bar = self.download_row = self.go_button = self.pin_note = self.meanwhile = None
         self.current = CHECK
         self.source.listeners[self] = self
         self.render()
@@ -8977,7 +8977,7 @@ class InstallPage(FollowingPage):
 
     def render(self):
         d, prefs = self.device, self.new_prefs()
-        self.go_button = self.pin_note = None
+        self.go_button = self.pin_note = self.meanwhile = None
         self.show_steps(INSTALL if self.working or self.finished else CHECK)
         if self.finished:
             prefs.add(Adw.PreferencesGroup(title=_("Plinius is installed"), description=_(
@@ -9021,9 +9021,9 @@ class InstallPage(FollowingPage):
             self.in_system(prefs)
         # Meanwhile the download: to pause or resume it without waiting for its own step
         if self.current == CHECK and (self.source.job or self.source.paused()):
-            group = Adw.PreferencesGroup(title=_("Download"))
-            group.add(image_row(self.source, self))
-            prefs.add(group)
+            self.meanwhile = Adw.PreferencesGroup(title=_("Download"))
+            self.meanwhile.add(image_row(self.source, self))
+            prefs.add(self.meanwhile)
 
     # Step 2: check
 
@@ -9206,6 +9206,10 @@ class InstallPage(FollowingPage):
 
     def after_layout(self, prefs):
         image, card = self.source.image, self.device.layout and self.device.layout["card"]
+        if self.meanwhile:
+            # Added while the card was still read: the step of its own shows the download now
+            prefs.remove(self.meanwhile)
+            self.meanwhile = None
         if not image:
             self.show_steps(DOWNLOAD)
             group = Adw.PreferencesGroup(title=_("Download Plinius"), description=_(

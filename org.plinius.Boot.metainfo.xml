@@ -24,6 +24,11 @@
   <url type="homepage">https://github.com/misc-de/plinius-boot</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.40" date="2026-12-02">
+      <description>
+        <p>While the phone is checked, the download of Plinius is no longer shown twice once the memory card has been read.</p>
+      </description>
+    </release>
     <release version="0.39" date="2026-12-02">
       <description>
         <p>The rescue system has its USB network about half a minute sooner: the phone's USB controller can start switched off, and the rescue system now switches it on after two seconds instead of forty. The boot menu's entry for the system inside the phone is named as the card names it, remembered per phone, instead of always "VollaOS"; where the name is not known yet, the app describes the entry instead.</p>
