@@ -197,7 +197,7 @@ if zstd is None:
 APP_ID = "org.plinius.Boot"
 # A proper name, not translated
 APP_NAME = "Plinius Boot"
-VERSION = "0.41"
+VERSION = "0.42"
 HERE = os.path.dirname(os.path.realpath(__file__))
 # Data lies next to the bin folder: /usr/share for the package, ~/.local/share after install.sh,
 # /app/share in the Flatpak
@@ -2517,9 +2517,10 @@ def flash_rescue(device, config, step):
     access.reboot()
 
 
-def write_original(device, config, original, step):
+def write_original(device, config, original, step, start=True):
     """Leave the rescue system: restart into the bootloader if needed, write the original back to the
-    rescue partition and start the phone's own system. original: (data, source) from find_original."""
+    rescue partition and start the phone's own system. original: (data, source) from find_original.
+    start=False: the phone waits in the bootloader until restart_phone."""
     serial = device.serial
     pending = pending_rescue(config, serial)
     if not pending:
@@ -2563,8 +2564,18 @@ def write_original(device, config, original, step):
     format_userdata_if_needed(access, config, serial, step)
     del config["rescue_in"][serial]
     save_config(config)
-    step(_("Starting the phone…"))
-    access.reboot()
+    if start:
+        step(_("Starting the phone…"))
+        access.reboot()
+
+
+def restart_phone(device):
+    """Starts the phone once the guided installation is done (see InstallPage.run): it waits in the
+    bootloader after leave_rescue, or in the rescue system after run_install_phone, both without a restart."""
+    if device.serial and device.serial in fastboot_devices():
+        FastbootAccess(device.serial).reboot()
+    else:
+        device.access.reboot()
 
 
 # --- Backups -------------------------------------------------------------------------------
@@ -5648,17 +5659,17 @@ def card_steps(kind, image, wipe, pin_hash, language, fit=False):
     return steps + [(_("Copying the kernel"), kernel_size(image)), (_("Writing the boot entries"), 0)]
 
 
-def leave_steps(device, config):
+def leave_steps(device, config, start=True):
     """The steps of leave_rescue, if the phone is to leave the rescue system (see Job.plan)."""
     if not pending_rescue(config, device.serial):
         return []
-    return [(_("Restarting into the bootloader…"), 0), (_("Starting the phone…"), 0)]
+    return [(_("Restarting into the bootloader…"), 0)] + ([(_("Starting the phone…"), 0)] if start else [])
 
 
-def leave_rescue(job, device, config):
+def leave_rescue(job, device, config, start=True):
     """After installing on the card: the original init_boot back, from the update server or the files kept
-    earlier, and the phone starts. False if the original was not found; the phone then stays in the
-    rescue system and the Rescue page takes a file."""
+    earlier, and the phone starts (start=False: it waits in the bootloader, see write_original). False if
+    the original was not found; the phone then stays in the rescue system and the Rescue page takes a file."""
     pending = pending_rescue(config, device.serial)
     if not pending:
         return True
@@ -5666,7 +5677,7 @@ def leave_rescue(job, device, config):
     original = look_for_original(device, config, pending, step)
     if original is None:
         return False
-    write_original(device, config, original, step)
+    write_original(device, config, original, step, start=start)
     return True
 
 
@@ -5955,7 +5966,7 @@ class OperationPage(Adw.NavigationPage):
         return False
 
     def finish(self, ok, title, text, buttons):
-        """buttons: [(text, callback, style)]"""
+        """buttons: [(text, callback, style)]; returns the Gtk.Buttons made of them."""
         self.set_can_pop(True)
         self.status.set_icon_name("emblem-ok-symbolic" if ok else "dialog-warning-symbolic")
         self.status.set_title(title)
@@ -5969,11 +5980,13 @@ class OperationPage(Adw.NavigationPage):
         self.bar.set_visible(ok)
         self.eta.set_visible(False)
         self.buttons.remove(self.cancel_button)
+        made = []
         for label, callback, style in buttons:
             b = Gtk.Button(label=label, css_classes=["pill"] + ([style] if style else []))
             b.connect("clicked", lambda _b, c=callback: c())
             self.buttons.append(b)
-        return False
+            made.append(b)
+        return made
 
 
 def expected_original(device, config, pending):
@@ -9416,8 +9429,8 @@ class InstallPage(FollowingPage):
         group = Adw.PreferencesGroup(description=_("This takes up to an hour. Keep the phone connected."))
         self.go_button = button_row(_("Erase {name} and install").format(**inside), "system-software-install-symbolic",
                                     lambda: self.run(lambda job: run_install_phone(
-                                        job, d, config, image, size, pin_hash=self.pin_hash, empty=empty,
-                                        language=self.language)))
+                                        job, d, config, image, size, restart=False, pin_hash=self.pin_hash,
+                                        empty=empty, language=self.language)))
         self.go_button.add_css_class("destructive-action")
         # Unlocking erased the data a moment ago: there is nothing left to copy, only the backup counts
         self.go_button.allowed = self.erased and not missing
@@ -9483,8 +9496,8 @@ class InstallPage(FollowingPage):
 
         def work(job):
             run_install_card(job, d, card, choice, image, None, self.pin_hash, self.language,
-                             then=leave_steps(d, self.win.config))
-            return leave_rescue(job, d, self.win.config)
+                             then=leave_steps(d, self.win.config, start=False))
+            return leave_rescue(job, d, self.win.config, start=False)
 
         if choice["kind"] in ("free", "add"):
             self.run(work)
@@ -9538,25 +9551,27 @@ class InstallPage(FollowingPage):
                 if fresh:
                     remember_menu_title(win.config, d.serial, REAL_TITLE)
                 self.render()
+                # The phone waits until the user restarts it (see restart_phone)
                 if target == "phone" and title:
-                    text = _("The phone is starting Plinius. The first start takes a few minutes; unlock it with your "
-                             "PIN. With a memory card in the phone, choose “{title}” in its boot menu: that entry now "
-                             "starts Plinius, whatever its name says.").format(title=title)
+                    text = _("Restart the phone to start Plinius. The first start takes a few minutes; unlock it "
+                             "with your PIN. With a memory card in the phone, choose “{title}” in its boot menu: that "
+                             "entry now starts Plinius, whatever its name says.").format(title=title)
                 elif target == "phone":
-                    text = _("The phone is starting Plinius. The first start takes a few minutes; unlock it with your "
-                             "PIN. With a memory card in the phone, choose the entry for the system inside the phone "
-                             "in its boot menu, usually the first one: it now starts Plinius.")
+                    text = _("Restart the phone to start Plinius. The first start takes a few minutes; unlock it "
+                             "with your PIN. With a memory card in the phone, choose the entry for the system inside "
+                             "the phone in its boot menu, usually the first one: it now starts Plinius.")
                 elif title:
-                    text = _("The phone is starting. At every start a menu shows for five seconds, then it starts "
-                             "Plinius by itself. Its entry “{title}” starts what is inside the phone: {name}, whatever "
-                             "the entry's name says. The first start of Plinius takes a few minutes; unlock it with "
-                             "your PIN.").format(title=title, **names)
+                    text = _("Restart the phone to start it. At every start a menu shows for five seconds, then it "
+                             "starts Plinius by itself. Its entry “{title}” starts what is inside the phone: {name}, "
+                             "whatever the entry's name says. The first start of Plinius takes a few minutes; unlock "
+                             "it with your PIN.").format(title=title, **names)
                 else:
-                    text = _("The phone is starting. At every start a menu shows for five seconds, then it starts "
-                             "Plinius by itself. The entry for the system inside the phone, usually the first one, "
-                             "starts {name}. The first start of Plinius takes a few minutes; unlock it with your "
+                    text = _("Restart the phone to start it. At every start a menu shows for five seconds, then it "
+                             "starts Plinius by itself. The entry for the system inside the phone, usually the first "
+                             "one, starts {name}. The first start of Plinius takes a few minutes; unlock it with your "
                              "PIN.").format(**names)
-                page.finish(True, _("Plinius is installed"), text, [(_("Done"), to_main, "suggested-action")])
+                restart, _done = page.finish(True, _("Plinius is installed"), text, [
+                    (_("Restart phone"), lambda: self.restart(restart), "suggested-action"), (_("Done"), to_main, None)])
             elif result == "original":
                 page.finish(False, _("Almost done"), _(
                     "Plinius is installed, but the phone still holds the rescue system: the original it replaced was "
@@ -9574,6 +9589,20 @@ class InstallPage(FollowingPage):
             return False
 
         in_thread(body, done)
+
+    def restart(self, button):
+        """The button on the page at the end of run: starts the phone, once."""
+        button.set_sensitive(False)
+        button.set_label(_("The phone is restarting"))
+
+        def done(_result, error):
+            if error:
+                button.set_sensitive(True)
+                button.set_label(_("Restart phone"))
+                alert(self.win, _("That is not possible"), error, [("close", _("Close"))])
+            return False
+
+        in_thread(lambda: restart_phone(self.device), done)
 
 
 class Window(Adw.ApplicationWindow):

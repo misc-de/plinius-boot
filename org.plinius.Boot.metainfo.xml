@@ -24,6 +24,11 @@
   <url type="homepage">https://github.com/misc-de/plinius-boot</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.42" date="2026-12-02">
+      <description>
+        <p>After installing, the phone waits until you click Restart phone on the last page, instead of restarting by itself.</p>
+      </description>
+    </release>
     <release version="0.41" date="2026-12-02">
       <description>
         <p>Plinius is downloaded only when you click Download; instead you can choose an image file on this computer, also while the phone is checked. With Plinius already inside the phone, installing it there again no longer asks for a backup of it: that backup is no way back to Volla OS, and confirming that you copied what you still need is enough.</p>

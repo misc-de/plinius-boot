@@ -67,6 +67,9 @@ before the check.
    `/etc/shadow` of the system that was just written, for the user `plinius`. Images without `-P` have that
    password locked, and nobody would get past the lock screen.
 
+   At the end the phone waits: inside the phone in the rescue system, on the card in the bootloader once the
+   original `init_boot` is back. **Restart phone** on the last page starts it (`restart_phone`).
+
 On the card Plinius starts with its own kernel and ramdisk from `/usr/share/plinius-boot` in the image, copied
 to `abm_settings/plinius/`, never with the kernel of another system. The entry is called **Arch Linux**, or
 **Arch Linux (SD)** (then with a number) when another entry of the menu has that name. An image with

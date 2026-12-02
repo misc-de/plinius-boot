@@ -375,6 +375,9 @@ check("leaving the rescue system adds its steps", app.leave_steps(types.SimpleNa
       and [t for t, _s in app.leave_steps(types.SimpleNamespace(serial="S9"),
                                           {"rescue_in": {"S9": {"partition": "init_boot_a"}}})]
       == ["Restarting into the bootloader…", "Starting the phone…"])
+check("without starting the phone, that step is left out", [t for t, _s in app.leave_steps(
+    types.SimpleNamespace(serial="S9"), {"rescue_in": {"S9": {"partition": "init_boot_a"}}}, start=False)]
+      == ["Restarting into the bootloader…"])
 
 # Formatting userdata on the way out of the rescue system, only when the table was changed
 calls = []
@@ -1387,7 +1390,53 @@ try:
     check("the rescue system is never written back as the original", False)
 except app.Failed as e:
     check("the rescue system is never written back as the original", "rescue system" in str(e))
+
+
+class WaitingBootloader:
+    """The phone in the bootloader, as write_original uses it."""
+
+    def __init__(self):
+        self.vars, self.sizes = {"current-slot": "b", "unlocked": "yes"}, {"init_boot_b": 1 << 20}
+        self.flashed, self.rebooted = [], []
+
+    def load(self):
+        pass
+
+    def flash(self, name, path):
+        self.flashed.append(name)
+        return types.SimpleNamespace(communicate=lambda timeout=0: (b"", b""), returncode=0)
+
+    def reboot(self, target=""):
+        self.rebooted.append(target)
+
+
+own_init = b"ANDROID!" + b"the phone's own init_boot " * 8
+for start in (True, False):
+    waiting, said = WaitingBootloader(), []
+    kept = {"rescue_in": {"S9": {"partition": "init_boot_b",
+                                 "expected": [len(own_init), "sha256", "", hashlib.sha256(own_init).hexdigest()]}}}
+    app.write_original(types.SimpleNamespace(serial="S9", mode="fastboot", access=waiting), kept, (own_init, "x"),
+                       said.append, start=start)
+    if start:
+        check("the original goes back, then the phone starts", waiting.flashed == ["init_boot_b"]
+              and "S9" not in kept["rescue_in"] and waiting.rebooted == [""] and "Starting the phone…" in said)
+    else:
+        check("the original goes back, the phone waits in the bootloader", waiting.flashed == ["init_boot_b"]
+              and not waiting.rebooted and "Starting the phone…" not in said)
 app.save_config = real_save
+
+# Starting the phone at the end of the guided installation: from the bootloader, or from the rescue system
+real_fastboot, real_fastboot_access = app.fastboot_devices, app.FastbootAccess
+started = []
+app.FastbootAccess = lambda serial: types.SimpleNamespace(reboot=lambda target="": started.append(("fastboot", serial)))
+in_rescue = types.SimpleNamespace(serial="S9", access=types.SimpleNamespace(reboot=lambda: started.append("rescue")))
+app.fastboot_devices = lambda: ["S9"]
+app.restart_phone(in_rescue)
+app.fastboot_devices = lambda: []
+app.restart_phone(in_rescue)
+check("the phone starts from where it waits: the bootloader, else the rescue system",
+      started == [("fastboot", "S9"), "rescue"])
+app.fastboot_devices, app.FastbootAccess = real_fastboot, real_fastboot_access
 
 # The way back to Volla OS: the backup made before Plinius went inside the phone, found by the vbmeta of the phone
 store = tmp / "way-back"
@@ -1712,6 +1761,31 @@ if app.Gdk.Display.get_default() is not None and os.environ.get("GDK_BACKEND") =
               not before and install.go_button.get_sensitive() is not needed
               and (f"Back up {name} first" in shown) is needed)
     app.phone_install_problem, install.source.image = real_problem, None
+    # The end of the installation: the phone waits until the user restarts it, once
+    restarted, alerts = [], []
+    real_restart, real_alert = app.restart_phone, app.alert
+    app.restart_phone, app.alert = restarted.append, lambda *a, **k: alerts.append(a[2])
+    app.in_thread = sync
+    install.finished = False
+    install.run(lambda job: True)
+    end = pages.pop()
+    buttons = {w.get_label(): w for w in widgets(end) if isinstance(w, app.Gtk.Button)}
+    check("installed: restart the phone, or be done; nothing restarts by itself",
+          {"Restart phone", "Done"} <= set(buttons) and not restarted
+          and any(t.startswith("Restart the phone to start Plinius.") for t in texts(end)))
+    button = buttons["Restart phone"]
+    button.emit("clicked")
+    check("the click restarts the phone, and the button says so",
+          restarted == [fresh] and not button.get_sensitive() and button.get_label() == "The phone is restarting")
+
+    def gone(device):
+        raise app.Failed("The phone is not connected.")
+
+    app.restart_phone = gone
+    install.restart(button)
+    check("a restart that fails says why, and can be tried again",
+          alerts == ["The phone is not connected."] and button.get_sensitive() and button.get_label() == "Restart phone")
+    app.restart_phone, app.alert = real_restart, real_alert
     app.in_thread = real_thread
 else:
     print("  skipped: the pages of the way back (no gtk4-broadwayd)")
