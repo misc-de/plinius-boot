@@ -239,22 +239,24 @@ job_usb() {
 	log "USB network $func via $udc, interface $iface"
 	net_up "$iface"
 
-	# Log the state of the USB port. If the PC has not configured the gadget after 20 s, the
-	# Type-C controller may have left the port in host or no role: switch it to device once.
-	last= unconfigured=0 forced=
+	# Log the state of the USB port. On the Plinius mtu3 loads before rt-pd-manager is ready, so
+	# the controller starts in mode "none" with the port off and never hears of the cable, although
+	# usb_role reads "device". Writing "device" switches it on (D+ pull-up); the PC configures the
+	# gadget within a second. So: while the port reports "not attached", write it after 2 s and
+	# again every 10 s (harmless without a cable: the plug event later sets the role itself).
+	last= detached=0
 	while :; do
 		state=$(cat "/sys/class/udc/$udc/state" 2>/dev/null)
 		[ "$state" = "$last" ] || { log "USB state: $state"; last=$state; }
-		if [ "$state" = configured ]; then unconfigured=0; else unconfigured=$((unconfigured + 1)); fi
-		if [ $unconfigured -ge 20 ] && [ -z "$forced" ]; then
-			forced=1
+		if [ "$state" = "not attached" ]; then detached=$((detached + 1)); else detached=0; fi
+		if [ $detached = 2 ] || { [ $detached -gt 2 ] && [ $(((detached - 2) % 10)) = 0 ]; }; then
 			for r in /sys/class/usb_role/*/role; do
 				[ -w "$r" ] || continue
 				log "$(basename "$(dirname "$r")"): role $(cat "$r"), switching to device"
 				echo device > "$r"
 			done
 		fi
-		sleep 2
+		sleep 1
 	done
 }
 

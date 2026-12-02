@@ -24,6 +24,11 @@
   <url type="homepage">https://github.com/misc-de/plinius-boot</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.39" date="2026-12-02">
+      <description>
+        <p>The rescue system has its USB network about half a minute sooner: the phone's USB controller can start switched off, and the rescue system now switches it on after two seconds instead of forty. The boot menu's entry for the system inside the phone is named as the card names it, remembered per phone, instead of always "VollaOS"; where the name is not known yet, the app describes the entry instead.</p>
+      </description>
+    </release>
     <release version="0.38" date="2026-11-26">
       <description>
         <p>A new page leads back to Volla OS or Ubuntu Touch. With Plinius on the memory card it explains that the phone starts its own system without the card or from the boot menu. With Plinius inside the phone it writes Volla OS back from the backup this computer made of it before the installation, after a clear warning; without such a backup it points to Volla's own installation package. For Ubuntu Touch it names the UBports Installer. Writing Volla OS back has not been tried on a real phone yet, and the page says so.</p>

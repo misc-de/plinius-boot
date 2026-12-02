@@ -676,6 +676,26 @@ check("the boot menu's entry for the phone's own storage is named as on the card
       app.own_menu_title(types.SimpleNamespace(layout={"card": card})) == "VollaOS"
       and app.own_menu_title(types.SimpleNamespace(layout=None)) == ""
       and app.own_menu_title(types.SimpleNamespace(layout={"card": None})) == "")
+# Before the rescue system the card cannot be read: the name it had the last time, else none at all
+real_save, saved, remembered = app.save_config, [], {}
+app.save_config = saved.append
+app.remember_menu_title(remembered, "S1", "Arch Linux")
+app.remember_menu_title(remembered, "S1", "Arch Linux")
+app.remember_menu_title(remembered, "", "Ubuntu Touch")
+app.remember_menu_title(None, "S1", "Ubuntu Touch")
+app.remember_menu_title(remembered, "S1", "")
+check("the entry's name is kept per phone, and saved only when it changes",
+      remembered == {"menu_title": {"S1": "Arch Linux"}} and len(saved) == 1)
+check("until the card is read again the kept name counts; the card read wins; another phone has none",
+      app.own_menu_title(types.SimpleNamespace(layout=None, serial="S1"), remembered) == "Arch Linux"
+      and app.own_menu_title(types.SimpleNamespace(layout={"card": card}, serial="S1"), remembered) == "VollaOS"
+      and app.own_menu_title(types.SimpleNamespace(layout=None, serial="S2"), remembered) == "")
+reading = types.SimpleNamespace(serial="S3", rescue=False, can_read=True, mode="ssh", info={}, load_parts=lambda: [],
+                                access=types.SimpleNamespace(card=lambda: card))
+read = app.read_layout(reading, remembered)
+check("reading the card keeps the name of its entry for the phone itself",
+      read["card"] is card and remembered["menu_title"]["S3"] == "VollaOS")
+app.save_config = real_save
 ran, real_run, real_exists = [], app.subprocess.run, app.os.path.exists
 app.subprocess.run = lambda cmd, **kw: ran.append(cmd)
 try:
@@ -1584,8 +1604,26 @@ if app.Gdk.Display.get_default() is not None and os.environ.get("GDK_BACKEND") =
     back.set_where("card")
     shown = texts(back)
     check("on the card: the card out, or the entry of the boot menu, nothing to write",
-          "Take the memory card out" in shown and "Or choose “VollaOS” in the boot menu" in shown
-          and "Continue with Volla Phone Plinius" not in shown)
+          "Take the memory card out" in shown and "Or choose the system inside in the boot menu" in shown
+          and "Continue with Volla Phone Plinius" not in shown and not any("VollaOS" in t for t in shown))
+    ui_config["menu_title"] = {"S1": "Arch Linux"}
+    back.render()
+    check("with the name of the entry known: that name",
+          "Or choose “Arch Linux” in the boot menu" in texts(back))
+    del ui_config["menu_title"]
+    following = app.FollowingPage(win, types.SimpleNamespace(layout=None, serial="S7", key="ssh:S7"), "Phone")
+    following.starting = True
+    prefs = following.new_prefs()
+    following.add_waiting(prefs)
+    shown = " ".join(texts(prefs))
+    check("on the way into the rescue system, the card not read yet: the entry described, no name taken as given",
+          "Choose the entry for the system inside the phone there" in shown and "Choose “" not in shown)
+    ui_config["menu_title"] = {"S7": "Arch Linux"}
+    prefs = following.new_prefs()
+    following.add_waiting(prefs)
+    check("with the name kept from the last time: that name",
+          "Choose “Arch Linux” there" in " ".join(texts(prefs)))
+    del ui_config["menu_title"]
     scanner.visible = lambda: []
     back.on_devices([])
     back.set_where("phone")

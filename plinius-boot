@@ -197,7 +197,7 @@ if zstd is None:
 APP_ID = "org.plinius.Boot"
 # A proper name, not translated
 APP_NAME = "Plinius Boot"
-VERSION = "0.38"
+VERSION = "0.39"
 HERE = os.path.dirname(os.path.realpath(__file__))
 # Data lies next to the bin folder: /usr/share for the package, ~/.local/share after install.sh,
 # /app/share in the Flatpak
@@ -1352,6 +1352,7 @@ def read_layout(device, config=None):
     if device.can_read:
         layout["card"] = device.access.card()
         layout["complete"] = True
+        remember_menu_title(config, device.serial, card_own_title(layout["card"]))
     if device.rescue and device.can_read:
         layout["phone"] = read_phone_system(device, config, layout["android"])
     return layout
@@ -4721,7 +4722,8 @@ GPT_TYPE_SETTINGS = "8301"
 ENTRY_OPTIONS = "bootopt=64S3,32N2,64N2 androidboot.selinux=permissive rootdelay=10"
 # As the manager writes them; without a kernel, real.conf starts the phone's own system
 DB_CONF = "default Entry 01\ntimeout 5\n"
-REAL_ENTRY = "title VollaOS\nlinux null\ninitrd null\ndtb null\noptions null\nxtype droid\nxpart real\n"
+REAL_TITLE = "VollaOS"
+REAL_ENTRY = f"title {REAL_TITLE}\nlinux null\ninitrd null\ndtb null\noptions null\nxtype droid\nxpart real\n"
 CRYPT_ALPHABET = "./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
 # Which bytes of the SHA-512 digest make up each group of four characters (Drepper's specification)
 SHA512_GROUPS = ((0, 21, 42), (22, 43, 1), (44, 2, 23), (3, 24, 45), (25, 46, 4), (47, 5, 26), (6, 27, 48),
@@ -7145,11 +7147,30 @@ class PlacePage(Adw.NavigationPage):
         self.change.run_operation(title, icon, work, done_title, done_text, cleanup)
 
 
-def own_menu_title(device):
-    """The title of the boot menu entry that starts the phone's own storage, from the card last read with this
-    connection, or ""."""
-    card = (getattr(device, "layout", None) or {}).get("card") or {}
-    return next((e["title"] for e in card.get("entries", []) if e["own_system"] and e["title"]), "")
+def card_own_title(card):
+    """The title of the card's entry that starts the phone's own storage, or "". Its name says nothing about what
+    is inside: the Volla Boot Manager calls it "VollaOS", whatever is installed there now."""
+    return next((e["title"] for e in (card or {}).get("entries", []) if e["own_system"] and e["title"]), "")
+
+
+def remember_menu_title(config, serial, title):
+    """Keep that title per phone: before the next restart into the rescue system the card cannot be read."""
+    if config is None or not serial or not title:
+        return
+    titles = config.setdefault("menu_title", {})
+    if titles.get(serial) != title:
+        titles[serial] = title
+        save_config(config)
+
+
+def own_menu_title(device, config=None):
+    """The title of the boot menu entry that starts the phone's own storage: from the card last read with this
+    connection, else as remembered for this phone, else ""."""
+    title = card_own_title((getattr(device, "layout", None) or {}).get("card"))
+    serial = getattr(device, "serial", "")
+    if not title and config is not None and serial:
+        title = config.get("menu_title", {}).get(serial, "")
+    return title
 
 
 def inside_names(device):
@@ -7176,7 +7197,7 @@ class FollowingPage(Adw.NavigationPage):
         # waiting: the phone is gone from USB; starting: it is on its way into the rescue system
         self.waiting, self.starting = False, False
         # The name of the boot menu's entry for the phone's own storage, as last read from the card
-        self.menu_title = own_menu_title(device)
+        self.menu_title = own_menu_title(device, win.config)
 
     def on_devices(self, devices):
         same = [d for d in devices if d.serial and d.serial == self.device.serial] or \
@@ -7185,7 +7206,7 @@ class FollowingPage(Adw.NavigationPage):
             # A phone in two modes at once: the entry that can read tells more
             found = next((d for d in same if d.can_read), same[0])
             if found is not self.device:
-                self.menu_title = own_menu_title(self.device) or self.menu_title
+                self.menu_title = own_menu_title(self.device, self.win.config) or self.menu_title
                 self.device, self.waiting = found, False
                 self.render()
         elif self.device.key not in self.win.scanner.devices and not self.waiting:
@@ -7212,12 +7233,21 @@ class FollowingPage(Adw.NavigationPage):
         if self.starting:
             # The rescue system sits in the phone's own init_boot: the entry for the phone's own storage starts it,
             # whatever the name of that entry and whatever else the menu offers
-            title = own_menu_title(self.device) or self.menu_title or "VollaOS"
-            prefs.add(Adw.PreferencesGroup(title=_("Choose in the boot menu"), description=_(
-                "With a memory card in the phone, its boot menu appears for a few seconds. Choose “{title}” there: "
-                "that entry starts what is in the phone itself, where the rescue system is now, whatever its name "
-                "says. Every other entry starts something else, another rescue system as well. If that happens, "
-                "restart the phone and choose again.").format(title=title)))
+            title = own_menu_title(self.device, self.win.config) or self.menu_title
+            if title:
+                text = _(
+                    "With a memory card in the phone, its boot menu appears for a few seconds. Choose “{title}” there: "
+                    "that entry starts what is in the phone itself, where the rescue system is now, whatever its name "
+                    "says. Every other entry starts something else, another rescue system as well. If that happens, "
+                    "restart the phone and choose again.").format(title=title)
+            else:
+                text = _(
+                    "With a memory card in the phone, its boot menu appears for a few seconds. Choose the entry for "
+                    "the system inside the phone there, usually the first one: it starts what is in the phone itself, "
+                    "where the rescue system is now. Its name need not fit: on many cards it is “VollaOS”, even with "
+                    "Ubuntu Touch or Arch Linux inside. Every other entry starts something else, another rescue system as well. If that "
+                    "happens, restart the phone and choose again.")
+            prefs.add(Adw.PreferencesGroup(title=_("Choose in the boot menu"), description=text))
         group = Adw.PreferencesGroup()
         group.add(spinner_row(_("Waiting for the phone. If nothing happens, check the cable.")))
         prefs.add(group)
@@ -8121,12 +8151,18 @@ class ChangePage(FollowingPage):
                 image.close()
                 alert(self.win, _("That is not possible"), problem, [("close", _("Close"))])
                 return
+            title = own_menu_title(self.device, self.win.config)
+            if title:
+                text = _("The phone is restarting. Without a memory card it starts the new system. With one, choose "
+                         "“{title}” in the boot menu: that entry now starts the new system, whatever its name says. "
+                         "Other entries stay as they are.").format(title=title)
+            else:
+                text = _("The phone is restarting. Without a memory card it starts the new system. With one, choose "
+                         "the entry for the system inside the phone in the boot menu, usually the first one: it now "
+                         "starts the new system, whatever its name says. Other entries stay as they are.")
             self.run_operation(_("Installing on the phone"), "system-software-install-symbolic",
                                lambda job: run_install_phone(job, self.device, self.win.config, image, bytes_),
-                               _("The system is installed"), _(
-                "The phone is restarting. Without a memory card it starts the new system. With one, choose "
-                "the entry VollaOS in the boot menu: it now starts the new system. Other entries stay as they are."),
-                               image.close)
+                               _("The system is installed"), text, image.close)
 
         alert(self.win, _("Replace Volla OS with {name}?").format(name=image.name), _(
             "Volla OS can no longer start, and all its data is erased. The way back is a backup of it, or the Volla OS "
@@ -8356,14 +8392,15 @@ class ReturnPage(Adw.NavigationPage):
 
     def add_card(self, prefs):
         """Nothing to write back: the bootloader starts the system inside when there is no card or no menu."""
-        title = own_menu_title(self.device) if self.device else ""
+        title = own_menu_title(self.device, self.win.config) if self.device else ""
         group = Adw.PreferencesGroup(title=_("The system from before is still there"), description=_(
             "Installing on the memory card left the inside of the phone as it was: Volla OS or Ubuntu Touch, "
             "with all its data."))
         for icon, text, subtitle in (
                 ("media-removable-symbolic", _("Take the memory card out"), _(
                     "Without it the phone starts the system inside, as before.")),
-                ("view-list-symbolic", _("Or choose “{title}” in the boot menu").format(title=title or "VollaOS"), _(
+                ("view-list-symbolic", _("Or choose “{title}” in the boot menu").format(title=title) if title else
+                 _("Or choose the system inside in the boot menu"), _(
                     "With the card in the phone, its boot menu shows for five seconds at every start. That entry "
                     "starts the system inside the phone; after five seconds Plinius starts by itself.")),
                 ("user-trash-symbolic", _("No longer need Plinius?"), _(
@@ -8503,7 +8540,7 @@ class VollaReturnPage(ChangePage):
 
     def run_return(self, backup):
         d, win, config = self.device, self.win, self.win.config
-        title = own_menu_title(d) or self.menu_title or "VollaOS"
+        title = own_menu_title(d, config) or self.menu_title
         page = OperationPage(_("Writing Volla OS back"), "document-revert-symbolic")
         job = Job(page)
         win.nav.push(page)
@@ -8530,7 +8567,10 @@ class VollaReturnPage(ChangePage):
             if result == "ok":
                 page.finish(True, _("Volla OS is back"), _(
                     "The phone is starting Volla OS; the first start can take a few minutes. With a memory card in "
-                    "the phone, choose “{title}” in its boot menu.").format(title=title),
+                    "the phone, choose “{title}” in its boot menu.").format(title=title) if title else _(
+                    "The phone is starting Volla OS; the first start can take a few minutes. With a memory card in "
+                    "the phone, choose the entry for the system inside the phone in its boot menu, usually the "
+                    "first one."),
                             [(_("Done"), lambda: win.nav.pop_to_tag("main"), "suggested-action")])
             elif result == "cancelled":
                 page.finish(False, _("Cancelled"), _(
@@ -9462,6 +9502,9 @@ class InstallPage(FollowingPage):
     def run(self, work):
         """work(job) on an OperationPage; it returns False if the phone stays in the rescue system."""
         d, win, target, names = self.device, self.win, self.target, self.inside()
+        # A card set up anew has the manager's entry for the phone's own storage
+        fresh = target == "card" and (getattr(self, "choice", None) or {}).get("kind") == "fresh"
+        title = REAL_TITLE if fresh else own_menu_title(d, win.config)
         self.pin_hash = sha512_crypt(self.pin) if self.needs_pin() else None
         self.pin = self.pin_again = ""
         page = OperationPage(_("Installing Plinius"), "system-software-install-symbolic")
@@ -9492,15 +9535,27 @@ class InstallPage(FollowingPage):
             self.working = False
             if result == "ok":
                 self.finished = True
+                if fresh:
+                    remember_menu_title(win.config, d.serial, REAL_TITLE)
                 self.render()
-                if target == "phone":
+                if target == "phone" and title:
                     text = _("The phone is starting Plinius. The first start takes a few minutes; unlock it with your "
-                             "PIN. With a memory card in the phone, choose VollaOS in its boot menu: that entry now "
-                             "starts Plinius.")
+                             "PIN. With a memory card in the phone, choose “{title}” in its boot menu: that entry now "
+                             "starts Plinius, whatever its name says.").format(title=title)
+                elif target == "phone":
+                    text = _("The phone is starting Plinius. The first start takes a few minutes; unlock it with your "
+                             "PIN. With a memory card in the phone, choose the entry for the system inside the phone "
+                             "in its boot menu, usually the first one: it now starts Plinius.")
+                elif title:
+                    text = _("The phone is starting. At every start a menu shows for five seconds, then it starts "
+                             "Plinius by itself. Its entry “{title}” starts what is inside the phone: {name}, whatever "
+                             "the entry's name says. The first start of Plinius takes a few minutes; unlock it with "
+                             "your PIN.").format(title=title, **names)
                 else:
                     text = _("The phone is starting. At every start a menu shows for five seconds, then it starts "
-                             "Plinius by itself. Its entry VollaOS starts what is inside the phone: {name}. The first "
-                             "start of Plinius takes a few minutes; unlock it with your PIN.").format(**names)
+                             "Plinius by itself. The entry for the system inside the phone, usually the first one, "
+                             "starts {name}. The first start of Plinius takes a few minutes; unlock it with your "
+                             "PIN.").format(**names)
                 page.finish(True, _("Plinius is installed"), text, [(_("Done"), to_main, "suggested-action")])
             elif result == "original":
                 page.finish(False, _("Almost done"), _(
