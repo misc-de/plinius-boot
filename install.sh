@@ -115,9 +115,17 @@ if [[ ! -f $ramdisk ]]; then
 	echo "Note: the rescue system is not built, so the app cannot start it."
 	echo "      Everything else works. To add it: ./install.sh --build-rescue"
 fi
-if ! ls /usr/lib/udev/rules.d/*android* /etc/udev/rules.d/*android* >/dev/null 2>&1; then
+# /lib/udev for Debian-based systems without a merged /usr
+udev_dirs=${UDEV_DIRS:-/usr/lib/udev/rules.d /lib/udev/rules.d /etc/udev/rules.d}
+found=
+for d in $udev_dirs; do
+	compgen -G "$d/*android*" >/dev/null && found=1
+done
+if [[ -z $found ]]; then
 	echo "Note: no udev rules for Android devices were found. adb and fastboot may not be allowed"
-	echo "      to reach the phone (Arch/Manjaro: package android-udev)."
+	echo "      to reach the phone, above all in the bootloader. Package on Arch/Manjaro | Debian/Ubuntu:"
+	echo "      android-udev | android-sdk-platform-tools-common (your user in the group plugdev)."
+	echo "      Then connect the phone again."
 fi
 if command -v pacman >/dev/null && pacman -Q plinius-boot >/dev/null 2>&1; then
 	echo "Note: the pacman package plinius-boot is installed as well, you only need one of them."

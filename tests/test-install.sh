@@ -133,6 +133,17 @@ grep -q "zstd for Python before 3.14 (python-zstandard | python3-zstandard)" "$t
 	fail "a failed install changed files"
 ok "a missing zstd module is named"
 
+# No udev rules for Android: the note names the package of Arch and of Debian; rules in any of the
+# folders, /lib/udev of a Debian without a merged /usr included, keep it quiet
+mkdir -p "$tmp/udev/none" "$tmp/udev/lib"
+touch "$tmp/udev/lib/51-android.rules"
+UDEV_DIRS="$tmp/udev/none" "$root/install.sh" > "$tmp/out"
+grep -q "android-udev | android-sdk-platform-tools-common" "$tmp/out" ||
+	fail "missing udev rules not reported: $(cat "$tmp/out")"
+UDEV_DIRS="$tmp/udev/none $tmp/udev/lib" "$root/install.sh" > "$tmp/out"
+if grep -q "udev" "$tmp/out"; then fail "udev rules reported missing although there: $(cat "$tmp/out")"; fi
+ok "missing udev rules are named with the packages of Arch and Debian"
+
 # The user's data, which must survive whatever happens
 mkdir -p "$XDG_CONFIG_HOME/plinius-boot" "$XDG_DATA_HOME/plinius-boot/originals/SER" \
 	"$HOME/Phone Backups/model/date" "$XDG_CACHE_HOME/plinius-boot"
