@@ -86,9 +86,11 @@ fi
 
 if [[ -n $push ]]; then
 	git push -f origin "$branch"
+	# GitHub usually switches Pages on by itself for a new gh-pages, then the POST answers 409
 	if ! gh api "repos/$slug/pages" >/dev/null 2>&1; then
 		msg "Switching GitHub Pages on for $branch"
-		gh api -X POST "repos/$slug/pages" -f 'source[branch]'="$branch" -f 'source[path]=/' >/dev/null
+		gh api -X POST "repos/$slug/pages" -f 'source[branch]'="$branch" -f 'source[path]=/' >/dev/null 2>&1 ||
+			gh api "repos/$slug/pages" >/dev/null || die "GitHub Pages could not be switched on"
 	fi
 	msg "Pushed, served at https://misc-de.github.io/plinius-boot/ within a few minutes"
 else
