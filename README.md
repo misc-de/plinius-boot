@@ -192,20 +192,24 @@ Translations: de, es, fr, it, nl, pl, pt, ru.
 ### Flatpak
 
 Brings everything along, including adb, fastboot and the rescue system. It is available for x86_64 only
-so far. In any folder:
+so far, from a signed Flatpak repository. Add Flathub, which provides the GNOME 51 runtime, and the
+repository, then install the app:
 
 ```sh
-curl -LO https://github.com/misc-de/plinius-boot/releases/latest/download/org.plinius.Boot-x86_64.flatpak
-flatpak install --user org.plinius.Boot-x86_64.flatpak
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak remote-add --user --if-not-exists plinius-boot https://misc-de.github.io/plinius-boot/org.plinius.Boot.flatpakrepo
+flatpak install --user plinius-boot org.plinius.Boot
 flatpak run org.plinius.Boot
 ```
 
-If Flatpak asks whether to add Flathub and install the GNOME 51 runtime, answer yes. The runtime is about
-430 MB to download and 1.1 GB installed, unless you already have it. The downloaded file can be deleted
-afterwards.
+The runtime is about 430 MB to download and 1.1 GB installed, unless you already have it. Updates come with
+`flatpak update`. To remove the app, run `flatpak uninstall org.plinius.Boot`, and
+`flatpak uninstall --unused` for a runtime nothing else needs.
 
-To update, run the first two commands again. To remove the app, run
-`flatpak uninstall org.plinius.Boot`, and `flatpak uninstall --unused` for a runtime nothing else needs.
+Each release also carries the app as a single file, `org.plinius.Boot-x86_64.flatpak`, for
+`flatpak install --user org.plinius.Boot-x86_64.flatpak`; that one is not updated by `flatpak update`. If you
+installed it that way, `flatpak install --user --reinstall plinius-boot org.plinius.Boot` moves it over to
+the repository.
 
 The sandbox is wide open by necessity: the app gets all devices (USB, for adb and fastboot), the
 network (the phone's USB network, update packages) and your home folder (backups, keys, originals).
@@ -304,9 +308,15 @@ qemu-user (`qemu-user-static-binfmt`) and is much slower.
 ```sh
 tools/flatpak.sh                 # build/flatpak/org.plinius.Boot-<arch>.flatpak, x86_64 and aarch64
 tools/flatpak.sh --arch x86_64   # only this architecture
-tools/flatpak.sh --arch x86_64 --release   # also publishes it as the release of the current version
+tools/flatpak.sh --arch x86_64 --release   # also publishes it as the release of the current version,
+                                           # and signed in the Flatpak repository on GitHub Pages
 tools/archive.sh                 # build/release/plinius-boot.tar.gz and .zip, for use without Flatpak
 ```
+
+The repository is signed with a key of its own in `~/.local/share/plinius-boot-flatpak`; its public half is
+`org.plinius.Boot.gpg` and the `GPGKey` of `org.plinius.Boot.flatpakrepo`, and `tools/flatpak.sh` refuses a
+release when they differ. The signed repository is kept in `build/flatpak/public`, and `tools/pages.sh`
+puts it into the branch `gh-pages`.
 
 A release also carries the two archives of `tools/archive.sh`: the committed app with the rescue ramdisk
 and its tools in `build/rescue/`, where the app and `install.sh` look for them.
@@ -336,9 +346,10 @@ test the whole app on top of it.
 | `org.plinius.Boot.desktop`, `org.plinius.Boot.svg` | the desktop entry and the icon |
 | `po/` | translations |
 | `rescue/` | the rescue system: `mkrescue.sh`, `/init` (`rescue-init`), `plinius-splash.c`, `plinius-reboot.c`, and the QEMU test |
-| `tools/` | build chroot, shared script helpers, the Flatpak build, the archives |
+| `tools/` | build chroot, shared script helpers, the Flatpak build and its repository on GitHub Pages, the archives |
 | `install.sh`, `uninstall.sh` | per-user installation |
 | `org.plinius.Boot.yaml`, `org.plinius.Boot.metainfo.xml` | Flatpak manifest and app metadata |
+| `org.plinius.Boot.flatpakrepo`, `org.plinius.Boot.gpg` | the Flatpak repository and its public signing key |
 | `PKGBUILD` | Arch package of this working tree |
 | `tests/` | tests of the installer and the guided flow |
 

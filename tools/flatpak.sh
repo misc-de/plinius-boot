@@ -5,8 +5,12 @@
 #   tools/flatpak.sh                  builds build/flatpak/org.plinius.Boot-<arch>.flatpak for both
 #   tools/flatpak.sh --arch x86_64    only this architecture
 #   tools/flatpak.sh --release        also publishes them as the release of the current version, together
-#                                     with the archives of tools/archive.sh (for use without Flatpak);
+#                                     with the archives of tools/archive.sh (for use without Flatpak), and
+#                                     in the signed Flatpak repository on GitHub Pages (tools/pages.sh);
 #                                     refuses unless everything is committed and pushed
+#
+# The repository is signed with the key in ~/.local/share/plinius-boot-flatpak (PLINIUS_FLATPAK_GPGHOME),
+# whose public half is org.plinius.Boot.gpg and the GPGKey of org.plinius.Boot.flatpakrepo.
 #
 # The first build takes a while (protobuf and android-tools from source), later ones reuse them. aarch64
 # runs under qemu-user (package qemu-user-static-binfmt) and is much slower. The rescue ramdisk goes into
@@ -32,7 +36,7 @@ while (($#)); do
 			arches=("$2")
 			shift
 			;;
-		-h|--help) sed -n '2,13p' "$0" | sed 's/^# \?//'; exit 0 ;;
+		-h|--help) sed -n '2,17p' "$0" | sed 's/^# \?//'; exit 0 ;;
 		*) die "unknown option $1, see --help" ;;
 	esac
 	shift
@@ -54,7 +58,14 @@ for arch in "${arches[@]}"; do
 		die "building for $arch here needs qemu-$arch binfmt (package qemu-user-static-binfmt)"
 done
 
+gpghome=${PLINIUS_FLATPAK_GPGHOME:-$HOME/.local/share/plinius-boot-flatpak}
 if [[ -n $release ]]; then
+	key=$(gpg --homedir "$gpghome" --list-secret-keys --with-colons 2>/dev/null | awk -F: '/^fpr/{print $10; exit}')
+	[[ -n $key ]] || die "no signing key in $gpghome"
+	# The key that signs must be the one users trust
+	[[ $(gpg --homedir "$gpghome" --export "$key" | base64 -w0) == "$(sed -n 's/^GPGKey=//p' "$id.flatpakrepo")" ]] ||
+		die "the key in $gpghome is not the GPGKey of $id.flatpakrepo"
+	cmp -s <(gpg --homedir "$gpghome" --export "$key") "$id.gpg" || die "the key in $gpghome is not $id.gpg"
 	[[ -z $(git status --porcelain) ]] || die "uncommitted changes, a release must match its commit"
 	git fetch -q origin
 	[[ $(git rev-parse HEAD) == "$(git rev-parse origin/main)" ]] || die "HEAD is not what is on origin/main"
@@ -75,6 +86,28 @@ for arch in "${arches[@]}"; do
 done
 
 if [[ -n $release ]]; then
+	# The signed repository holds the app only, not its Debug extension. It is kept between releases: the
+	# version before stays in it for a while (--prune-depth)
+	public=$out/public
+	[[ -d $public/objects ]] || ostree init --repo="$public" --mode=archive-z2
+	gpgargs=(--gpg-sign="$key" --gpg-homedir="$gpghome")
+	for arch in "${arches[@]}"; do
+		msg "Signing $id $version for $arch into $public"
+		ostree --repo="$public" pull-local "$out/repo" "app/$id/$arch/master"
+		flatpak build-sign "$public" "$id" master --arch="$arch" "${gpgargs[@]}"
+	done
+	# A static delta built before the signature would carry the unsigned commit, and the install would
+	# fail with "no signatures found"; build-update-repo makes only the missing ones
+	rm -rf "$public/deltas" "$public/delta-indexes"
+	flatpak build-update-repo --generate-static-deltas --prune --prune-depth=2 "${gpgargs[@]}" "$public"
+	# The AppStream commits are rewritten, and so signed, only when their content changed
+	for ref in $(ostree --repo="$public" refs); do
+		ostree --repo="$public" show "$ref" | grep -q "Found 1 signature" && continue
+		msg "Signing $ref"
+		ostree --repo="$public" gpg-sign --gpg-homedir="$gpghome" "$(ostree --repo="$public" rev-parse "$ref")" "$key"
+	done
+	flatpak build-update-repo "${gpgargs[@]}" "$public"
+
 	# Not through <(...): a failure there would not stop the release
 	packed=$(tools/archive.sh)
 	mapfile -t archives <<< "$packed"
@@ -85,10 +118,12 @@ if [[ -n $release ]]; then
 	else
 		msg "Creating release $tag"
 		gh release create "$tag" "${bundles[@]}" "${archives[@]}" --target "$(git rev-parse HEAD)" \
-			--title "Plinius Boot $version" --notes "Flatpak: install the file for your architecture with
+			--title "Plinius Boot $version" --notes "Flatpak: from the repository, see https://misc-de.github.io/plinius-boot/, or install the
+file for your architecture with
 flatpak install --user $id-<arch>.flatpak
 
 Without Flatpak: unpack plinius-boot.tar.gz or .zip, then start ./plinius-boot in its folder, or
 install it for your user with ./install.sh. It names whatever is missing on your system."
 	fi
+	tools/pages.sh --push
 fi
