@@ -54,6 +54,9 @@ cp "$id.flatpakrepo" "$id.gpg" "$worktree/"
 # The icon of the .flatpakrepo, from the AppStream data of the repository
 arch=$(sed -n "s|^app/$id/\([^/]*\)/.*|\1|p" <<< "$refs" | head -n1)
 ostree --repo="$public" cat "appstream2/$arch" "/icons/128x128/$id.png" > "$worktree/$id.png"
+# The architectures the repository holds, for the page: "<b>aarch64</b> and <b>x86_64</b>"
+arches=$(sed -n "s|^app/$id/\([^/]*\)/.*|\1|p" <<< "$refs" | sort -u |
+	awk '{ a[NR] = "<b>" $0 "</b>" } END { for (i = 1; i <= NR; i++) printf "%s%s", a[i], (i < NR - 1 ? ", " : i == NR - 1 ? " and " : "") }')
 
 cat > "$worktree/index.html" <<'HTML'
 <!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -65,7 +68,7 @@ code,pre{background:#f4f4f4;border-radius:4px}pre{padding:1rem;overflow:auto}cod
 </head><body>
 <h1>Plinius Boot</h1>
 <p>The PC app that installs <a href="https://plinius.cais.de/">Plinius</a> on the Volla Phone Plinius.
-Signed Flatpak repository for <b>x86_64</b>.</p>
+Signed Flatpak repository for @ARCHES@.</p>
 <h2>Install</h2>
 <pre>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak remote-add --user --if-not-exists plinius-boot https://misc-de.github.io/plinius-boot/org.plinius.Boot.flatpakrepo
@@ -75,6 +78,7 @@ flatpak run org.plinius.Boot</pre>
 <p>Source: <a href="https://github.com/misc-de/plinius-boot">github.com/misc-de/plinius-boot</a>.</p>
 </body></html>
 HTML
+sed -i "s|@ARCHES@|$arches|" "$worktree/index.html"
 
 git -C "$worktree" add -A
 if git -C "$worktree" diff --cached --quiet; then

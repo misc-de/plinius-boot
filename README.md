@@ -191,9 +191,9 @@ Translations: de, es, fr, it, nl, pl, pt, ru.
 
 ### Flatpak
 
-Brings everything along, including adb, fastboot and the rescue system. It is available for x86_64 only
-so far, from a signed Flatpak repository. Add Flathub, which provides the GNOME 51 runtime, and the
-repository, then install the app:
+Brings everything along, including adb, fastboot and the rescue system. It is available for x86_64 and
+aarch64 (64-bit ARM, such as a Raspberry Pi 5), from a signed Flatpak repository. Add Flathub, which
+provides the GNOME 51 runtime, and the repository, then install the app:
 
 ```sh
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
@@ -206,10 +206,10 @@ The runtime is about 430 MB to download and 1.1 GB installed, unless you already
 `flatpak update`. To remove the app, run `flatpak uninstall org.plinius.Boot`, and
 `flatpak uninstall --unused` for a runtime nothing else needs.
 
-Each release also carries the app as a single file, `org.plinius.Boot-x86_64.flatpak`, for
-`flatpak install --user org.plinius.Boot-x86_64.flatpak`; that one is not updated by `flatpak update`. If you
-installed it that way, `flatpak install --user --reinstall plinius-boot org.plinius.Boot` moves it over to
-the repository.
+Each release also carries the app as a single file per architecture, `org.plinius.Boot-x86_64.flatpak` and
+`org.plinius.Boot-aarch64.flatpak`, for `flatpak install --user org.plinius.Boot-<arch>.flatpak`; that one is
+not updated by `flatpak update`. If you installed it that way,
+`flatpak install --user --reinstall plinius-boot org.plinius.Boot` moves it over to the repository.
 
 The sandbox is wide open by necessity: the app gets all devices (USB, for adb and fastboot), the
 network (the phone's USB network, update packages) and your home folder (backups, keys, originals).
@@ -308,8 +308,8 @@ qemu-user (`qemu-user-static-binfmt`) and is much slower.
 ```sh
 tools/flatpak.sh                 # build/flatpak/org.plinius.Boot-<arch>.flatpak, x86_64 and aarch64
 tools/flatpak.sh --arch x86_64   # only this architecture
-tools/flatpak.sh --arch x86_64 --release   # also publishes it as the release of the current version,
-                                           # and signed in the Flatpak repository on GitHub Pages
+tools/flatpak.sh --release       # both, and publishes them as the release of the current version,
+                                 # and signed in the Flatpak repository on GitHub Pages
 tools/archive.sh                 # build/release/plinius-boot.tar.gz and .zip, for use without Flatpak
 ```
 
@@ -320,8 +320,6 @@ puts it into the branch `gh-pages`.
 
 A release also carries the two archives of `tools/archive.sh`: the committed app with the rescue ramdisk
 and its tools in `build/rescue/`, where the app and `install.sh` look for them.
-
-The aarch64 build has never been finished, so releases contain x86_64 only for now.
 
 ## Testing
 
