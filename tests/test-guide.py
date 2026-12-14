@@ -61,6 +61,10 @@ check("five partitions in order", [p["number"] for p in card["parts"]] == [1, 2,
 check("a full card has no space worth using", card["largest_free"] < 4 << 20)
 by_file = {e["file"]: e for e in card["entries"]}
 check("Volla OS is the phone's own system", by_file["real.conf"]["own_system"] and not by_file["real.conf"]["system"])
+check("the entry that starts the phone's own storage, only with a partition of boot entries",
+      app.card_own_entry(card) is by_file["real.conf"] and app.card_own_entry(dict(card, settings=None)) is None
+      and app.card_own_entry(None) is None
+      and app.card_own_entry(dict(card, entries=[e for e in card["entries"] if not e["own_system"]])) is None)
 ut, arch = by_file["rom0.conf"], by_file["rom1.conf"]
 check("xpart gives system and data", (ut["system"]["number"], ut["data"]["number"]) == (2, 3)
       and (arch["system"]["number"], arch["data"]["number"]) == (4, 5))
@@ -254,6 +258,14 @@ check("the property helps out", app.bootloader_open(device("adb", {"flash_locked
       and app.bootloader_open(device("adb", {"flash_locked": "1"})) is False)
 check("nothing known", app.bootloader_open(device("ssh")) is None)
 check("the rescue system needs an open bootloader", app.bootloader_open(device("ssh", {"os_id": app.RESCUE_ID})) is True)
+# Unlocking is confirmed in the bootloader's menu: Volume down selects, Power confirms; Volume up does nothing there
+said, real_run = [], app.run
+app.run = lambda cmd, timeout=None: (0, "", "")
+app.unlock_bootloader(types.SimpleNamespace(access=types.SimpleNamespace(fb=lambda *a: list(a), unlocked=lambda: True)),
+                      said.append)
+app.run = real_run
+check("unlocking asks for Volume down and Power on the phone", "Volume down" in said[0] and "Power" in said[0]
+      and not any("Volume up" in s for s in said + list(app.unlock_steps())))
 
 # Plus and Plinius are one phone to the software: Ubuntu Touch and Arch report a Plus as "Plinius"
 plus, plain = (next(p for p in app.PROFILES if p.id == i) for i in ("volla-plinius-plus", "volla-plinius"))
@@ -1761,30 +1773,44 @@ if app.Gdk.Display.get_default() is not None and os.environ.get("GDK_BACKEND") =
               not before and install.go_button.get_sensitive() is not needed
               and (f"Back up {name} first" in shown) is needed)
     app.phone_install_problem, install.source.image = real_problem, None
-    # The end of the installation: the phone waits until the user restarts it, once
-    restarted, alerts = [], []
+    # The end of the installation: the phone waits until the user is done, then restarts once
+    restarted, alerts, mains = [], [], []
     real_restart, real_alert = app.restart_phone, app.alert
     app.restart_phone, app.alert = restarted.append, lambda *a, **k: alerts.append(a[2])
+    real_pop = win.nav.pop_to_tag
+    win.nav.pop_to_tag = mains.append
     app.in_thread = sync
     install.finished = False
     install.run(lambda job: True)
     end = pages.pop()
-    buttons = {w.get_label(): w for w in widgets(end) if isinstance(w, app.Gtk.Button)}
-    check("installed: restart the phone, or be done; nothing restarts by itself",
-          {"Restart phone", "Done"} <= set(buttons) and not restarted
-          and any(t.startswith("Restart the phone to start Plinius.") for t in texts(end)))
-    button = buttons["Restart phone"]
-    button.emit("clicked")
-    check("the click restarts the phone, and the button says so",
-          restarted == [fresh] and not button.get_sensitive() and button.get_label() == "The phone is restarting")
+    buttons = [w for w in widgets(end) if isinstance(w, app.Gtk.Button) and w.get_label()]
+    check("installed: one button, Done; nothing restarts by itself; without a card the entry is to be chosen",
+          [b.get_label() for b in buttons] == ["Done"] and not restarted
+          and any(t.startswith("Done restarts the phone") and "choose the entry" in t for t in texts(end)))
+    # With the card in the phone the menu starts the phone's own entry by itself (see run_install_phone)
+    without_card = fresh.layout
+    fresh.layout = dict(fresh.layout, card=app.parse_card((here / "card-plinius.txt").read_text()))
+    install.finished = False
+    install.run(lambda job: True)
+    check("with the card in the phone: its entry starts Plinius by itself",
+          any("its boot menu starts “VollaOS” by itself" in t for t in texts(pages.pop())))
+    fresh.layout = without_card
+    button = buttons[0]
 
     def gone(device):
         raise app.Failed("The phone is not connected.")
 
     app.restart_phone = gone
-    install.restart(button)
-    check("a restart that fails says why, and can be tried again",
-          alerts == ["The phone is not connected."] and button.get_sensitive() and button.get_label() == "Restart phone")
+    button.emit("clicked")
+    check("Done that cannot restart the phone says why, stays on the page and can be tried again",
+          alerts == ["The phone is not connected."] and not mains and button.get_sensitive()
+          and button.get_label() == "Done")
+    app.restart_phone = restarted.append
+    button.emit("clicked")
+    check("Done restarts the phone, then the start page shows",
+          restarted == [fresh] and mains == ["main"] and not button.get_sensitive()
+          and button.get_label() == "The phone is restarting")
+    win.nav.pop_to_tag = real_pop
     app.restart_phone, app.alert = real_restart, real_alert
     app.in_thread = real_thread
 else:

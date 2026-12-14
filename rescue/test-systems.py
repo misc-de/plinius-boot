@@ -2,6 +2,7 @@
 """Tests installing, moving and swapping against a real rescue system: called by test-systems.sh, which
 boots it in QEMU with an emulated SD card. Runs the app's own functions and scripts over ssh; only the
 way to log in differs. Every partition is checked by its contents afterwards."""
+import base64
 import hashlib
 import importlib.machinery
 import importlib.util
@@ -798,7 +799,20 @@ if "/run/plinius-phone" in sh("cat /proc/mounts"):
     fail("the data partition stayed mounted after a cancel")
 ok("cancelled while writing the system: the slot is untouched, the rescue system still starts, nothing stays mounted")
 
+# With the card in the phone, its entry for the phone's own storage becomes the one the menu starts by itself
+own_card = read()[0]
+own_entry = app.card_own_entry(own_card)
+if own_entry is None:
+    fail("the card has no entry for the phone's own storage")
+sh(f"""m=$(mktemp -d); mount -t ext4 /dev/{own_card['settings']} "$m"; rm -f "$m/db/last_index"; umount "$m"; rmdir "$m" """)
+device.layout = {"card": own_card}
 app.run_install_phone(job(), device, config, phone, 64 << 20, restart=False)
+del device.layout
+own_order = app.entry_order(access, own_card["settings"])
+own_last = base64.b64decode(sh(f"""m=$(mktemp -d); mount -t ext4 -o ro /dev/{own_card['settings']} "$m"; base64 "$m/db/last_index"; umount "$m"; rmdir "$m" """))
+if len(own_last) != 128 or own_last.rstrip(b"\0") != str(own_order.index(own_entry["file"])).encode():
+    fail(f"inside the phone: last_index {own_last[:8]!r} for {own_entry['file']} in {own_order}")
+ok(f"inside the phone with the card in it: the menu starts {own_entry['file']} by itself")
 for part, data in phone_files.items():
     if sh(f"head -c {len(data)} /dev/disk/by-partlabel/{part}_b | sha256sum").split()[0] != hashlib.sha256(data).hexdigest():
         fail(f"{part}_b does not hold the image's file")

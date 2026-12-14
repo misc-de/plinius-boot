@@ -24,6 +24,11 @@
   <url type="homepage">https://github.com/misc-de/plinius-boot</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.43" date="2026-12-14">
+      <description>
+        <p>Done on the last page of the installation restarts the phone. Installed inside the phone with a memory card in it, Plinius is the entry its boot menu starts by itself. Unlocking the bootloader names the right buttons: on the phone, Volume down selects unlocking and Power confirms it.</p>
+      </description>
+    </release>
     <release version="0.42" date="2026-12-02">
       <description>
         <p>After installing, the phone waits until you click Restart phone on the last page, instead of restarting by itself.</p>

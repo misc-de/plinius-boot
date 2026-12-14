@@ -29,7 +29,8 @@ before the check.
    "Earlier phones and backups".
 2. **Check:** what is known about the phone so far, then one click. The app goes on by itself while the
    phone restarts: into the bootloader, unlocking it if it is still locked (this erases the phone's data and
-   waits for a click and Volume up on the phone), into the rescue system, which reads the memory card. If
+   waits for a click on **Unlock and erase…** in the app; the phone then asks once more: Volume down moves
+   through its menu, Power selects), into the rescue system, which reads the memory card. If
    "OEM unlocking" is still off, the app restarts the phone into Volla OS, shows the two taps there, and
    after "Continue" takes it back to the bootloader.
 3. **Download:** into `~/.local/share/plinius-boot/images`, only when **Download** is clicked; **Choose an
@@ -67,8 +68,10 @@ before the check.
    `/etc/shadow` of the system that was just written, for the user `plinius`. Images without `-P` have that
    password locked, and nobody would get past the lock screen.
 
-   At the end the phone waits: inside the phone in the rescue system, on the card in the bootloader once the
-   original `init_boot` is back. **Restart phone** on the last page starts it (`restart_phone`).
+   Inside the phone with a card in it, the card's entry for the phone's own storage becomes the one the menu
+   starts by itself (`db/last_index`, see below), before the slot changes. At the end the phone waits: inside
+   the phone in the rescue system, on the card in the bootloader once the original `init_boot` is back.
+   **Done** on the last page restarts it (`restart_phone`), then the start page shows.
 
 On the card Plinius starts with its own kernel and ramdisk from `/usr/share/plinius-boot` in the image, copied
 to `abm_settings/plinius/`, never with the kernel of another system. The entry is called **Arch Linux**, or

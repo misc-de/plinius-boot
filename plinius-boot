@@ -197,7 +197,7 @@ if zstd is None:
 APP_ID = "org.plinius.Boot"
 # A proper name, not translated
 APP_NAME = "Plinius Boot"
-VERSION = "0.42"
+VERSION = "0.43"
 HERE = os.path.dirname(os.path.realpath(__file__))
 # Data lies next to the bin folder: /usr/share for the package, ~/.local/share after install.sh,
 # /app/share in the Flatpak
@@ -2163,7 +2163,7 @@ def unlock_bootloader(device, step):
     """Unlock the bootloader and format userdata; erases all user data. The phone asks for confirmation
     itself. step(text) reports progress (from this thread)."""
     access = device.access
-    step(_("Confirm on the phone: press Volume up to unlock."))
+    step(_("Confirm on the phone: select unlocking with Volume down and confirm with Power."))
     # Returns once the question on the phone is answered
     rc, out, err = run(access.fb("flashing", "unlock"), timeout=300)
     if rc != 0:
@@ -2570,7 +2570,7 @@ def write_original(device, config, original, step, start=True):
 
 
 def restart_phone(device):
-    """Starts the phone once the guided installation is done (see InstallPage.run): it waits in the
+    """Starts the phone when the user is done with the guided installation (see InstallPage.run): it waits in the
     bootloader after leave_rescue, or in the rescue system after run_install_phone, both without a restart."""
     if device.serial and device.serial in fastboot_devices():
         FastbootAccess(device.serial).reboot()
@@ -4335,6 +4335,7 @@ def run_install_phone(job, device, config, image, system_size, restart=True, pin
     and init_boot, which holds the rescue system, is written last of all. Only once a backup holds what it
     overwrites (see missing_backup; empty is passed on), unless that is Plinius (see backup_needed)."""
     access, serial = device.access, device.serial
+    card = (getattr(device, "layout", None) or {}).get("card")
     problem = phone_install_problem(device, config, image, system_size)
     if problem:
         raise Failed(problem)
@@ -4365,6 +4366,9 @@ def run_install_phone(job, device, config, image, system_size, restart=True, pin
         fit = _("Fitting the file system to the size you chose")
         steps = [(_("Formatting the phone's data partition"), 0)] + system_file_steps(image, fit, pin_hash, language)
         steps += [(_("Writing {name}").format(name=name), len(boot[name])) for name in ("boot", "vendor_boot", "init_boot")]
+        own_entry = card_own_entry(card)
+        if own_entry:
+            steps.insert(-3, (_("Choosing Plinius in the boot menu"), 0))
         job.plan(steps)
         job.report(0, total, _("Formatting the phone's data partition"))
         run_checked(access, f"{MKFS} {data_path} 2>&1", 7200, _("Formatting the phone's data partition"))
@@ -4375,6 +4379,11 @@ def run_install_phone(job, device, config, image, system_size, restart=True, pin
                                      pin_hash, language, crypt)
         finally:
             access.run_root(f"cd /; umount {PHONE_MOUNT}; rmdir {PHONE_MOUNT}", 300)
+    # With the memory card in the phone, its boot menu starts the system inside the phone by itself. Done before
+    # the slot changes, so that a failure here leaves the rescue system in place and can be repeated.
+    if own_entry:
+        job.report(done, total, _("Choosing Plinius in the boot menu"))
+        set_last_index(access, card["settings"], own_entry["file"])
     # From here on the slot changes. Without init_boot the phone still starts the rescue system.
     for name in ("boot", "vendor_boot", "init_boot"):
         done, _sha = send_phone_file(job, access, io.BytesIO(boot[name]).read, phone_partition(name + suffix),
@@ -6110,7 +6119,7 @@ class RescuePage(Adw.NavigationPage):
 
         alert(self.win, _("Unlock the bootloader?"), _(
             "This erases all personal data on the phone: apps, photos, messages and accounts. It cannot be undone. "
-            "The phone then asks once more; press Volume up there to unlock."),
+            "The phone then asks once more; select unlocking there with Volume down and confirm with Power."),
               [("cancel", _("Cancel")), ("unlock", _("Unlock and erase"))], response,
               Adw.ResponseAppearance.DESTRUCTIVE)
 
@@ -6907,7 +6916,8 @@ def unlock_steps(first_suffix=None):
         _("Open Settings → System → Developer options and turn on “OEM unlocking”."),
         _("Start the bootloader again: turn the phone off, hold Volume down and Power until a menu appears, "
           "select “fastboot” with Volume down and confirm with Power."),
-        _("Click “Unlock bootloader” below and confirm on the phone with Volume up."),
+        _("Click “Unlock bootloader” below, then on the phone select unlocking with Volume down and confirm with "
+          "Power."),
         _("The app then formats the data partition. Without this step Volla OS keeps restarting."),
     )
 
@@ -7166,6 +7176,14 @@ class PlacePage(Adw.NavigationPage):
 
     def start(self, title, icon, work, done_title, done_text, cleanup=None):
         self.change.run_operation(title, icon, work, done_title, done_text, cleanup)
+
+
+def card_own_entry(card):
+    """The card's entry that starts the phone's own storage, or None; also None without a partition with boot
+    entries, where the bootloader shows no menu."""
+    if not card or not card.get("settings"):
+        return None
+    return next((e for e in card.get("entries", []) if e["own_system"]), None)
 
 
 def card_own_title(card):
@@ -9194,13 +9212,13 @@ class InstallPage(FollowingPage):
             if rid != "unlock":
                 return
             self.done.discard((d.serial or d.key, "unlock"))
-            self.status = _("Confirm on the phone: press Volume up to unlock.")
+            self.status = _("Confirm on the phone: select unlocking with Volume down and confirm with Power.")
             self.automatic("unlock", lambda step: unlock_bootloader(d, step), self.unlocked)
             self.render()
 
         alert(self.win, _("Unlock the bootloader?"), _(
             "This erases all personal data on the phone: apps, photos, messages and accounts. It cannot be undone. "
-            "The phone then asks once more; press Volume up there to unlock."),
+            "The phone then asks once more; select unlocking there with Volume down and confirm with Power."),
               [("cancel", _("Cancel")), ("unlock", _("Unlock and erase"))], response, Adw.ResponseAppearance.DESTRUCTIVE)
 
     def unlocked(self):
@@ -9518,6 +9536,9 @@ class InstallPage(FollowingPage):
         # A card set up anew has the manager's entry for the phone's own storage
         fresh = target == "card" and (getattr(self, "choice", None) or {}).get("kind") == "fresh"
         title = REAL_TITLE if fresh else own_menu_title(d, win.config)
+        # Inside the phone with the card in it, run_install_phone has its menu start this entry by itself
+        by_itself = card_own_entry((getattr(d, "layout", None) or {}).get("card"))
+        by_itself = (by_itself or {}).get("title", "") if target == "phone" else ""
         self.pin_hash = sha512_crypt(self.pin) if self.needs_pin() else None
         self.pin = self.pin_again = ""
         page = OperationPage(_("Installing Plinius"), "system-software-install-symbolic")
@@ -9551,27 +9572,27 @@ class InstallPage(FollowingPage):
                 if fresh:
                     remember_menu_title(win.config, d.serial, REAL_TITLE)
                 self.render()
-                # The phone waits until the user restarts it (see restart_phone)
-                if target == "phone" and title:
-                    text = _("Restart the phone to start Plinius. The first start takes a few minutes; unlock it "
-                             "with your PIN. With a memory card in the phone, choose “{title}” in its boot menu: that "
-                             "entry now starts Plinius, whatever its name says.").format(title=title)
+                # The phone waits until the user is done (see restart_phone)
+                if by_itself:
+                    text = _("Done restarts the phone, and Plinius starts. The first start takes a few minutes; unlock "
+                             "it with your PIN. With a memory card in the phone, its boot menu starts “{title}” by "
+                             "itself: that entry now starts Plinius, whatever its name says.").format(title=by_itself)
                 elif target == "phone":
-                    text = _("Restart the phone to start Plinius. The first start takes a few minutes; unlock it "
-                             "with your PIN. With a memory card in the phone, choose the entry for the system inside "
+                    text = _("Done restarts the phone, and Plinius starts. The first start takes a few minutes; unlock "
+                             "it with your PIN. With a memory card in the phone, choose the entry for the system inside "
                              "the phone in its boot menu, usually the first one: it now starts Plinius.")
                 elif title:
-                    text = _("Restart the phone to start it. At every start a menu shows for five seconds, then it "
-                             "starts Plinius by itself. Its entry “{title}” starts what is inside the phone: {name}, "
-                             "whatever the entry's name says. The first start of Plinius takes a few minutes; unlock "
-                             "it with your PIN.").format(title=title, **names)
+                    text = _("Done restarts the phone. At every start a menu shows for five seconds, then it starts "
+                             "Plinius by itself. Its entry “{title}” starts what is inside the phone: {name}, whatever "
+                             "the entry's name says. The first start of Plinius takes a few minutes; unlock it with "
+                             "your PIN.").format(title=title, **names)
                 else:
-                    text = _("Restart the phone to start it. At every start a menu shows for five seconds, then it "
-                             "starts Plinius by itself. The entry for the system inside the phone, usually the first "
-                             "one, starts {name}. The first start of Plinius takes a few minutes; unlock it with your "
+                    text = _("Done restarts the phone. At every start a menu shows for five seconds, then it starts "
+                             "Plinius by itself. The entry for the system inside the phone, usually the first one, "
+                             "starts {name}. The first start of Plinius takes a few minutes; unlock it with your "
                              "PIN.").format(**names)
-                restart, _done = page.finish(True, _("Plinius is installed"), text, [
-                    (_("Restart phone"), lambda: self.restart(restart), "suggested-action"), (_("Done"), to_main, None)])
+                finish, = page.finish(True, _("Plinius is installed"), text, [
+                    (_("Done"), lambda: self.restart(finish, to_main), "suggested-action")])
             elif result == "original":
                 page.finish(False, _("Almost done"), _(
                     "Plinius is installed, but the phone still holds the rescue system: the original it replaced was "
@@ -9590,16 +9611,19 @@ class InstallPage(FollowingPage):
 
         in_thread(body, done)
 
-    def restart(self, button):
-        """The button on the page at the end of run: starts the phone, once."""
+    def restart(self, button, then):
+        """The button on the page at the end of run: starts the phone, once, then then()."""
+        label = button.get_label()
         button.set_sensitive(False)
         button.set_label(_("The phone is restarting"))
 
         def done(_result, error):
             if error:
                 button.set_sensitive(True)
-                button.set_label(_("Restart phone"))
+                button.set_label(label)
                 alert(self.win, _("That is not possible"), error, [("close", _("Close"))])
+            else:
+                then()
             return False
 
         in_thread(lambda: restart_phone(self.device), done)
