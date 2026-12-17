@@ -6,7 +6,8 @@
 #   tools/flatpak.sh --arch x86_64    only this architecture
 #   tools/flatpak.sh --remote HOST    builds the architecture that is not this machine's on HOST over SSH
 #                                     (for example an aarch64 phone: natively instead of under qemu); HOST
-#                                     needs flatpak-builder, its build state stays in ~/pocketarch-installer-flatpak
+#                                     needs flatpak-builder and elfutils, its build state stays in
+#                                     ~/pocketarch-installer-flatpak
 #   tools/flatpak.sh --release        also publishes them as the release of the current version, together
 #                                     with the archives of tools/archive.sh (for use without Flatpak), and
 #                                     in the signed Flatpak repository on GitHub Pages (tools/pages.sh);
@@ -46,7 +47,7 @@ while (($#)); do
 			remote=$2
 			shift
 			;;
-		-h|--help) sed -n '2,21p' "$0" | sed 's/^# \?//'; exit 0 ;;
+		-h|--help) sed -n '2,22p' "$0" | sed 's/^# \?//'; exit 0 ;;
 		*) die "unknown option $1, see --help" ;;
 	esac
 	shift
@@ -65,8 +66,9 @@ grep -q "<release version=\"$version\"" "$id.metainfo.xml" || die "no release $v
 
 native=$(flatpak --default-arch)
 if [[ -n $remote ]]; then
-	remote_arch=$(ssh -o BatchMode=yes "$remote" 'command -v flatpak-builder >/dev/null && flatpak --default-arch') ||
-		die "$remote is not reachable over SSH or has no flatpak-builder"
+	# eu-strip (elfutils) splits off the debug info; flatpak-builder only finds out after the first module
+	remote_arch=$(ssh -o BatchMode=yes "$remote" 'command -v flatpak-builder eu-strip >/dev/null && flatpak --default-arch') ||
+		die "$remote is not reachable over SSH or lacks flatpak-builder or eu-strip (elfutils)"
 	[[ $remote_arch != "$native" ]] || die "$remote builds $native as this machine does, --remote is not needed"
 fi
 for arch in "${arches[@]}"; do
