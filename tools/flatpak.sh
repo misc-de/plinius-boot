@@ -105,8 +105,9 @@ build_remote() {
 		flatpak build-bundle --arch=$arch --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
 			../repo ../$id-$arch.flatpak $id"
 	rsync -a "$remote:$remote_dir/$id-$arch.flatpak" "$bundle"
-	# Into the local repository, where the release signs it as it does with what was built here
-	flatpak build-import-bundle --no-update-summary "$out/repo" "$bundle"
+	# Into the local repository and its summary, from which the release signs it as it does with what was
+	# built here
+	flatpak build-import-bundle "$out/repo" "$bundle"
 }
 
 mkdir -p "$out"
