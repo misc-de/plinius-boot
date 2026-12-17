@@ -41,7 +41,7 @@ if shutil.which("gtk4-broadwayd"):
         time.sleep(0.1)
     os.environ["GDK_BACKEND"], os.environ["BROADWAY_DISPLAY"] = "broadway", f":{number}"
 
-loader = importlib.machinery.SourceFileLoader("plinius_boot", str(here.parent / "plinius-boot"))
+loader = importlib.machinery.SourceFileLoader("pocketarch_installer", str(here.parent / "pocketarch-installer"))
 app = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
 loader.exec_module(app)
 # Nothing here may reach real data
@@ -1897,5 +1897,33 @@ else:
 app.avb_hashes, app.save_config, app.write_original, app.GLib.idle_add = real_avb, real_save, real_write, real_idle
 shutil.rmtree(store)
 shutil.rmtree(targets)
+
+
+# The app's former names: keys, originals and images move over at the start, nothing is overwritten
+moving = pathlib.Path(tempfile.mkdtemp(dir=tmp))
+real_homes = app.CONFIG_HOME, app.DATA_HOME
+app.CONFIG_HOME, app.DATA_HOME = str(moving / "config"), str(moving / "data")
+for base, name, file in (("config", "plinius-boot", "rescue_ed25519"), ("data", "plinius-boot", "originals/SER/boot.img"),
+                         ("config", "plinius-backup", "older"), ("data", "plinius-backup", "older")):
+    (moving / base / name / file).parent.mkdir(parents=True, exist_ok=True)
+    (moving / base / name / file).write_text(f"{name} {file}")
+app.migrate_old_dirs()
+check("Plinius Boot's keys and originals move to the new name",
+      (moving / "config/pocketarch-installer/rescue_ed25519").read_text() == "plinius-boot rescue_ed25519"
+      and (moving / "data/pocketarch-installer/originals/SER/boot.img").read_text() == "plinius-boot originals/SER/boot.img"
+      and not (moving / "config/plinius-boot").exists() and not (moving / "data/plinius-boot").exists())
+check("an older name only when there is nothing newer: it stays where it is",
+      (moving / "config/plinius-backup/older").exists() and (moving / "data/plinius-backup/older").exists())
+shutil.rmtree(moving / "config/pocketarch-installer")
+app.migrate_old_dirs()
+check("without the newer name the oldest one moves", (moving / "config/pocketarch-installer/older").exists()
+      and not (moving / "config/plinius-backup").exists() and (moving / "data/plinius-backup/older").exists())
+(moving / "data/plinius-boot").mkdir()
+(moving / "data/plinius-boot/new").write_text("x")
+app.migrate_old_dirs()
+check("a folder under the new name is never overwritten",
+      (moving / "data/plinius-boot/new").exists() and not (moving / "data/pocketarch-installer/new").exists())
+app.CONFIG_HOME, app.DATA_HOME = real_homes
+shutil.rmtree(moving)
 
 print("All guide checks passed")

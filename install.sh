@@ -1,12 +1,12 @@
 #!/bin/bash
-# Installs Plinius Boot for the current user into ~/.local, without root. Nothing outside the
+# Installs PocketArch Installer for the current user into ~/.local, without root. Nothing outside the
 # prefix changes, and the repository can be deleted afterwards. Run it again to update.
 #
 #   ./install.sh                  the app, with the rescue system if it is built
 #   ./install.sh --build-rescue   builds the rescue system first (about 2 GB, takes a while)
 #   PREFIX=/some/dir ./install.sh another place
 #
-# Everything it puts in place is listed in share/plinius-boot/installed-files, and uninstall.sh
+# Everything it puts in place is listed in share/pocketarch-installer/installed-files, and uninstall.sh
 # removes exactly that. Arch system-wide: makepkg -si. Sandboxed: see the Flatpak in README.md.
 set -euo pipefail
 
@@ -17,7 +17,7 @@ PREFIX=${PREFIX:-$HOME/.local}
 BUILD=${BUILD:-$here/build}
 ramdisk=$BUILD/rescue/plinius-rescue-aarch64.cpio.lz4
 tools=$BUILD/rescue/plinius-rescue-tools-aarch64.tar.gz
-own=share/plinius-boot
+own=share/pocketarch-installer
 langs=(de es fr it nl pl pt ru)
 
 die() { echo "Error: $*" >&2; exit 1; }
@@ -34,8 +34,8 @@ esac
 
 # Files must not change under a running app: it may be writing to a phone right now. Matches the
 # interpreter running the app, not any command that merely mentions its name.
-if pgrep -u "$(id -u)" -f '^[^ ]*python[0-9.]* ([^ ]*/)?plinius-boot( |$)' >/dev/null; then
-	die "Plinius Boot is running, close it first (it may be writing to a phone)"
+if pgrep -u "$(id -u)" -f '^[^ ]*python[0-9.]* ([^ ]*/)?pocketarch-installer( |$)' >/dev/null; then
+	die "PocketArch Installer is running, close it first (it may be writing to a phone)"
 fi
 
 # Missing programs are reported all at once, with the package to install
@@ -70,23 +70,23 @@ fi
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 
-install -Dm755 plinius-boot "$stage/bin/plinius-boot"
-install -Dm644 LICENSE "$stage/share/licenses/plinius-boot/LICENSE"
+install -Dm755 pocketarch-installer "$stage/bin/pocketarch-installer"
+install -Dm644 LICENSE "$stage/share/licenses/pocketarch-installer/LICENSE"
 install -Dm755 uninstall.sh "$stage/$own/uninstall.sh"
-install -Dm644 org.plinius.Boot.svg "$stage/share/icons/hicolor/scalable/apps/org.plinius.Boot.svg"
+install -Dm644 eu.pocketarch.Installer.svg "$stage/share/icons/hicolor/scalable/apps/eu.pocketarch.Installer.svg"
 for l in "${langs[@]}"; do
 	mkdir -p "$stage/share/locale/$l/LC_MESSAGES"
-	msgfmt --check -o "$stage/share/locale/$l/LC_MESSAGES/plinius-boot.mo" "po/$l.po"
+	msgfmt --check -o "$stage/share/locale/$l/LC_MESSAGES/pocketarch-installer.mo" "po/$l.po"
 done
 [[ ! -f $ramdisk ]] || install -Dm644 "$ramdisk" "$stage/$own/$(basename "$ramdisk")"
 [[ ! -f $tools ]] || install -Dm644 "$tools" "$stage/$own/$(basename "$tools")"
 
 # With the full path: ~/.local/bin is not on the PATH of every desktop
-desktop=$(<org.plinius.Boot.desktop)
+desktop=$(<eu.pocketarch.Installer.desktop)
 mkdir -p "$stage/share/applications"
-printf '%s\n' "${desktop/Exec=plinius-boot/Exec=\"$PREFIX/bin/plinius-boot\"}" \
-	> "$stage/share/applications/org.plinius.Boot.desktop"
-chmod 644 "$stage/share/applications/org.plinius.Boot.desktop"
+printf '%s\n' "${desktop/Exec=pocketarch-installer/Exec=\"$PREFIX/bin/pocketarch-installer\"}" \
+	> "$stage/share/applications/eu.pocketarch.Installer.desktop"
+chmod 644 "$stage/share/applications/eu.pocketarch.Installer.desktop"
 
 # The list covers itself, so that the uninstaller also removes it
 files=$(cd "$stage" && { find . -type f | sed 's|^\./||'; echo "$own/installed-files"; } | LC_ALL=C sort -u)
@@ -106,7 +106,7 @@ cp -RT "$stage" "$PREFIX"
 update-desktop-database -q "$PREFIX/share/applications" 2>/dev/null || true
 gtk-update-icon-cache -q -t "$PREFIX/share/icons/hicolor" 2>/dev/null || true
 
-echo "Plinius Boot is installed in $PREFIX. Start it from the menu or with: plinius-boot"
+echo "PocketArch Installer is installed in $PREFIX. Start it from the menu or with: pocketarch-installer"
 case :$PATH: in
 	*:"$PREFIX/bin":*) ;;
 	*) echo "Note: $PREFIX/bin is not on your PATH, the menu entry works anyway." ;;
@@ -127,6 +127,6 @@ if [[ -z $found ]]; then
 	echo "      android-udev | android-sdk-platform-tools-common (your user in the group plugdev)."
 	echo "      Then connect the phone again."
 fi
-if command -v pacman >/dev/null && pacman -Q plinius-boot >/dev/null 2>&1; then
-	echo "Note: the pacman package plinius-boot is installed as well, you only need one of them."
+if command -v pacman >/dev/null && pacman -Q pocketarch-installer >/dev/null 2>&1; then
+	echo "Note: the pacman package pocketarch-installer is installed as well, you only need one of them."
 fi

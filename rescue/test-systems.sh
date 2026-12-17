@@ -10,7 +10,7 @@ ramdisk=$BUILD/rescue/plinius-rescue-aarch64.cpio.lz4
 [[ -f $ramdisk ]] || die "no rescue ramdisk, run rescue/mkrescue.sh first"
 kpkg=$(ls "$PKGCACHE"/linux-aarch64-[0-9]*.pkg.tar.* 2>/dev/null | grep -v '\.sig$' | sort -V | tail -n 1)
 [[ -n $kpkg ]] || die "linux-aarch64 not in $PKGCACHE (run tools/chroot-init.sh)"
-app=$ROOT/plinius-boot
+app=$ROOT/pocketarch-installer
 out=$BUILD/systems-test
 port=45457
 serial=SYSTEST1
@@ -35,12 +35,12 @@ done
 # Rescue ramdisk and second archive exactly as the app builds them (key in $out/config)
 XDG_CONFIG_HOME=$out/config python3 -I -B -c '
 import importlib.machinery, importlib.util, sys
-loader = importlib.machinery.SourceFileLoader("plinius_boot", sys.argv[1])
+loader = importlib.machinery.SourceFileLoader("pocketarch_installer", sys.argv[1])
 app = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
 loader.exec_module(app)
 sys.stdout.buffer.write(app.rescue_ramdisk_data(sys.argv[2], ""))
 ' "$app" "$serial" > "$out/rescue.cpio"
-key=$out/config/plinius-boot/rescue_ed25519
+key=$out/config/pocketarch-installer/rescue_ed25519
 [[ -f $key ]] || die "the app created no key"
 
 # The card. An SD card must have a size QEMU accepts, a power of two is safe. Types as the manager sets

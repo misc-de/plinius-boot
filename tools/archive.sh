@@ -1,7 +1,7 @@
 #!/bin/bash
-# Packs the app with its rescue system for use without Flatpak: build/release/plinius-boot.tar.gz and .zip,
-# the same content in both, a folder plinius-boot-<version>. Without the version in their names, so that the
-# link to the latest release stays the same. Unpacked, ./plinius-boot starts the app right there and
+# Packs the app with its rescue system for use without Flatpak: build/release/pocketarch-installer.tar.gz and .zip,
+# the same content in both, a folder pocketarch-installer-<version>. Without the version in their names, so that the
+# link to the latest release stays the same. Unpacked, ./pocketarch-installer starts the app right there and
 # ./install.sh installs it for the user.
 #
 #   tools/archive.sh
@@ -27,14 +27,14 @@ case ${1:-} in
 	*) die "unknown option $1, see --help" ;;
 esac
 
-version=$(git show HEAD:plinius-boot | sed -n 's/^VERSION = "\(.*\)"$/\1/p')
+version=$(git show HEAD:pocketarch-installer | sed -n 's/^VERSION = "\(.*\)"$/\1/p')
 [[ -n $version ]] || die "no VERSION in the app"
 for f in "${rescue[@]}"; do
 	[[ -f $BUILD/rescue/$f ]] || die "no $f in $BUILD/rescue, run tools/chroot-init.sh and rescue/mkrescue.sh first"
 done
 [[ -z $(git status --porcelain) ]] || msg "Note: uncommitted changes are not in the archive, it holds HEAD"
 
-name=plinius-boot-$version
+name=pocketarch-installer-$version
 out=$BUILD/release
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
@@ -48,9 +48,9 @@ done
 stamp=$(git log -1 --format=%ct HEAD)
 find "$stage/$name" -exec touch -h -d "@$stamp" {} +
 mkdir -p "$out"
-rm -f "$out/plinius-boot.tar.gz" "$out/plinius-boot.zip"
-tar --sort=name --owner=0 --group=0 --numeric-owner --mtime="@$stamp" -C "$stage" -czf "$out/plinius-boot.tar.gz" "$name"
+rm -f "$out/pocketarch-installer.tar.gz" "$out/pocketarch-installer.zip"
+tar --sort=name --owner=0 --group=0 --numeric-owner --mtime="@$stamp" -C "$stage" -czf "$out/pocketarch-installer.tar.gz" "$name"
 # zip keeps the execute bits, unzip and the file managers restore them
-(cd "$stage" && find "$name" -print | LC_ALL=C sort | zip -q -X -@ "$out/plinius-boot.zip")
-msg "Done: $out/plinius-boot.tar.gz and .zip with $name ($(du -h "$out/plinius-boot.tar.gz" | cut -f1))"
-printf '%s\n' "$out/plinius-boot.tar.gz" "$out/plinius-boot.zip"
+(cd "$stage" && find "$name" -print | LC_ALL=C sort | zip -q -X -@ "$out/pocketarch-installer.zip")
+msg "Done: $out/pocketarch-installer.tar.gz and .zip with $name ($(du -h "$out/pocketarch-installer.tar.gz" | cut -f1))"
+printf '%s\n' "$out/pocketarch-installer.tar.gz" "$out/pocketarch-installer.zip"

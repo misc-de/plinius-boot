@@ -21,7 +21,7 @@ for variable in ("XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME"):
     os.environ[variable] = tmp
 os.environ["XDG_RUNTIME_DIR"] = tmp
 os.environ["LC_ALL"], os.environ["LANGUAGE"] = "C.UTF-8", "en"
-loader = importlib.machinery.SourceFileLoader("plinius_boot", app_path)
+loader = importlib.machinery.SourceFileLoader("pocketarch_installer", app_path)
 app = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
 loader.exec_module(app)
 # Nothing here may reach real data

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>org.plinius.Boot</id>
-  <name>Plinius Boot</name>
+  <id>eu.pocketarch.Installer</id>
+  <name>PocketArch Installer</name>
   <summary>Back up and flash Volla and FuriLabs phones</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
@@ -20,12 +20,17 @@
       the IMEI. The app needs access to USB devices and to your home folder.
     </p>
   </description>
-  <launchable type="desktop-id">org.plinius.Boot.desktop</launchable>
-  <url type="homepage">https://github.com/misc-de/plinius-boot</url>
+  <launchable type="desktop-id">eu.pocketarch.Installer.desktop</launchable>
+  <!-- Called Plinius Boot before 0.44 -->
+  <replaces>
+    <id>org.plinius.Boot</id>
+  </replaces>
+  <url type="homepage">https://github.com/misc-de/pocketarch-installer</url>
   <content_rating type="oars-1.1"/>
   <releases>
-    <release version="0.44" date="2026-12-15">
+    <release version="0.44" date="2026-12-17">
       <description>
+        <p>Plinius Boot is now called PocketArch Installer. It keeps its keys, the original images of the phones and the downloaded images, and finds the newest image on dl.pocketarch.eu.</p>
         <p>After writing, checking what is on the phone is a step of its own in the list, with a bar, a speed and the time left, instead of a bar that stands still under "Writing". While the phone still writes what it has received, the app says so. Cancel now ends a check at once.</p>
       </description>
     </release>

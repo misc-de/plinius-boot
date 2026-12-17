@@ -1,12 +1,12 @@
-# Flatpak of Plinius Boot. Build it with tools/flatpak.sh, which also checks for the rescue ramdisk.
+# Flatpak of PocketArch Installer. Build it with tools/flatpak.sh, which also checks for the rescue ramdisk.
 #
 # GNOME 51 is the first runtime with Python 3.14 (compression.zstd). It brings ssh and ssh-keygen;
 # adb, fastboot and ip are not in it and are built here.
-id: org.plinius.Boot
+id: eu.pocketarch.Installer
 runtime: org.gnome.Platform
 runtime-version: '51'
 sdk: org.gnome.Sdk
-command: plinius-boot
+command: pocketarch-installer
 # In the app, not in an extra Locale extension: a single-file bundle would come without translations
 separate-locales: false
 
@@ -112,21 +112,21 @@ modules:
         url: https://www.kernel.org/pub/linux/utils/net/iproute2/iproute2-7.2.0.tar.xz
         sha256: 4c2fa124c2cf0afd7ca34d1eeacba6ba048a56f6374e2aab93dafbdbd4eea9c0
 
-  - name: plinius-boot
+  - name: pocketarch-installer
     buildsystem: simple
     build-commands:
-      - install -Dm755 plinius-boot /app/bin/plinius-boot
-      - install -Dm644 org.plinius.Boot.desktop /app/share/applications/org.plinius.Boot.desktop
-      - install -Dm644 org.plinius.Boot.metainfo.xml /app/share/metainfo/org.plinius.Boot.metainfo.xml
-      - install -Dm644 org.plinius.Boot.svg /app/share/icons/hicolor/scalable/apps/org.plinius.Boot.svg
-      - install -Dm644 plinius-rescue-aarch64.cpio.lz4 /app/share/plinius-boot/plinius-rescue-aarch64.cpio.lz4
-      - install -Dm644 plinius-rescue-tools-aarch64.tar.gz /app/share/plinius-boot/plinius-rescue-tools-aarch64.tar.gz
-      - install -Dm644 LICENSE /app/share/licenses/org.plinius.Boot/LICENSE
+      - install -Dm755 pocketarch-installer /app/bin/pocketarch-installer
+      - install -Dm644 eu.pocketarch.Installer.desktop /app/share/applications/eu.pocketarch.Installer.desktop
+      - install -Dm644 eu.pocketarch.Installer.metainfo.xml /app/share/metainfo/eu.pocketarch.Installer.metainfo.xml
+      - install -Dm644 eu.pocketarch.Installer.svg /app/share/icons/hicolor/scalable/apps/eu.pocketarch.Installer.svg
+      - install -Dm644 plinius-rescue-aarch64.cpio.lz4 /app/share/pocketarch-installer/plinius-rescue-aarch64.cpio.lz4
+      - install -Dm644 plinius-rescue-tools-aarch64.tar.gz /app/share/pocketarch-installer/plinius-rescue-tools-aarch64.tar.gz
+      - install -Dm644 LICENSE /app/share/licenses/eu.pocketarch.Installer/LICENSE
       - |
         for po in po/*.po; do
           l=$(basename "$po" .po)
           mkdir -p "/app/share/locale/$l/LC_MESSAGES"
-          msgfmt --check -o "/app/share/locale/$l/LC_MESSAGES/plinius-boot.mo" "$po"
+          msgfmt --check -o "/app/share/locale/$l/LC_MESSAGES/pocketarch-installer.mo" "$po"
         done
     sources:
       - type: dir

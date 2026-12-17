@@ -1,7 +1,7 @@
 #!/bin/bash
 # Automated test of the rescue system (rescue/mkrescue.sh, rescue/rescue-init) in QEMU (aarch64 virt,
 # kernel from the cached linux-aarch64 package). The ramdisk is assembled as on the phone:
-#   vendor ramdisk (lz4, modules + lists) + rescue ramdisk + the second archive of plinius-boot
+#   vendor ramdisk (lz4, modules + lists) + rescue ramdisk + the second archive of pocketarch-installer
 #   (SSH key, serial number, accent colour RESCUE_ACCENT, default slate; empty: Arch blue), the
 #   latter made by the app's own rescue_ramdisk_data().
 # The test vendor ramdisk lists its modules out of dependency order and with one missing module,
@@ -32,7 +32,7 @@ ramdisk=$BUILD/rescue/plinius-rescue-aarch64.cpio.lz4
 [[ -f $BUILD/rescue/plinius-rescue-tools-aarch64.tar.gz ]] || die "no tools archive, run rescue/mkrescue.sh first"
 kpkg=$(ls "$PKGCACHE"/linux-aarch64-[0-9]*.pkg.tar.* 2>/dev/null | grep -v '\.sig$' | sort -V | tail -n 1)
 [[ -n $kpkg ]] || die "linux-aarch64 not in $PKGCACHE (run tools/chroot-init.sh)"
-app=$ROOT/plinius-boot
+app=$ROOT/pocketarch-installer
 out=$BUILD/rescue-test
 port=45456
 serial=TEST1234
@@ -60,7 +60,7 @@ printf '%s\n' virtio_mmio.ko virtio-gpu.ko virtio_dma_buf.ko drm_shmem_helper.ko
 # Rescue ramdisk and second archive exactly as the app builds them (key in $out/config)
 XDG_CONFIG_HOME=$out/config python3 -I -c '
 import importlib.machinery, importlib.util, sys
-loader = importlib.machinery.SourceFileLoader("plinius_boot", sys.argv[1])
+loader = importlib.machinery.SourceFileLoader("pocketarch_installer", sys.argv[1])
 app = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
 loader.exec_module(app)
 sys.stdout.buffer.write(app.rescue_ramdisk_data(sys.argv[2], sys.argv[5]))
@@ -70,12 +70,12 @@ open(sys.argv[4], "w").write(app.SYSTEMS_SCRIPT)
 # The colour the logo should have
 accent_hex=$(python3 -I -c '
 import importlib.machinery, importlib.util, sys
-loader = importlib.machinery.SourceFileLoader("plinius_boot", sys.argv[1])
+loader = importlib.machinery.SourceFileLoader("pocketarch_installer", sys.argv[1])
 app = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
 loader.exec_module(app)
 print(app.ACCENT_COLORS.get(sys.argv[2], ""))
 ' "$app" "${RESCUE_ACCENT-slate}")
-key=$out/config/plinius-boot/rescue_ed25519
+key=$out/config/pocketarch-installer/rescue_ed25519
 [[ -f $key ]] || die "the app created no key"
 cat "$out/vendor.cpio.lz4" "$out/rescue.cpio" > "$out/initrd"
 
@@ -282,7 +282,7 @@ ok "e2fsck, resize2fs, sgdisk and mkfs.ext4 work"
 # Tools archive through the app, as after its login; the second call finds the stamp and sends nothing
 tools_py='
 import importlib.machinery, importlib.util, sys
-loader = importlib.machinery.SourceFileLoader("plinius_boot", sys.argv[1])
+loader = importlib.machinery.SourceFileLoader("pocketarch_installer", sys.argv[1])
 app = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
 loader.exec_module(app)
 access = app.SshAccess("127.0.0.1", "root", int(sys.argv[2]))

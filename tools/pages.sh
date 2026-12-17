@@ -1,6 +1,6 @@
 #!/bin/bash
 # Puts the signed Flatpak repository build/flatpak/public into the branch gh-pages, from where GitHub Pages
-# serves it at https://misc-de.github.io/plinius-boot/. tools/flatpak.sh --release calls it.
+# serves it at https://misc-de.github.io/pocketarch-installer/. tools/flatpak.sh --release calls it.
 #
 #   tools/pages.sh           commit gh-pages locally
 #   tools/pages.sh --push    and push it, and switch GitHub Pages on for that branch if it is not yet
@@ -13,10 +13,10 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
 
-id=org.plinius.Boot
+id=eu.pocketarch.Installer
 public=build/flatpak/public
 branch=gh-pages
-slug=misc-de/plinius-boot
+slug=misc-de/pocketarch-installer
 
 die() { echo "Error: $*" >&2; exit 1; }
 msg() { echo "==> $*" >&2; }
@@ -33,7 +33,7 @@ esac
 [[ -f $public/summary.sig ]] || die "the summary of $public is not signed"
 refs=$(ostree --repo="$public" refs | grep "^app/$id/" || true)
 [[ -n $refs ]] || die "$public holds no app"
-version=$(sed -n 's/^VERSION = "\(.*\)"$/\1/p' plinius-boot)
+version=$(sed -n 's/^VERSION = "\(.*\)"$/\1/p' pocketarch-installer)
 
 worktree=$(mktemp -d)
 trap 'git worktree remove --force "$worktree" 2>/dev/null || true; rm -rf "$worktree"' EXIT
@@ -61,21 +61,21 @@ arches=$(sed -n "s|^app/$id/\([^/]*\)/.*|\1|p" <<< "$refs" | sort -u |
 cat > "$worktree/index.html" <<'HTML'
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plinius Boot – Flatpak repository</title>
+<title>PocketArch Installer – Flatpak repository</title>
 <style>body{font-family:system-ui,sans-serif;max-width:46rem;margin:3rem auto;padding:0 1rem;line-height:1.5}
 code,pre{background:#f4f4f4;border-radius:4px}pre{padding:1rem;overflow:auto}code{padding:.1rem .3rem}
 @media(prefers-color-scheme:dark){body{background:#1c1c1c;color:#e6e6e6}code,pre{background:#2b2b2b}a{color:#8ab4f8}}</style>
 </head><body>
-<h1>Plinius Boot</h1>
+<h1>PocketArch Installer</h1>
 <p>The PC app that installs <a href="https://plinius.cais.de/">Plinius</a> on the Volla Phone Plinius.
 Signed Flatpak repository for @ARCHES@.</p>
 <h2>Install</h2>
 <pre>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak remote-add --user --if-not-exists plinius-boot https://misc-de.github.io/plinius-boot/org.plinius.Boot.flatpakrepo
-flatpak install --user plinius-boot org.plinius.Boot
-flatpak run org.plinius.Boot</pre>
+flatpak remote-add --user --if-not-exists pocketarch-installer https://misc-de.github.io/pocketarch-installer/eu.pocketarch.Installer.flatpakrepo
+flatpak install --user pocketarch-installer eu.pocketarch.Installer
+flatpak run eu.pocketarch.Installer</pre>
 <p>Flathub provides the GNOME runtime the app runs on. Updates from then on with <code>flatpak update</code>.</p>
-<p>Source: <a href="https://github.com/misc-de/plinius-boot">github.com/misc-de/plinius-boot</a>.</p>
+<p>Source: <a href="https://github.com/misc-de/pocketarch-installer">github.com/misc-de/pocketarch-installer</a>.</p>
 </body></html>
 HTML
 sed -i "s|@ARCHES@|$arches|" "$worktree/index.html"
@@ -84,7 +84,7 @@ git -C "$worktree" add -A
 if git -C "$worktree" diff --cached --quiet; then
 	msg "gh-pages is up to date"
 else
-	git -C "$worktree" commit -q -m "Flatpak repository of Plinius Boot $version"
+	git -C "$worktree" commit -q -m "Flatpak repository of PocketArch Installer $version"
 	msg "gh-pages committed"
 fi
 
@@ -96,7 +96,7 @@ if [[ -n $push ]]; then
 		gh api -X POST "repos/$slug/pages" -f 'source[branch]'="$branch" -f 'source[path]=/' >/dev/null 2>&1 ||
 			gh api "repos/$slug/pages" >/dev/null || die "GitHub Pages could not be switched on"
 	fi
-	msg "Pushed, served at https://misc-de.github.io/plinius-boot/ within a few minutes"
+	msg "Pushed, served at https://misc-de.github.io/pocketarch-installer/ within a few minutes"
 else
 	msg "Not pushed. If everything looks right: tools/pages.sh --push"
 fi

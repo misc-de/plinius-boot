@@ -1,6 +1,6 @@
 #!/bin/bash
 # Removes an installation made with install.sh: exactly the files listed in installed-files.
-# Works from the repository and from share/plinius-boot in the prefix, where install.sh puts a copy.
+# Works from the repository and from share/pocketarch-installer in the prefix, where install.sh puts a copy.
 #
 #   ./uninstall.sh
 #   PREFIX=/some/dir ./uninstall.sh
@@ -10,7 +10,7 @@
 # only lets in the key that made it. The app's cache goes, it only holds temporary copies.
 set -euo pipefail
 
-own=share/plinius-boot
+own=share/pocketarch-installer
 
 die() { echo "Error: $*" >&2; exit 1; }
 
@@ -35,8 +35,8 @@ list=$PREFIX/$own/installed-files
 [[ -f $list ]] || die "no installation found in $PREFIX (a package or Flatpak is removed with its own tool)"
 
 # Files must not vanish under a running app: it may be writing to a phone right now
-if pgrep -u "$(id -u)" -f '^[^ ]*python[0-9.]* ([^ ]*/)?plinius-boot( |$)' >/dev/null; then
-	die "Plinius Boot is running, close it first (it may be writing to a phone)"
+if pgrep -u "$(id -u)" -f '^[^ ]*python[0-9.]* ([^ ]*/)?pocketarch-installer( |$)' >/dev/null; then
+	die "PocketArch Installer is running, close it first (it may be writing to a phone)"
 fi
 
 # Read before anything is removed, the list is among the files
@@ -53,16 +53,16 @@ for f in "${files[@]}"; do
 			;;
 	esac
 done
-rmdir --ignore-fail-on-non-empty "$PREFIX/$own" "$PREFIX/share/licenses/plinius-boot" 2>/dev/null || true
+rmdir --ignore-fail-on-non-empty "$PREFIX/$own" "$PREFIX/share/licenses/pocketarch-installer" 2>/dev/null || true
 update-desktop-database -q "$PREFIX/share/applications" 2>/dev/null || true
 gtk-update-icon-cache -q -t "$PREFIX/share/icons/hicolor" 2>/dev/null || true
 
-config=${XDG_CONFIG_HOME:-$HOME/.config}/plinius-boot
-data=${XDG_DATA_HOME:-$HOME/.local/share}/plinius-boot
+config=${XDG_CONFIG_HOME:-$HOME/.config}/pocketarch-installer
+data=${XDG_DATA_HOME:-$HOME/.local/share}/pocketarch-installer
 cache=${XDG_CACHE_HOME:-$HOME/.cache}
-rm -rf -- "$cache/plinius-boot" "$cache/plinius-backup"
+rm -rf -- "$cache/pocketarch-installer" "$cache/plinius-boot" "$cache/plinius-backup"
 
-echo "Plinius Boot is removed from $PREFIX."
+echo "PocketArch Installer is removed from $PREFIX."
 echo "Kept on purpose, delete them by hand only if you are sure:"
 echo "  your backups, in the folder set in the app"
 [[ ! -d $config ]] || echo "  $config   the keys; rescue systems on your phones only let this key in"

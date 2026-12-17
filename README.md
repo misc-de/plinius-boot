@@ -1,4 +1,4 @@
-# Plinius Boot
+# PocketArch Installer
 
 A GTK4/libadwaita app for the PC that installs Plinius on a Volla Phone Plinius in one go: onto the
 memory card next to Volla OS, or instead of Volla OS, and leads back to Volla OS or Ubuntu Touch. Under **Advanced** it detects a phone connected
@@ -33,7 +33,7 @@ before the check.
    through its menu, Power selects), into the rescue system, which reads the memory card. If
    "OEM unlocking" is still off, the app restarts the phone into Volla OS, shows the two taps there, and
    after "Continue" takes it back to the bootloader.
-3. **Download:** into `~/.local/share/plinius-boot/images`, only when **Download** is clicked; **Choose an
+3. **Download:** into `~/.local/share/pocketarch-installer/images`, only when **Download** is clicked; **Choose an
    image file…** takes one from this computer instead. An image downloaded before is only checked. **Pause** keeps what came so far as `.part`, and **Resume** goes
    on from there, as does a download that stopped by itself or with the app; a damaged one is deleted.
    Starting, pausing, resuming and choosing a file also work during step 2, below what the page shows there. The folder keeps two images, the new one and the one before it; older ones and unfinished
@@ -200,19 +200,23 @@ provides the GNOME 51 runtime, and the repository, then install the app:
 
 ```sh
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak remote-add --user --if-not-exists plinius-boot https://misc-de.github.io/plinius-boot/org.plinius.Boot.flatpakrepo
-flatpak install --user plinius-boot org.plinius.Boot
-flatpak run org.plinius.Boot
+flatpak remote-add --user --if-not-exists pocketarch-installer https://misc-de.github.io/pocketarch-installer/eu.pocketarch.Installer.flatpakrepo
+flatpak install --user pocketarch-installer eu.pocketarch.Installer
+flatpak run eu.pocketarch.Installer
 ```
 
 The runtime is about 430 MB to download and 1.1 GB installed, unless you already have it. Updates come with
-`flatpak update`. To remove the app, run `flatpak uninstall org.plinius.Boot`, and
+`flatpak update`. To remove the app, run `flatpak uninstall eu.pocketarch.Installer`, and
 `flatpak uninstall --unused` for a runtime nothing else needs.
 
-Each release also carries the app as a single file per architecture, `org.plinius.Boot-x86_64.flatpak` and
-`org.plinius.Boot-aarch64.flatpak`, for `flatpak install --user org.plinius.Boot-<arch>.flatpak`; that one is
+Each release also carries the app as a single file per architecture, `eu.pocketarch.Installer-x86_64.flatpak` and
+`eu.pocketarch.Installer-aarch64.flatpak`, for `flatpak install --user eu.pocketarch.Installer-<arch>.flatpak`; that one is
 not updated by `flatpak update`. If you installed it that way,
-`flatpak install --user --reinstall plinius-boot org.plinius.Boot` moves it over to the repository.
+`flatpak install --user --reinstall pocketarch-installer eu.pocketarch.Installer` moves it over to the repository.
+
+Until 0.43 the app was called Plinius Boot (`org.plinius.Boot`). Its Flatpak is a different app for
+Flatpak: remove it with `flatpak uninstall org.plinius.Boot` and, if you added it, its repository with
+`flatpak remote-delete plinius-boot`.
 
 The sandbox is wide open by necessity: the app gets all devices (USB, for adb and fastboot), the
 network (the phone's USB network, update packages) and your home folder (backups, keys, originals).
@@ -220,15 +224,15 @@ On the host, access to phones still depends on udev rules (Arch/Manjaro: package
 
 ### Without Flatpak, from the archive
 
-Every release also has `plinius-boot.tar.gz` and `plinius-boot.zip`, the same content in both: the app
+Every release also has `pocketarch-installer.tar.gz` and `pocketarch-installer.zip`, the same content in both: the app
 with its rescue system, about 12 MB. Unpack one and start the app right in its folder, nothing is
 installed then; or install it for your user, into `~/.local` with a menu entry:
 
 ```sh
-curl -LO https://github.com/misc-de/plinius-boot/releases/latest/download/plinius-boot.tar.gz
-tar -xzf plinius-boot.tar.gz
-cd plinius-boot-*/
-./plinius-boot     # starts it from here
+curl -LO https://github.com/misc-de/pocketarch-installer/releases/latest/download/pocketarch-installer.tar.gz
+tar -xzf pocketarch-installer.tar.gz
+cd pocketarch-installer-*/
+./pocketarch-installer     # starts it from here
 ./install.sh       # or installs it for your user, without root; the folder can go afterwards
 ```
 
@@ -246,7 +250,7 @@ phone without "no permissions". Ubuntu 24.04 has libadwaita 1.5, which is too ol
 python-zstandard the app also takes `backports.zstd`, which is the same as zstd in Python 3.14.
 
 To update, unpack the new archive and run `./install.sh` again. `./uninstall.sh`, from the folder or
-from `~/.local/share/plinius-boot`, removes the installation.
+from `~/.local/share/pocketarch-installer`, removes the installation.
 
 ### For your user, from the repository
 
@@ -255,7 +259,7 @@ The same `install.sh` works in a clone of the repository, which has no rescue sy
 ```sh
 ./install.sh                  # into ~/.local; run it again to update
 ./install.sh --build-rescue   # builds the rescue system first
-./uninstall.sh                # also works from share/plinius-boot in the prefix
+./uninstall.sh                # also works from share/pocketarch-installer in the prefix
 ```
 
 `PREFIX=/some/dir` chooses another place. The repository can be deleted after installing.
@@ -264,15 +268,17 @@ The same `install.sh` works in a clone of the repository, which has no rescue sy
 
 ```sh
 makepkg -si        # system-wide, needs the rescue ramdisk built first
-./plinius-boot     # without installing, compiles the translations in po/ by itself
+./pocketarch-installer     # without installing, compiles the translations in po/ by itself
 ```
 
 ### What removing leaves behind
 
-Your backups, `~/.config/plinius-boot` (the keys) and `~/.local/share/plinius-boot` (the original
+Your backups, `~/.config/pocketarch-installer` (the keys) and `~/.local/share/pocketarch-installer` (the original
 images) always stay, and no uninstaller has an option to delete them. A phone may not start again
 without its original, and a rescue system on a phone only lets in the key that made it. Delete them
 by hand if you are sure. `uninstall.sh` refuses to run while the app is open.
+At its first start the app moves these two folders over from its former names (`plinius-boot`, before
+that `plinius-backup`), unless they already exist under the new one.
 
 ## Building the rescue system
 
@@ -295,7 +301,7 @@ ramdisk included. The app unpacks the archive into the rescue system whenever it
 rescue system runs from RAM, so it is gone after the next start. Without the app:
 
 ```sh
-ssh -i ~/.config/plinius-boot/rescue_ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+ssh -i ~/.config/pocketarch-installer/rescue_ed25519 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
 	root@10.15.19.82 'tar -xzf - -C /' < build/rescue/plinius-rescue-tools-aarch64.tar.gz
 ```
 
@@ -309,15 +315,15 @@ first build some time, since protobuf and android-tools are built from source. a
 qemu-user (`qemu-user-static-binfmt`) and is much slower.
 
 ```sh
-tools/flatpak.sh                 # build/flatpak/org.plinius.Boot-<arch>.flatpak, x86_64 and aarch64
+tools/flatpak.sh                 # build/flatpak/eu.pocketarch.Installer-<arch>.flatpak, x86_64 and aarch64
 tools/flatpak.sh --arch x86_64   # only this architecture
 tools/flatpak.sh --release       # both, and publishes them as the release of the current version,
                                  # and signed in the Flatpak repository on GitHub Pages
-tools/archive.sh                 # build/release/plinius-boot.tar.gz and .zip, for use without Flatpak
+tools/archive.sh                 # build/release/pocketarch-installer.tar.gz and .zip, for use without Flatpak
 ```
 
-The repository is signed with a key of its own in `~/.local/share/plinius-boot-flatpak`; its public half is
-`org.plinius.Boot.gpg` and the `GPGKey` of `org.plinius.Boot.flatpakrepo`, and `tools/flatpak.sh` refuses a
+The repository is signed with a key of its own in `~/.local/share/pocketarch-installer-flatpak`; its public half is
+`eu.pocketarch.Installer.gpg` and the `GPGKey` of `eu.pocketarch.Installer.flatpakrepo`, and `tools/flatpak.sh` refuses a
 release when they differ. The signed repository is kept in `build/flatpak/public`, and `tools/pages.sh`
 puts it into the branch `gh-pages`.
 
@@ -343,14 +349,14 @@ test the whole app on top of it.
 
 | Path | Contents |
 |---|---|
-| `plinius-boot` | the app, a single Python file |
-| `org.plinius.Boot.desktop`, `org.plinius.Boot.svg` | the desktop entry and the icon |
+| `pocketarch-installer` | the app, a single Python file |
+| `eu.pocketarch.Installer.desktop`, `eu.pocketarch.Installer.svg` | the desktop entry and the icon |
 | `po/` | translations |
 | `rescue/` | the rescue system: `mkrescue.sh`, `/init` (`rescue-init`), `plinius-splash.c`, `plinius-reboot.c`, and the QEMU test |
 | `tools/` | build chroot, shared script helpers, the Flatpak build and its repository on GitHub Pages, the archives |
 | `install.sh`, `uninstall.sh` | per-user installation |
-| `org.plinius.Boot.yaml`, `org.plinius.Boot.metainfo.xml` | Flatpak manifest and app metadata |
-| `org.plinius.Boot.flatpakrepo`, `org.plinius.Boot.gpg` | the Flatpak repository and its public signing key |
+| `eu.pocketarch.Installer.yaml`, `eu.pocketarch.Installer.metainfo.xml` | Flatpak manifest and app metadata |
+| `eu.pocketarch.Installer.flatpakrepo`, `eu.pocketarch.Installer.gpg` | the Flatpak repository and its public signing key |
 | `PKGBUILD` | Arch package of this working tree |
 | `tests/` | tests of the installer and the guided flow |
 

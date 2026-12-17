@@ -2,15 +2,15 @@
 # Builds the Flatpak for x86_64 and aarch64, and offers it as a release on GitHub. Every version of the
 # app gets one.
 #
-#   tools/flatpak.sh                  builds build/flatpak/org.plinius.Boot-<arch>.flatpak for both
+#   tools/flatpak.sh                  builds build/flatpak/eu.pocketarch.Installer-<arch>.flatpak for both
 #   tools/flatpak.sh --arch x86_64    only this architecture
 #   tools/flatpak.sh --release        also publishes them as the release of the current version, together
 #                                     with the archives of tools/archive.sh (for use without Flatpak), and
 #                                     in the signed Flatpak repository on GitHub Pages (tools/pages.sh);
 #                                     refuses unless everything is committed and pushed
 #
-# The repository is signed with the key in ~/.local/share/plinius-boot-flatpak (PLINIUS_FLATPAK_GPGHOME),
-# whose public half is org.plinius.Boot.gpg and the GPGKey of org.plinius.Boot.flatpakrepo.
+# The repository is signed with the key in ~/.local/share/pocketarch-installer-flatpak (POCKETARCH_FLATPAK_GPGHOME),
+# whose public half is eu.pocketarch.Installer.gpg and the GPGKey of eu.pocketarch.Installer.flatpakrepo.
 #
 # The first build takes a while (protobuf and android-tools from source), later ones reuse them. aarch64
 # runs under qemu-user (package qemu-user-static-binfmt) and is much slower. The rescue ramdisk goes into
@@ -20,7 +20,7 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
 
-id=org.plinius.Boot
+id=eu.pocketarch.Installer
 out=build/flatpak
 arches=(x86_64 aarch64)
 
@@ -42,7 +42,7 @@ while (($#)); do
 	shift
 done
 
-version=$(sed -n 's/^VERSION = "\(.*\)"$/\1/p' plinius-boot)
+version=$(sed -n 's/^VERSION = "\(.*\)"$/\1/p' pocketarch-installer)
 [[ -n $version ]] || die "no VERSION in the app"
 # One version everywhere, or the release would contradict itself
 [[ $(sed -n 's/^pkgver=//p' PKGBUILD) == "$version" ]] || die "PKGBUILD has another version than the app ($version)"
@@ -58,7 +58,7 @@ for arch in "${arches[@]}"; do
 		die "building for $arch here needs qemu-$arch binfmt (package qemu-user-static-binfmt)"
 done
 
-gpghome=${PLINIUS_FLATPAK_GPGHOME:-$HOME/.local/share/plinius-boot-flatpak}
+gpghome=${POCKETARCH_FLATPAK_GPGHOME:-$HOME/.local/share/pocketarch-installer-flatpak}
 if [[ -n $release ]]; then
 	key=$(gpg --homedir "$gpghome" --list-secret-keys --with-colons 2>/dev/null | awk -F: '/^fpr/{print $10; exit}')
 	[[ -n $key ]] || die "no signing key in $gpghome"
@@ -118,11 +118,11 @@ if [[ -n $release ]]; then
 	else
 		msg "Creating release $tag"
 		gh release create "$tag" "${bundles[@]}" "${archives[@]}" --target "$(git rev-parse HEAD)" \
-			--title "Plinius Boot $version" --notes "Flatpak: from the repository, see https://misc-de.github.io/plinius-boot/, or install the
+			--title "PocketArch Installer $version" --notes "Flatpak: from the repository, see https://misc-de.github.io/pocketarch-installer/, or install the
 file for your architecture with
 flatpak install --user $id-<arch>.flatpak
 
-Without Flatpak: unpack plinius-boot.tar.gz or .zip, then start ./plinius-boot in its folder, or
+Without Flatpak: unpack pocketarch-installer.tar.gz or .zip, then start ./pocketarch-installer in its folder, or
 install it for your user with ./install.sh. It names whatever is missing on your system."
 	fi
 	tools/pages.sh --push

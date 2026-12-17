@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Plinius Boot: detect a phone connected via USB-C, back up its partitions and flash them, unlock
+# PocketArch Installer: detect a phone connected via USB-C, back up its partitions and flash them, unlock
 # its bootloader and start a rescue system on it.
 # Runs on the PC (docs/SICHERUNG.md); start it without arguments, it opens a GTK4/libadwaita window
 # and keeps looking for connected phones.
@@ -17,7 +17,7 @@
 # and written consistently.
 # A backup is a folder with manifest.json and one <name>.img.zst per partition. The checksum
 # (SHA-256) covers the raw data and is compared before and after restoring.
-# Development only: PLINIUS_BOOT_SSH=user@host[:port] additionally probes this host (Wi-Fi).
+# Development only: POCKETARCH_INSTALLER_SSH=user@host[:port] additionally probes this host (Wi-Fi).
 # SPDX-License-Identifier: MIT
 
 import base64
@@ -190,13 +190,13 @@ if zstd is None:
         try:
             import zstandard
         except ImportError:
-            sys.exit("Plinius Boot needs Python 3.14 or later, or for older ones python-zstandard "
+            sys.exit("PocketArch Installer needs Python 3.14 or later, or for older ones python-zstandard "
                      "(package python3-zstandard).")
         zstd = zstandard_compat(zstandard)
 
-APP_ID = "org.plinius.Boot"
+APP_ID = "eu.pocketarch.Installer"
 # A proper name, not translated
-APP_NAME = "Plinius Boot"
+APP_NAME = "PocketArch Installer"
 VERSION = "0.44"
 HERE = os.path.dirname(os.path.realpath(__file__))
 # Data lies next to the bin folder: /usr/share for the package, ~/.local/share after install.sh,
@@ -209,10 +209,10 @@ def source_locale():
     pos = glob.glob(os.path.join(HERE, "po", "*.po"))
     if not pos or HERE.startswith("/usr/"):
         return None
-    base = os.path.join(GLib.get_user_cache_dir(), "plinius-boot", "locale")
+    base = os.path.join(GLib.get_user_cache_dir(), "pocketarch-installer", "locale")
     for po in pos:
         lang = os.path.basename(po)[:-3]
-        mo = os.path.join(base, lang, "LC_MESSAGES", "plinius-boot.mo")
+        mo = os.path.join(base, lang, "LC_MESSAGES", "pocketarch-installer.mo")
         if not os.path.exists(mo) or os.path.getmtime(mo) < os.path.getmtime(po):
             os.makedirs(os.path.dirname(mo), exist_ok=True)
             subprocess.run(["msgfmt", "-o", mo, po], check=False)
@@ -224,7 +224,7 @@ try:
     locale.setlocale(locale.LC_ALL, "")
 except locale.Error:
     pass
-_translation = gettext.translation("plinius-boot", source_locale() or os.path.join(SHARE, "locale"), fallback=True)
+_translation = gettext.translation("pocketarch-installer", source_locale() or os.path.join(SHARE, "locale"), fallback=True)
 _ = _translation.gettext
 ngettext = _translation.ngettext
 
@@ -237,33 +237,34 @@ DATA_HOME = GLib.get_user_data_dir()
 if IN_FLATPAK:
     CONFIG_HOME = os.environ.get("HOST_XDG_CONFIG_HOME") or os.path.join(GLib.get_home_dir(), ".config")
     DATA_HOME = os.environ.get("HOST_XDG_DATA_HOME") or os.path.join(GLib.get_home_dir(), ".local", "share")
-CONFIG = os.path.join(CONFIG_HOME, "plinius-boot", "config.json")
-RUNTIME = os.path.join(GLib.get_user_runtime_dir(), "plinius-boot")
-CACHE = os.path.join(GLib.get_user_cache_dir(), "plinius-boot")
+CONFIG = os.path.join(CONFIG_HOME, "pocketarch-installer", "config.json")
+RUNTIME = os.path.join(GLib.get_user_runtime_dir(), "pocketarch-installer")
+CACHE = os.path.join(GLib.get_user_cache_dir(), "pocketarch-installer")
 # Rescue system (rescue/mkrescue.sh): ramdisk, and an SSH key of the app's own
-RESCUE_RAMDISKS = (os.path.join(SHARE, "plinius-boot", "plinius-rescue-aarch64.cpio.lz4"),
+RESCUE_RAMDISKS = (os.path.join(SHARE, "pocketarch-installer", "plinius-rescue-aarch64.cpio.lz4"),
                    os.path.join(HERE, "build", "rescue", "plinius-rescue-aarch64.cpio.lz4"))
-RESCUE_KEY = os.path.join(CONFIG_HOME, "plinius-boot", "rescue_ed25519")
+RESCUE_KEY = os.path.join(CONFIG_HOME, "pocketarch-installer", "rescue_ed25519")
 RESCUE_ID = "plinius-rescue"
 # cryptsetup and dmsetup for a running rescue system (see install_rescue_tools)
-RESCUE_TOOLS = (os.path.join(SHARE, "plinius-boot", "plinius-rescue-tools-aarch64.tar.gz"),
+RESCUE_TOOLS = (os.path.join(SHARE, "pocketarch-installer", "plinius-rescue-tools-aarch64.tar.gz"),
                 os.path.join(HERE, "build", "rescue", "plinius-rescue-tools-aarch64.tar.gz"))
 RESCUE_TOOLS_DIR = "/opt/plinius-tools"
 # Accent colours of GNOME Settings (org.gnome.desktop.interface accent-color) as Phosh draws them; the
 # rescue system shows its logo in the phone's one
 ACCENT_COLORS = {"blue": "3584e4", "teal": "2190a4", "green": "3a944a", "yellow": "c88800", "orange": "ed5b00",
                  "red": "e62d42", "pink": "d56199", "purple": "9141ac", "slate": "6f8396"}
-# Comment of that key; it is in every ramdisk built by rescue_ramdisk_data (see holds_rescue)
+# Comment of that key; it is in every ramdisk built by rescue_ramdisk_data (see holds_rescue). It keeps the
+# app's former name: rescue systems on phones and in backups carry it
 RESCUE_MARK = b"plinius-boot rescue"
 # Rescue images in existing backups, and keys made before the rename, carry the old name. An image
 # that is not recognized would be taken for the original and restored, so both must keep counting.
 RESCUE_MARKS = (RESCUE_MARK, b"plinius-backup rescue")
 # Images that may be the original of a partition the rescue system was written to (see find_original):
 # per serial number, kept until deleted by hand, because the phone does not start without the original
-ORIGINALS = os.path.join(DATA_HOME, "plinius-boot", "originals")
+ORIGINALS = os.path.join(DATA_HOME, "pocketarch-installer", "originals")
 # Random key of this PC for signing the manifests it creates (HMAC): only backups made here are
 # trusted as a source for the rescue system's kernel
-MANIFEST_KEY = os.path.join(CONFIG_HOME, "plinius-boot", "manifest.key")
+MANIFEST_KEY = os.path.join(CONFIG_HOME, "pocketarch-installer", "manifest.key")
 SSH_KEYS = (RESCUE_KEY,) + tuple(os.path.join(GLib.get_home_dir(), ".ssh", n)
                                  for n in ("id_ed25519", "id_ecdsa", "id_rsa"))
 DEFAULT_DIR = os.path.join(GLib.get_home_dir(), _("Phone Backups"))
@@ -1442,9 +1443,9 @@ def askpass_env(password):
     helper = os.path.join(RUNTIME, "askpass")
     if not os.path.exists(helper):
         with open(helper, "w") as f:
-            f.write('#!/bin/sh\nprintf "%s\\n" "$PLINIUS_BOOT_PASSWORD"\n')
+            f.write('#!/bin/sh\nprintf "%s\\n" "$POCKETARCH_INSTALLER_PASSWORD"\n')
         os.chmod(helper, 0o700)
-    return dict(os.environ, SSH_ASKPASS=helper, SSH_ASKPASS_REQUIRE="force", PLINIUS_BOOT_PASSWORD=password)
+    return dict(os.environ, SSH_ASKPASS=helper, SSH_ASKPASS_REQUIRE="force", POCKETARCH_INSTALLER_PASSWORD=password)
 
 
 def auth_methods(err):
@@ -1523,9 +1524,9 @@ class SshAccess(ShellAccess):
             # The password goes in as the first line on stdin. If sudo did not ask for it, that line
             # would end up in the data; so only if the prompt demonstrably appears (marker in stderr).
             # -k: never use cached credentials.
-            rc, _out, err = run(self.command("sudo -k -S -p 'plinius-boot-sudo:' sh -c true"),
+            rc, _out, err = run(self.command("sudo -k -S -p 'pocketarch-installer-sudo:' sh -c true"),
                                 input=(self.password + "\n").encode(), env=self.env)
-            self.root = "sudo -k -S -p '' " if rc == 0 and "plinius-boot-sudo:" in err else None
+            self.root = "sudo -k -S -p '' " if rc == 0 and "pocketarch-installer-sudo:" in err else None
 
     def stdin_prefix(self):
         """Password line for "sudo -S", sent ahead of every stdin stream; empty otherwise."""
@@ -1792,8 +1793,8 @@ def usbnet_link():
 
 
 def dev_ssh_target():
-    """PLINIUS_BOOT_SSH=user@host[:port], development only (Wi-Fi)."""
-    value = os.environ.get("PLINIUS_BOOT_SSH", "")
+    """POCKETARCH_INSTALLER_SSH=user@host[:port], development only (Wi-Fi)."""
+    value = os.environ.get("POCKETARCH_INSTALLER_SSH", "")
     m = re.match(r"^([^@]+)@([^:]+)(?::(\d+))?$", value)
     return (m.group(2), int(m.group(3) or 22), [m.group(1)], False) if m else None
 
@@ -2047,7 +2048,7 @@ def rescue_key():
     """Public part of the app's own SSH key for the rescue system; creates the key if needed."""
     if not os.path.exists(RESCUE_KEY):
         os.makedirs(os.path.dirname(RESCUE_KEY), exist_ok=True)
-        subprocess.run(["ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-C", "plinius-boot rescue",
+        subprocess.run(["ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-C", RESCUE_MARK.decode(),
                         "-f", RESCUE_KEY], check=True)
     with open(RESCUE_KEY + ".pub", "rb") as f:
         return f.read()
@@ -2999,7 +3000,7 @@ def run_backup(job, device, parts, target, rescue_in="", original=None):
         pass
     manifest = {
         "format": 1,
-        "app": f"plinius-boot {VERSION}",
+        "app": f"pocketarch-installer {VERSION}",
         "created": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
         "device": dict(device.info, name=device.title(), profile=device.profile.id if device.profile else "",
                        connection=device.mode),
@@ -4788,7 +4789,7 @@ def run_put_back(job, device, card, state):
 # kernel from /usr/share/plinius-boot, and its user gets the PIN before the first start.
 
 IMAGE_INDEX = "https://dl.pocketarch.eu/images/latest.json"
-IMAGES = os.path.join(DATA_HOME, "plinius-boot", "images")
+IMAGES = os.path.join(DATA_HOME, "pocketarch-installer", "images")
 IMAGE_NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}\.img(\.zst)?")
 IMAGE_USER = "plinius"
 # An image whose greeter asks for the first PIN or password itself, at the phone's first start
@@ -10120,17 +10121,24 @@ def stop_own_adb():
         pass
 
 
+# The names the app had before: Plinius Boot, before that plinius-backup
+OLD_NAMES = ("plinius-boot", "plinius-backup")
+
+
 def migrate_old_dirs():
-    """Moves the data of the time the app was called plinius-backup: the rescue key that the rescue
-    systems on phones trust, the key that signs the manifests, and the originals, without which a
-    phone may not start again. Never overwrites, and the cache is simply built anew."""
+    """Moves the data of the time the app had another name (OLD_NAMES, the newer one first): the rescue
+    key that the rescue systems on phones trust, the key that signs the manifests, the originals,
+    without which a phone may not start again, and the downloaded images. Never overwrites, and the
+    cache is simply built anew."""
     for base in (CONFIG_HOME, DATA_HOME):
-        old, new = os.path.join(base, "plinius-backup"), os.path.join(base, "plinius-boot")
-        if os.path.isdir(old) and not os.path.lexists(new):
-            try:
-                os.rename(old, new)
-            except OSError as error:
-                print(f"Cannot move {old} to {new}: {error}", file=sys.stderr)
+        new = os.path.join(base, "pocketarch-installer")
+        for name in OLD_NAMES:
+            old = os.path.join(base, name)
+            if os.path.isdir(old) and not os.path.lexists(new):
+                try:
+                    os.rename(old, new)
+                except OSError as error:
+                    print(f"Cannot move {old} to {new}: {error}", file=sys.stderr)
 
 
 if __name__ == "__main__":
