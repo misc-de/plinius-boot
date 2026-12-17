@@ -22,7 +22,7 @@ before the check.
 
 1. **Connect:** the start page asks for the cable; how to turn on the developer options, "OEM unlocking"
    and "USB debugging" is folded under it. It names the newest image from
-   `https://plinius.cais.de/images/latest.json` (name, https link on the same server, size, SHA-256), but
+   `https://dl.pocketarch.eu/images/latest.json` (name, https link on the same server, size, SHA-256), but
    downloads nothing yet. A phone that turns up opens step 2 by itself. The start page stays this step also
    once the app knows phones: connected ones are listed with what to do (a phone in the USB network whose
    system needs a login says so, with the button), the known ones that are not connected are folded under

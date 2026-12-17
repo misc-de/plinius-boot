@@ -4720,7 +4720,7 @@ def run_put_back(job, device, card, state):
 # a new GPT, abm_settings of a 41st of the card, db.conf and real.conf). The system starts with its own
 # kernel from /usr/share/plinius-boot, and its user gets the PIN before the first start.
 
-IMAGE_INDEX = "https://plinius.cais.de/images/latest.json"
+IMAGE_INDEX = "https://dl.pocketarch.eu/images/latest.json"
 IMAGES = os.path.join(DATA_HOME, "plinius-boot", "images")
 IMAGE_NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}\.img(\.zst)?")
 IMAGE_USER = "plinius"

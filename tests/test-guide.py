@@ -1170,7 +1170,7 @@ class FakeSystemImage:
 app.SystemImage = FakeSystemImage
 real_card_problem, app.card_image_problem = app.card_image_problem, lambda image: ""
 offer = {"version": "2026.11.25", "name": "plinius-arch-25112026.img.zst", "size": 7, "sha256": "0" * 64,
-         "url": "https://plinius.cais.de/images/plinius-arch-25112026.img.zst"}
+         "url": "https://dl.pocketarch.eu/images/plinius-arch-25112026.img.zst"}
 source, listener = app.ImageSource(None), Listener()
 source.listeners["page"] = listener
 source.show_offer(offer, None)
