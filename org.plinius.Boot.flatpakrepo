@@ -1,8 +1,0 @@
-[Flatpak Repo]
-Title=Plinius Boot
-Url=https://misc-de.github.io/plinius-boot/repo/
-Homepage=https://plinius.cais.de/
-Comment=Installs Plinius, Arch Linux for the Volla Phone Plinius
-Description=Signed Flatpak repository of Plinius Boot, the PC app that installs Plinius on the phone.
-Icon=https://misc-de.github.io/plinius-boot/org.plinius.Boot.png
-GPGKey=mDMEax8M3RYJKwYBBAHaRw8BAQdAn8SCoqjbB0WNXNAiYj4xJTQ45txE5hp8/OefLMAHBZu0K1BsaW5pdXMgQm9vdCBGbGF0cGFrIFJlcG8gPGZsYXRwYWtAY2Fpcy5kZT6IjwQTFgoAOBYhBP3aBfccR5tD4Eh0SR4ciph9VR0zBQJrHwzdAhsDBQsJCAcCBhUKCQgLAgQWAgMBAh4BAheAAAoJEB4ciph9VR0z/K0A/2RHhIyTxRVizv10aVMu6CdtSQPuEiwbj66vxyzCqwVHAPj3bYB1P2qtFrXauqA0IpgT8bKoVoynLM9dloxs8UIL

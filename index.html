@@ -1,18 +1,18 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plinius Boot – Flatpak repository</title>
+<title>PocketArch Installer – Flatpak repository</title>
 <style>body{font-family:system-ui,sans-serif;max-width:46rem;margin:3rem auto;padding:0 1rem;line-height:1.5}
 code,pre{background:#f4f4f4;border-radius:4px}pre{padding:1rem;overflow:auto}code{padding:.1rem .3rem}
 @media(prefers-color-scheme:dark){body{background:#1c1c1c;color:#e6e6e6}code,pre{background:#2b2b2b}a{color:#8ab4f8}}</style>
 </head><body>
-<h1>Plinius Boot</h1>
+<h1>PocketArch Installer</h1>
 <p>The PC app that installs <a href="https://plinius.cais.de/">Plinius</a> on the Volla Phone Plinius.
 Signed Flatpak repository for <b>aarch64</b> and <b>x86_64</b>.</p>
 <h2>Install</h2>
 <pre>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak remote-add --user --if-not-exists plinius-boot https://misc-de.github.io/plinius-boot/org.plinius.Boot.flatpakrepo
-flatpak install --user plinius-boot org.plinius.Boot
-flatpak run org.plinius.Boot</pre>
+flatpak remote-add --user --if-not-exists pocketarch-installer https://misc-de.github.io/pocketarch-installer/eu.pocketarch.Installer.flatpakrepo
+flatpak install --user pocketarch-installer eu.pocketarch.Installer
+flatpak run eu.pocketarch.Installer</pre>
 <p>Flathub provides the GNOME runtime the app runs on. Updates from then on with <code>flatpak update</code>.</p>
-<p>Source: <a href="https://github.com/misc-de/plinius-boot">github.com/misc-de/plinius-boot</a>.</p>
+<p>Source: <a href="https://github.com/misc-de/pocketarch-installer">github.com/misc-de/pocketarch-installer</a>.</p>
 </body></html>
