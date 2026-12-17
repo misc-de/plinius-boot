@@ -353,13 +353,13 @@ real_kernel_size = app.kernel_size
 app.kernel_size = lambda _image: 30
 img = types.SimpleNamespace(size=2000, vendor=None, in_data=False, android_size=0)
 steps = app.card_steps("replace", img, True, "hash", "de_DE")
-check("instead of a system: write, fit, empty, PIN, language, kernel, entries", [t for t, _s in steps] == [
-    "Writing Plinius to the memory card", "Fitting the file system to the partition", "Emptying the data partition",
-    "Setting the PIN", "Setting the language", "Copying the kernel", "Writing the boot entries"]
+check("instead of a system: write, check, fit, empty, PIN, language, kernel, entries", [t for t, _s in steps] == [
+    "Writing Plinius to the memory card", "Checking Plinius on the memory card",
+    "Fitting the file system to the partition", "Emptying the data partition", "Setting the PIN", "Setting the language", "Copying the kernel", "Writing the boot entries"]
       and dict(steps)["Writing Plinius to the memory card"] == 2000 and dict(steps)["Copying the kernel"] == 30)
 steps = app.card_steps("fresh", types.SimpleNamespace(size=1, vendor=["vendor"], in_data=False), False, None, None)
 check("a card set up anew starts with that, the drivers when they come along", [t for t, _s in steps] == [
-    "Setting up the memory card", "Writing Plinius to the memory card", "Fitting the file system to the partition",
+    "Setting up the memory card", "Writing Plinius to the memory card", "Checking Plinius on the memory card", "Fitting the file system to the partition",
     "Copying the drivers of Volla OS", "Copying the kernel", "Writing the boot entries"])
 check("a new place starts with the partition table",
       app.card_steps("add", img, False, None, None)[0][0] == "Changing the partition table")
@@ -367,14 +367,15 @@ inside = types.SimpleNamespace(size=2000, vendor=["vendor"], in_data=True, andro
 steps = app.card_steps("replace", inside, True, "hash", "de_DE")
 check("the system on the data partition: empty, Android image, system, fit, PIN, language, drivers, kernel, entries",
       [t for t, _s in steps] == [
-          "Emptying the data partition", "Writing the Android image", "Writing the system",
-          "Fitting the file system to the partition", "Setting the PIN", "Setting the language",
+          "Emptying the data partition", "Writing the Android image", "Checking the Android image",
+          "Writing the system", "Checking the system", "Fitting the file system to the partition", "Setting the PIN", "Setting the language",
           "Copying the drivers of Volla OS", "Copying the kernel", "Writing the boot entries"]
-      and dict(steps)["Writing the Android image"] == 300 and dict(steps)["Writing the system"] == 2000)
+      and dict(steps)["Writing the Android image"] == 300 and dict(steps)["Writing the system"] == 2000
+      and dict(steps)["Checking the Android image"] == 300 and dict(steps)["Checking the system"] == 2000)
 check("the same steps on a card set up anew, after setting it up",
       [t for t, _s in app.card_steps("fresh", inside, False, None, None)] == [
           "Setting up the memory card", "Emptying the data partition", "Writing the Android image",
-          "Writing the system", "Fitting the file system to the partition", "Copying the drivers of Volla OS",
+          "Checking the Android image", "Writing the system", "Checking the system", "Fitting the file system to the partition", "Copying the drivers of Volla OS",
           "Copying the kernel", "Writing the boot entries"])
 check("a free or replaced place shaped anew for it starts with the partition table",
       [t for t, _s in app.card_steps("replace", inside, True, None, None, True)][:2] == [
@@ -390,6 +391,83 @@ check("leaving the rescue system adds its steps", app.leave_steps(types.SimpleNa
 check("without starting the phone, that step is left out", [t for t, _s in app.leave_steps(
     types.SimpleNamespace(serial="S9"), {"rescue_in": {"S9": {"partition": "init_boot_a"}}}, start=False)]
       == ["Restarting into the bootloader…"])
+
+# What was written is read back on the phone, a step of its own that moves the bar
+class LocalAccess(app.ShellAccess):
+    """The shell of this computer in place of the phone's."""
+
+    root = ""
+
+    def root_shell(self):
+        return subprocess.Popen(["sh"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+
+    def run_root(self, _script, timeout=60):
+        return 0, "", ""
+
+    def writer(self, path):
+        return subprocess.Popen(["sh", "-c", 'cat > "$1"', "sh", path], stdin=subprocess.PIPE, stderr=subprocess.PIPE)
+
+
+class BarPage:
+    def __init__(self):
+        self.reports = []
+
+    def progress(self, done, total, text):
+        self.reports.append((done, total, text))
+
+    def set_plan(self, _steps):
+        pass
+
+    def add_line(self, _text):
+        pass
+
+
+def bar_job(steps=()):
+    page = BarPage()
+    made = app.Job(page)
+    if steps:
+        made.plan(steps)
+    return made, page.reports
+
+
+real_part, app.CHECK_PART = app.CHECK_PART, 64 << 10
+real_idle, app.GLib.idle_add = app.GLib.idle_add, lambda function, *args: function(*args)
+with tempfile.TemporaryDirectory() as folder:
+    local, data = LocalAccess(), os.urandom((64 << 10) * 3 + 100)
+    path = os.path.join(folder, "file")
+    with open(path, "wb") as f:
+        f.write(data)
+    told = []
+    check("the checksum of a file, its progress told after every part",
+          local.checksum(path, len(data), moved=told.append) == hashlib.sha256(data).hexdigest()
+          and told == [64 << 10, 128 << 10, 192 << 10, len(data)])
+    check("only of as many bytes as asked for, as on a larger partition",
+          all(local.checksum(path, n) == hashlib.sha256(data[:n]).hexdigest() for n in (0, 1, 64 << 10, 100_000)))
+    check("a file that is missing or too short has another checksum",
+          local.checksum(os.path.join(folder, "none"), len(data)) != hashlib.sha256(data).hexdigest()
+          and local.checksum(path, len(data) + 5) != hashlib.sha256(data + b"\0" * 5).hexdigest())
+    target = os.path.join(folder, "target")
+    bar, reports = bar_job([("Writing the system", len(data)), ("Checking the system", len(data))])
+    result = app.send_phone_file(bar, local, io.BytesIO(data).read, target, len(data), 50, 900_000,
+                                 "Writing the system", "Checking the system")
+    checking = [d for d, _t, text in reports if text == "Checking the system"]
+    check("the planned check follows the writing and moves from its start to its end",
+          result == (50 + len(data), hashlib.sha256(data).hexdigest())
+          and list(dict.fromkeys(t for _d, _t, t in reports)) == [
+              "Writing the system", "Waiting for the phone to finish writing", "Checking the system"]
+          and checking[0] == result[0] and checking[-1] == result[0] + len(data) and len(checking) > 4)
+    bar, reports = bar_job()
+    app.send_phone_file(bar, local, io.BytesIO(data).read, target, len(data), 0, len(data), "Copying the kernel")
+    check("a check that is no step of its own does not count its bytes", {d for d, _t, text in reports
+          if text.startswith("Verifying")} == {len(data)} and max(d for d, _t, _x in reports) == len(data))
+    bar, _reports = bar_job()
+    bar.cancelled = True
+    try:
+        bar.checksum(local, path, len(data), 0, 0, "Checking the system")
+        check("cancelling ends the check", False)
+    except app.Cancelled:
+        check("cancelling ends the check", True)
+app.CHECK_PART, app.GLib.idle_add = real_part, real_idle
 
 # Formatting userdata on the way out of the rescue system, only when the table was changed
 calls = []
@@ -1490,7 +1568,7 @@ class WayBackAccess:
     def writer(self, path):
         return subprocess.Popen(["sh", "-c", 'cat > "$1"', "sh", path], stdin=subprocess.PIPE, stderr=subprocess.PIPE)
 
-    def checksum(self, path, size):
+    def checksum(self, path, size, job=None, moved=None):
         with open(path, "rb") as f:
             return hashlib.sha256(f.read(size)).hexdigest()
 
@@ -1594,10 +1672,11 @@ check("userdata from the backup is not formatted afterwards", "S1" not in before
 check("the original stays on this computer, should writing it fail",
       app.find_original("S1", "init_boot", volla_descriptor) == (volla_init, "backup-0900"))
 steps = [text for text, _size in plan_page.plan]
-check("the plan names the steps as they are reported", steps[:6] == [
-    f"{verb} {name} ({i} of 3)" for i, name in enumerate(("boot_b", "vendor_boot_b", "userdata"), 1)
-    for verb in ("Checking", "Writing")] and all(s in plan_page.texts for s in steps[:6])
-      and steps[6:] == ["Restarting into the bootloader…", "Writing the original init_boot_b…", "Starting the phone…"])
+check("the plan names the steps as they are reported", steps[:9] == [
+    text for i, name in enumerate(("boot_b", "vendor_boot_b", "userdata"), 1)
+    for text in (f"Checking {name} ({i} of 3)", f"Writing {name} ({i} of 3)", f"Verifying {name} on the phone")]
+      and all(s in plan_page.texts for s in steps[:9])
+      and steps[9:] == ["Restarting into the bootloader…", "Writing the original init_boot_b…", "Starting the phone…"])
 for p in parts:
     (targets / p.name).unlink(missing_ok=True)
 written.clear()

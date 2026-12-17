@@ -197,7 +197,7 @@ if zstd is None:
 APP_ID = "org.plinius.Boot"
 # A proper name, not translated
 APP_NAME = "Plinius Boot"
-VERSION = "0.43"
+VERSION = "0.44"
 HERE = os.path.dirname(os.path.realpath(__file__))
 # Data lies next to the bin folder: /usr/share for the package, ~/.local/share after install.sh,
 # /app/share in the Flatpak
@@ -270,6 +270,8 @@ DEFAULT_DIR = os.path.join(GLib.get_home_dir(), _("Phone Backups"))
 MANIFEST = "manifest.json"
 MANIFEST_MAX = 4 << 20
 CHUNK = 4 << 20
+# The phone tells after each such part how far it has read a checksum (see ShellAccess.checksum); a multiple of 16
+CHECK_PART = 64 << 20
 
 # USB network: Halium systems (UT, Droidian, FuriOS) and our Arch image (device-volla-ansuz)
 # give the phone this address. Users are tried with key login in this order.
@@ -1392,11 +1394,46 @@ class ShellAccess:
         _rc, out, _err = self.run_root(CARD_SCRIPT, 120)
         return parse_card(out)
 
-    def checksum(self, path, size):
+    def checksum(self, path, size, job=None, moved=None):
+        """SHA-256 of the first size bytes of path as the phone reads them, None if that fails. moved is told
+        how many bytes are read so far, after every CHECK_PART; cancelling job ends it."""
+        parts = -(-int(size) // CHECK_PART)
         # Drop the device's buffers so the data is read from the medium and not from the cache
-        rc, out, err = self.run_root(f"blockdev --flushbufs {path} 2>/dev/null; head -c {int(size)} {path} | sha256sum",
-                                     600 + size // 10_000_000)
-        return out.split()[0] if rc == 0 and out.split() else None
+        script = f"""blockdev --flushbufs {path} 2>/dev/null
+exec 3>&1
+i=0
+while [ $i -lt {parts} ]; do
+	dd if={path} bs={CHECK_PART // 16} skip=$((i * 16)) count=16 2>/dev/null || break
+	i=$((i + 1))
+	echo "read $i" >&3
+done | head -c {int(size)} | sha256sum
+"""
+        proc = self.root_shell()
+        if job:
+            job.proc = proc
+        timer = threading.Timer(600 + size // 10_000_000, proc.kill)
+        timer.start()
+        digest = None
+        try:
+            try:
+                proc.stdin.write(self.stdin_prefix() + script.encode())
+                proc.stdin.close()
+            except BrokenPipeError:
+                pass
+            for line in proc.stdout:
+                words = line.decode(errors="replace").split()
+                if words[:1] == ["read"] and len(words) == 2:
+                    if moved:
+                        moved(min(int(size), int(words[1]) * CHECK_PART))
+                elif words and re.fullmatch(r"[0-9a-f]{64}", words[0]):
+                    digest = words[0]
+            return digest if proc.wait() == 0 else None
+        finally:
+            timer.cancel()
+
+    def stdin_prefix(self):
+        """What a root command needs ahead of its stdin (see SshAccess)."""
+        return b""
 
 
 def askpass_env(password):
@@ -1501,6 +1538,11 @@ class SshAccess(ShellAccess):
         return run(self.command(self.root + "sh"), input=self.stdin_prefix() + script.encode(),
                    timeout=timeout, env=self.env)
 
+    def root_shell(self):
+        """A root shell as a process: its script goes to stdin, after stdin_prefix()."""
+        return subprocess.Popen(self.command(self.root + "sh"), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                stderr=subprocess.DEVNULL, env=self.env)
+
     def reader(self, path, size):
         """Process that streams the first size bytes of path to its stdout."""
         p = subprocess.Popen(self.command(f"{self.root}head -c {int(size)} {path}"), stdin=subprocess.PIPE,
@@ -1556,6 +1598,10 @@ class AdbAccess(ShellAccess):
 
     def run_root(self, script, timeout=60):
         return run(self.adb("shell", self.wrap("sh")), input=script.encode(), timeout=timeout)
+
+    def root_shell(self):
+        return subprocess.Popen(self.adb("shell", self.wrap("sh")), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                stderr=subprocess.DEVNULL)
 
     def reader(self, path, size):
         # exec-out mixes stderr into the data stream
@@ -2859,12 +2905,16 @@ class Job:
         self.notes = []
         # The step last written to the details: each new one goes there with the time
         self.last_step = None
+        # The texts of the planned steps (see plan)
+        self.planned = frozenset()
         page.job = self
 
     def plan(self, steps):
         """The steps still to come, [(text, bytes it moves or 0)], in the order report names them: the page
         lists them and moves its bar from one to the next."""
-        GLib.idle_add(self.page.set_plan, list(steps))
+        steps = list(steps)
+        self.planned = frozenset(text for text, _size in steps)
+        GLib.idle_add(self.page.set_plan, steps)
 
     def report(self, done, total, text):
         if text and text != self.last_step:
@@ -2899,6 +2949,15 @@ class Job:
             done += len(chunk)
             self.report(done, total, text)
         return done
+
+    def checksum(self, access, path, size, done, total, text):
+        """The checksum of what is on the phone at path, read back there. As a planned step of its own it moves
+        the bar; otherwise the bytes are not counted, they are no part of total."""
+        self.report(done, total, text)
+        moved = (lambda n: self.report(done + n, total, text)) if text in self.planned else None
+        digest = access.checksum(path, size, self, moved)
+        self.check()
+        return digest
 
     def transfer(self, src, dst, limit):
         """Copy at most limit bytes from file src to file dst, without progress; returns the count."""
@@ -3119,14 +3178,14 @@ def run_restore(job, backup, entries, device):
                 proc.stdin.close()
             except BrokenPipeError:
                 pass
+            job.report(done, total, _("Waiting for the phone to finish writing"))
             rc, err = proc.wait(), proc.stderr.read().decode(errors="replace").strip()
             job.check()
             if rc != 0:
                 raise Failed(_("Writing {name} failed: {error}").format(name=name, error=err or rc))
             # 3. Recompute the checksum on the phone
             text = _("Verifying {name} on the phone").format(name=name)
-            job.report(done, total, text)
-            if access.checksum(target.path, size) != e["sha256"]:
+            if job.checksum(access, target.path, size, done, total, text) != e["sha256"]:
                 raise Failed(_("{name} was written, but the content on the phone does not match the backup.")
                              .format(name=name))
             job.log(_("{name}: written and verified").format(name=name))
@@ -3647,9 +3706,9 @@ def write_entries(access, card, entries, removed=()):
     run_checked(access, "\n".join(script) + "\n", 120, _("Writing the boot entries"))
 
 
-def send_to_partition(job, access, read, part, size, done, total, text):
+def send_to_partition(job, access, read, part, size, done, total, text, check=None):
     """Writes size bytes from read() to a partition, then has the phone compute the checksum of what
-    is really there. Returns (done, sha256)."""
+    is really there. check: the name of that step, if it is a planned one. Returns (done, sha256)."""
     proc = job.proc = access.writer(part_path(part))
     hasher, start = hashlib.sha256(), done
     try:
@@ -3657,13 +3716,15 @@ def send_to_partition(job, access, read, part, size, done, total, text):
         proc.stdin.close()
     except (BrokenPipeError, ValueError):
         pass
+    # writer() syncs: what still sits in the phone's memory goes to the medium now
+    job.report(done, total, _("Waiting for the phone to finish writing"))
     rc, err = proc.wait(), proc.stderr.read().decode(errors="replace").strip()
     job.check()
     if rc != 0 or done - start != size:
         raise Failed(_("Writing partition {number} failed: {error}").format(
             number=part["number"], error=clean_text(err or _("the data is incomplete"), 300)))
-    job.report(done, total, _("Verifying partition {number} on the phone").format(number=part["number"]))
-    if access.checksum(part_path(part), size) != hasher.hexdigest():
+    check = check or _("Verifying partition {number} on the phone").format(number=part["number"])
+    if job.checksum(access, part_path(part), size, done, total, check) != hasher.hexdigest():
         raise Failed(_("Partition {number} was written, but what is on the phone does not match.").format(
             number=part["number"]))
     return done, hasher.hexdigest()
@@ -4263,9 +4324,10 @@ def remember_init_boot(device, config):
     return descriptor
 
 
-def send_phone_file(job, access, read, path, size, done, total, text):
+def send_phone_file(job, access, read, path, size, done, total, text, check=None):
     """Writes size bytes from read() to a path on the phone, then has it compute the checksum of what is
-    really there, read back after dropping the caches. Returns (done, sha256)."""
+    really there, read back after dropping the caches. check: the name of that step, if it is a planned one.
+    Returns (done, sha256)."""
     proc = job.proc = access.writer(path)
     hasher, start = hashlib.sha256(), done
     try:
@@ -4273,21 +4335,25 @@ def send_phone_file(job, access, read, path, size, done, total, text):
         proc.stdin.close()
     except (BrokenPipeError, ValueError):
         pass
+    # writer() syncs: what still sits in the phone's memory goes to the medium now
+    job.report(done, total, _("Waiting for the phone to finish writing"))
     rc, err = proc.wait(), proc.stderr.read().decode(errors="replace").strip()
     job.check()
     if rc != 0 or done - start != size:
         raise Failed(_("Writing {name} failed: {error}").format(
             name=path, error=clean_text(err or _("the data is incomplete"), 300)))
-    job.report(done, total, _("Verifying {name} on the phone").format(name=path))
+    check = check or _("Verifying {name} on the phone").format(name=path)
+    job.report(done, total, check)
     run_checked(access, "sync; echo 3 > /proc/sys/vm/drop_caches", 600, _("Verifying"))
-    if access.checksum(path, size) != hasher.hexdigest():
+    if job.checksum(access, path, size, done, total, check) != hasher.hexdigest():
         raise Failed(_("{name} was written, but what is on the phone does not match.").format(name=path))
     return done, hasher.hexdigest()
 
 
 def system_file_steps(image, fit, pin_hash, language):
     """The steps of write_system_file in the order it reports them (see Job.plan); fit names the fitting."""
-    steps = [(_("Writing the Android image"), image.android_size), (_("Writing the system"), image.size), (fit, 0)]
+    steps = [(_("Writing the Android image"), image.android_size), (_("Checking the Android image"), image.android_size),
+             (_("Writing the system"), image.size), (_("Checking the system"), image.size), (fit, 0)]
     return steps + [(t, 0) for t, on in ((_("Setting the PIN"), pin_hash), (_("Setting the language"), language),
                                          (_("Copying the drivers of Volla OS"), image.vendor)) if on]
 
@@ -4302,10 +4368,10 @@ def write_system_file(job, device, image, android, mount, system_size, done, tot
     access = device.access
     rootfs = f"{mount}/{PHONE_ROOTFS}"
     done, _sha = send_phone_file(job, access, android.read, f"{mount}/{PHONE_ANDROID}.new", android.size,
-                                 done, total, _("Writing the Android image"))
+                                 done, total, _("Writing the Android image"), _("Checking the Android image"))
     with image.open() as f:
         done, _sha = send_phone_file(job, access, f.read, rootfs + ".new", image.size, done, total,
-                                     _("Writing the system"))
+                                     _("Writing the system"), _("Checking the system"))
     job.report(done, total, fit)
     run_checked(access, f"truncate -s {int(system_size)} {rootfs}.new", 120, _("Resizing the file system"))
     code = run_checked(access, f"e2fsck -fy {rootfs}.new >/dev/null 2>&1; echo $?", 7200,
@@ -4493,7 +4559,8 @@ def return_steps(entries, partition, wipe):
     steps = []
     for i, e in enumerate(entries, 1):
         steps += [(_("Checking {name} ({i} of {n})").format(name=e["name"], i=i, n=len(entries)), e["size"]),
-                  (_("Writing {name} ({i} of {n})").format(name=e["name"], i=i, n=len(entries)), e["size"])]
+                  (_("Writing {name} ({i} of {n})").format(name=e["name"], i=i, n=len(entries)), e["size"]),
+                  (_("Verifying {name} on the phone").format(name=e["name"]), e["size"])]
     steps += [(_("Restarting into the bootloader…"), 0), (_("Writing the original {name}…").format(name=partition), 0)]
     if wipe:
         steps.append((_("Formatting the data partition…"), 0))
@@ -5612,7 +5679,8 @@ def card_system_partition(job, device, image, system, data, wipe, pin_hash, lang
         crypt = Ext4Reader(f).lookup(PHONE_CRYPT_MARK) is not None
     with image.open() as f:
         done, _sha = send_to_partition(job, access, f.read, system, image.size, 0, total,
-                                       _("Writing Plinius to the memory card"))
+                                       _("Writing Plinius to the memory card"),
+                                       _("Checking Plinius on the memory card"))
     job.report(done, total, _("Fitting the file system to the partition"))
     finish_filesystem(access, system)
     if wipe:
@@ -5656,6 +5724,7 @@ def card_steps(kind, image, wipe, pin_hash, language, fit=False):
         steps += system_file_steps(image, _("Fitting the file system to the partition"), pin_hash, language)
     else:
         steps += [(_("Writing Plinius to the memory card"), image.size),
+                  (_("Checking Plinius on the memory card"), image.size),
                   (_("Fitting the file system to the partition"), 0)]
         if wipe:
             steps.append((_("Emptying the data partition"), 0))

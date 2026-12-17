@@ -24,6 +24,11 @@
   <url type="homepage">https://github.com/misc-de/plinius-boot</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.44" date="2026-12-15">
+      <description>
+        <p>After writing, checking what is on the phone is a step of its own in the list, with a bar, a speed and the time left, instead of a bar that stands still under "Writing". While the phone still writes what it has received, the app says so. Cancel now ends a check at once.</p>
+      </description>
+    </release>
     <release version="0.43" date="2026-12-14">
       <description>
         <p>Done on the last page of the installation restarts the phone. Installed inside the phone with a memory card in it, Plinius is the entry its boot menu starts by itself. Unlocking the bootloader names the right buttons: on the phone, Volume down selects unlocking and Power confirms it.</p>
