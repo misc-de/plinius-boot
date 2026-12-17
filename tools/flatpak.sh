@@ -4,6 +4,9 @@
 #
 #   tools/flatpak.sh                  builds build/flatpak/eu.pocketarch.Installer-<arch>.flatpak for both
 #   tools/flatpak.sh --arch x86_64    only this architecture
+#   tools/flatpak.sh --remote HOST    builds the architecture that is not this machine's on HOST over SSH
+#                                     (for example an aarch64 phone: natively instead of under qemu); HOST
+#                                     needs flatpak-builder, its build state stays in ~/pocketarch-installer-flatpak
 #   tools/flatpak.sh --release        also publishes them as the release of the current version, together
 #                                     with the archives of tools/archive.sh (for use without Flatpak), and
 #                                     in the signed Flatpak repository on GitHub Pages (tools/pages.sh);
@@ -13,8 +16,9 @@
 # whose public half is eu.pocketarch.Installer.gpg and the GPGKey of eu.pocketarch.Installer.flatpakrepo.
 #
 # The first build takes a while (protobuf and android-tools from source), later ones reuse them. aarch64
-# runs under qemu-user (package qemu-user-static-binfmt) and is much slower. The rescue ramdisk goes into
-# the Flatpak, so it must be built first (rescue/mkrescue.sh).
+# runs under qemu-user (package qemu-user-static-binfmt) and is much slower, unless --remote names an
+# aarch64 machine. Its bundle comes back and is signed here; the key never leaves this machine. The
+# rescue ramdisk goes into the Flatpak, so it must be built first (rescue/mkrescue.sh).
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -28,6 +32,7 @@ die() { echo "Error: $*" >&2; exit 1; }
 msg() { echo "==> $*" >&2; }
 
 release=
+remote=
 while (($#)); do
 	case $1 in
 		--release) release=1 ;;
@@ -36,7 +41,12 @@ while (($#)); do
 			arches=("$2")
 			shift
 			;;
-		-h|--help) sed -n '2,17p' "$0" | sed 's/^# \?//'; exit 0 ;;
+		--remote)
+			[[ -n ${2:-} ]] || die "--remote takes an SSH host"
+			remote=$2
+			shift
+			;;
+		-h|--help) sed -n '2,21p' "$0" | sed 's/^# \?//'; exit 0 ;;
 		*) die "unknown option $1, see --help" ;;
 	esac
 	shift
@@ -53,8 +63,14 @@ grep -q "<release version=\"$version\"" "$id.metainfo.xml" || die "no release $v
 [[ -f build/rescue/plinius-rescue-tools-aarch64.tar.gz ]] ||
 	die "no rescue tools archive, run rescue/mkrescue.sh again"
 
+native=$(flatpak --default-arch)
+if [[ -n $remote ]]; then
+	remote_arch=$(ssh -o BatchMode=yes "$remote" 'command -v flatpak-builder >/dev/null && flatpak --default-arch') ||
+		die "$remote is not reachable over SSH or has no flatpak-builder"
+	[[ $remote_arch != "$native" ]] || die "$remote builds $native as this machine does, --remote is not needed"
+fi
 for arch in "${arches[@]}"; do
-	[[ $arch == "$(flatpak --default-arch)" ]] || [[ -r /proc/sys/fs/binfmt_misc/qemu-$arch ]] ||
+	[[ $arch == "$native" ]] || [[ $arch == "${remote_arch:-}" ]] || [[ -r /proc/sys/fs/binfmt_misc/qemu-$arch ]] ||
 		die "building for $arch here needs qemu-$arch binfmt (package qemu-user-static-binfmt)"
 done
 
@@ -71,13 +87,39 @@ if [[ -n $release ]]; then
 	[[ $(git rev-parse HEAD) == "$(git rev-parse origin/main)" ]] || die "HEAD is not what is on origin/main"
 fi
 
+# On the remote host: the sources as flatpak-builder takes them from here (the manifest skips build, .git,
+# pkg and src) plus the rescue files, which are not in git. Everything lives in one folder of its own there.
+remote_dir=pocketarch-installer-flatpak
+build_remote() {
+	local arch=$1 bundle=$2
+	msg "Building $id $version for $arch on $remote"
+	ssh -o BatchMode=yes "$remote" "mkdir -p $remote_dir/tree/build/rescue"
+	rsync -a --delete --exclude=/build --exclude=/.git --exclude=/pkg --exclude=/src ./ "$remote:$remote_dir/tree/"
+	rsync -a build/rescue/plinius-rescue-aarch64.cpio.lz4 build/rescue/plinius-rescue-tools-aarch64.tar.gz \
+		"$remote:$remote_dir/tree/build/rescue/"
+	ssh -o BatchMode=yes "$remote" "set -e; cd $remote_dir/tree
+		flatpak-builder --force-clean --user --install-deps-from=flathub --disable-updates --arch=$arch \
+			--state-dir=../state --repo=../repo ../app-$arch $id.yaml
+		flatpak build-bundle --arch=$arch --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
+			../repo ../$id-$arch.flatpak $id"
+	rsync -a "$remote:$remote_dir/$id-$arch.flatpak" "$bundle"
+	# Into the local repository, where the release signs it as it does with what was built here
+	flatpak build-import-bundle --no-update-summary "$out/repo" "$bundle"
+}
+
 mkdir -p "$out"
 bundles=()
 for arch in "${arches[@]}"; do
+	bundle=$out/$id-$arch.flatpak
+	if [[ $arch == "${remote_arch:-}" ]]; then
+		build_remote "$arch" "$bundle"
+		msg "Done: $bundle ($(du -h "$bundle" | cut -f1))"
+		bundles+=("$bundle")
+		continue
+	fi
 	msg "Building $id $version for $arch"
 	flatpak-builder --force-clean --user --install-deps-from=flathub --disable-updates --arch="$arch" \
 		--state-dir="$out/state" --repo="$out/repo" "$out/app-$arch" "$id.yaml"
-	bundle=$out/$id-$arch.flatpak
 	msg "Packing $bundle"
 	flatpak build-bundle --arch="$arch" --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
 		"$out/repo" "$bundle" "$id"

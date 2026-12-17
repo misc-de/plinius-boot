@@ -317,6 +317,7 @@ qemu-user (`qemu-user-static-binfmt`) and is much slower.
 ```sh
 tools/flatpak.sh                 # build/flatpak/eu.pocketarch.Installer-<arch>.flatpak, x86_64 and aarch64
 tools/flatpak.sh --arch x86_64   # only this architecture
+tools/flatpak.sh --remote HOST   # the other architecture on HOST over SSH, e.g. natively on an aarch64 phone
 tools/flatpak.sh --release       # both, and publishes them as the release of the current version,
                                  # and signed in the Flatpak repository on GitHub Pages
 tools/archive.sh                 # build/release/pocketarch-installer.tar.gz and .zip, for use without Flatpak
