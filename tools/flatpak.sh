@@ -100,8 +100,8 @@ build_remote() {
 	rsync -a build/rescue/plinius-rescue-aarch64.cpio.lz4 build/rescue/plinius-rescue-tools-aarch64.tar.gz \
 		"$remote:$remote_dir/tree/build/rescue/"
 	ssh -o BatchMode=yes "$remote" "set -e; cd $remote_dir/tree
-		flatpak-builder --force-clean --user --install-deps-from=flathub --disable-updates --arch=$arch \
-			--state-dir=../state --repo=../repo ../app-$arch $id.yaml
+		flatpak-builder --force-clean --user --install-deps-from=flathub --disable-updates --disable-rofiles-fuse \
+			--arch=$arch --state-dir=../state --repo=../repo ../app-$arch $id.yaml
 		flatpak build-bundle --arch=$arch --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
 			../repo ../$id-$arch.flatpak $id"
 	rsync -a "$remote:$remote_dir/$id-$arch.flatpak" "$bundle"
@@ -120,8 +120,11 @@ for arch in "${arches[@]}"; do
 		continue
 	fi
 	msg "Building $id $version for $arch"
-	flatpak-builder --force-clean --user --install-deps-from=flathub --disable-updates --arch="$arch" \
-		--state-dir="$out/state" --repo="$out/repo" "$out/app-$arch" "$id.yaml"
+	# Without rofiles-fuse: its mount at times stays busy for a moment after a module, and the next one
+	# then fails to mount it ("Failure spawning rofiles-fuse"). No module here changes the files that
+	# it would protect, it only installs new ones.
+	flatpak-builder --force-clean --user --install-deps-from=flathub --disable-updates --disable-rofiles-fuse \
+		--arch="$arch" --state-dir="$out/state" --repo="$out/repo" "$out/app-$arch" "$id.yaml"
 	msg "Packing $bundle"
 	flatpak build-bundle --arch="$arch" --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
 		"$out/repo" "$bundle" "$id"
