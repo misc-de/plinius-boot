@@ -55,6 +55,15 @@ printf '%s\n' virtio_net.ko net_failover.ko missing.ko virtio_mmio.ko \
 	> "$out/vendor/lib/modules/modules.load.recovery"
 printf '%s\n' virtio_mmio.ko virtio-gpu.ko virtio_dma_buf.ko drm_shmem_helper.ko drm_client_lib.ko \
 	failover.ko virtio_net.ko > "$out/vendor/lib/modules/modules.load"
+# As on the phone with the Halium initramfs in its vendor ramdisk: a mount, umount and insmod of
+# another system, which do not work here, and an ld.so.cache pointing to another glibc. The rescue
+# ramdisk after it must replace them all.
+mkdir -p "$out/vendor/bin" "$out/vendor/etc"
+for b in mount umount insmod; do
+	printf '%s\n' '#!/bin/sh' "echo \"foreign $b\" >&2" 'exit 1' > "$out/vendor/bin/$b"
+	chmod 755 "$out/vendor/bin/$b"
+done
+echo "ld.so.cache of another system: /lib/aarch64-linux-gnu/libc.so.6" > "$out/vendor/etc/ld.so.cache"
 (cd "$out/vendor" && find . | LC_ALL=C sort | cpio -o -H newc -R 0:0 --quiet) | lz4 -l -9 -q > "$out/vendor.cpio.lz4"
 
 # Rescue ramdisk and second archive exactly as the app builds them (key in $out/config)
@@ -214,6 +223,9 @@ msg "Boot 1 (without devtmpfs): modules, partitions, read/write, dropbear restar
 start_vm 1 PLINIUS_RESCUE_NODEVTMPFS=1
 wait_ssh 300
 on_phone grep -qx ID=plinius-rescue /etc/os-release && ok "os-release"
+on_phone '[ -L /bin/mount ] && [ -L /bin/insmod ] && grep -q /proc /proc/mounts && ! grep -aq "another system" /etc/ld.so.cache' ||
+	die "mount, insmod or ld.so.cache of the vendor ramdisk are still there"
+ok "mount, insmod and ld.so.cache of the vendor ramdisk replaced by the rescue system's own"
 [[ $(on_phone cat /etc/plinius-rescue-serial) == "$serial" ]] && ok "serial number from the second archive"
 on_phone 'for i in $(seq 40); do [ -e /run/plinius-rescue-starting ] || exit 0; sleep 1; done; exit 1' ||
 	die "/run/plinius-rescue-starting not removed"

@@ -914,7 +914,17 @@ real_volla_init_boot = app.volla_init_boot
 app.volla_init_boot = lambda device_, suffix: [saved["init_boot" + suffix]["size"], "sha256", "",
                                                saved["init_boot" + suffix]["sha256"]]
 config["rescue_in"] = {device.serial: {"partition": "init_boot_b"}}
-if [b.path for b, _e in app.volla_backups(app.list_backups(base), device, config)] != [before_backup.path]:
+
+
+def leads_back(backup):
+    try:
+        app.volla_way_back(backup, device, config)
+        return True
+    except app.Failed:
+        return False
+
+
+if [b.path for b in app.list_backups(base) if leads_back(b)] != [before_backup.path]:
     fail("the backup of Volla OS is not found, or another one is taken for it")
 hashes = internal_hashes()
 init_boot_now = sh("sha256sum /dev/disk/by-partlabel/init_boot_b").split()[0]

@@ -28,6 +28,12 @@
   <url type="homepage">https://github.com/misc-de/pocketarch-installer</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.50" date="2026-12-18">
+      <description>
+        <p>The rescue system starts again on a phone whose startup files bring a system of their own: it replaces that system's programs and library list with its own, so the USB network and SSH come up.</p>
+        <p>When the app does not know whether a boot menu will show, it says to choose the entry only if the menu appears.</p>
+      </description>
+    </release>
     <release version="0.49" date="2026-12-18">
       <description>
         <p>The app calls the system it installs PocketArch; Plinius names only the phone.</p>

@@ -84,6 +84,17 @@ ns_run '
 	printf "%s\n" "NAME=\"Plinius rescue\"" "ID=plinius-rescue" "PRETTY_NAME=\"Plinius rescue system\"" \
 		> "$t/etc/os-release"
 	chmod 700 "$t/root"
+	# The vendor ramdisk in front of this one may bring a whole other system: the Halium initramfs
+	# has /bin/mount and more of its own, linked against an older glibc, and an /etc/ld.so.cache
+	# that points to that glibc. busybox --install at runtime keeps what is there, so /init could
+	# not even mount /proc, and dropbear loaded the wrong libc. Every applet as a link in this
+	# archive and an ld.so.cache of its own replace them when the kernel unpacks it.
+	chroot "$t" /bin/busybox --install -s /bin
+	in_chroot "$r" ldconfig -X -r /tmp/rescue
+	[[ -L $t/bin/mount && -L $t/bin/insmod && -L $t/bin/umount ]] ||
+		{ echo "busybox did not install its applets as links" >&2; exit 1; }
+	grep -aq "libcrypt.so" "$t/etc/ld.so.cache" ||
+		{ echo "the rescue system has no ld.so.cache of its own" >&2; exit 1; }
 
 	# Smoke test in the finished tree: busybox runs, /init parses (a syntax error would end
 	# PID 1 only when the shell reaches it), dropbear and plinius-reboot find their libraries.

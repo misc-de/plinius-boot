@@ -197,7 +197,7 @@ if zstd is None:
 APP_ID = "eu.pocketarch.Installer"
 # A proper name, not translated
 APP_NAME = "PocketArch Installer"
-VERSION = "0.49"
+VERSION = "0.50"
 HERE = os.path.dirname(os.path.realpath(__file__))
 # Data lies next to the bin folder: /usr/share for the package, ~/.local/share after install.sh,
 # /app/share in the Flatpak
@@ -7400,11 +7400,17 @@ def boot_menu_text(device, config, system=None):
         return "", _("The boot menu shows for five seconds, then the phone starts {system} by itself.").format(
             system=system)
     title = own_menu_title(device, config)
-    if title:
+    if title and info:
         return _("Choose in the boot menu"), _(
-            "In the boot menu, choose “{title}” within five seconds: that entry starts {system} now, whatever its "
-            "name says. If another system starts, restart the phone and choose again.").format(title=title,
-                                                                                               system=system)
+            "In the boot menu, choose “{title}” within five seconds: that entry starts the system inside the "
+            "phone, which is now {system}. If another system starts, restart the phone and choose again.").format(
+            title=title, system=system)
+    if title:
+        # Not known whether a card with a menu is in the phone: without one the phone starts by itself
+        return _("Choose in the boot menu"), _(
+            "If the phone shows its boot menu, choose “{title}” within five seconds: that entry starts the system "
+            "inside the phone, which is now {system}. If another system starts, restart the phone and choose "
+            "again.").format(title=title, system=system)
     return _("Choose in the boot menu"), _(
         "If the phone shows its boot menu, choose the entry for the system inside the phone within five seconds, "
         "usually the first one: it starts {system} now. If another system starts, restart the phone and choose "

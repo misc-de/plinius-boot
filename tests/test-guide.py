@@ -1878,8 +1878,10 @@ if app.Gdk.Display.get_default() is not None and os.environ.get("GDK_BACKEND") =
     ui_config["menu_title"] = {"S7": "Arch Linux"}
     prefs = following.new_prefs()
     following.add_waiting(prefs)
-    check("with the name kept from the last time: that name",
-          "choose “Arch Linux” within five seconds" in " ".join(texts(prefs)))
+    shown = " ".join(texts(prefs))
+    check("with the name kept from the last time, not knowing whether a menu comes: that name, only if it does",
+          "If the phone shows its boot menu, choose “Arch Linux” within five seconds" in shown
+          and "which is now the rescue system" in shown and "whatever" not in shown)
     # What the boot menu does is known from the last read of the card
     ui_config["boot_menu"] = {"S7": {"menu": False}}
     prefs = following.new_prefs()
@@ -1896,8 +1898,9 @@ if app.Gdk.Display.get_default() is not None and os.environ.get("GDK_BACKEND") =
     ui_config["boot_menu"] = {"S7": {"menu": True, "default_own": False}}
     prefs = following.new_prefs()
     following.add_waiting(prefs)
+    shown = " ".join(texts(prefs))
     check("a menu that starts another entry by itself: the one to choose",
-          "choose “Arch Linux” within five seconds" in " ".join(texts(prefs)))
+          "In the boot menu, choose “Arch Linux” within five seconds" in shown and "If the phone shows" not in shown)
     app.boot_default_changed(ui_config, "S7", True)
     check("the app made the menu start the phone's own storage: kept",
           ui_config["boot_menu"]["S7"] == {"menu": True, "default_own": True})

@@ -7,7 +7,11 @@ phones with GPT partition names are handled as "unknown phone".
 
 fastboot cannot read partitions, so the app can boot a small **rescue system** on the phone. It
 reaches the phone over the USB network and mounts nothing, which makes a backup consistent and lets
-`super`, `userdata` and the device data be restored as well.
+`super`, `userdata` and the device data be restored as well. The bootloader puts the phone's vendor
+ramdisk in front of it, and that may bring a system of its own (the Halium initramfs: `/bin/mount` and more,
+linked against an older glibc, and an `/etc/ld.so.cache` pointing there). So the rescue ramdisk carries every
+busybox applet as a link and an `ld.so.cache` of its own (`rescue/mkrescue.sh`), which replace them when the
+kernel unpacks it.
 
 > Writing partitions can leave a phone unable to start. Device data such as the IMEI and MAC
 > addresses is in the backups: keep them private, and restore them only to the same phone. The app
@@ -107,7 +111,8 @@ reads the card in the rescue system it also reads `db/last_index` and the order 
 storage by itself (`remember_boot_menu`, config `boot_menu`; kept up to date when an installation sets
 `db/last_index`). On the way into the rescue system the page then says nothing about a menu when there is none,
 that the phone starts the rescue system by itself when the menu does, and otherwise the one entry to choose
-(`boot_menu_text`).
+(`boot_menu_text`); while it does not know yet whether a menu comes, it names the entry only for the case that
+the menu shows.
 
 Not tried on a real phone yet: setting up a card from the shop, which only the bootloader of a Plinius can
 confirm; installing into free space; the whole way through in one go.
