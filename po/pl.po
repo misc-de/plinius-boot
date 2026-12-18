@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pocketarch-installer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 10:09+0100\n"
+"POT-Creation-Date: 2026-12-18 10:12+0100\n"
 "PO-Revision-Date: 2026-10-28 11:10+0100\n"
 "Last-Translator: pocketarch-installer\n"
 "Language-Team: none\n"
@@ -403,7 +403,7 @@ msgstr ""
 msgid "The bootloader was not unlocked: {error}"
 msgstr "Bootloader nie został odblokowany: {error}"
 
-#: pocketarch-installer:2219
+#: pocketarch-installer:2219 pocketarch-installer:9979
 msgid "Waiting for the bootloader…"
 msgstr "Oczekiwanie na bootloader…"
 
@@ -1560,7 +1560,7 @@ msgstr "Szczegóły"
 #: pocketarch-installer:8279 pocketarch-installer:8335
 #: pocketarch-installer:8357 pocketarch-installer:8373
 #: pocketarch-installer:8684 pocketarch-installer:9318
-#: pocketarch-installer:9622 pocketarch-installer:10017
+#: pocketarch-installer:9622 pocketarch-installer:10025
 msgid "Cancel"
 msgstr "Anuluj"
 
@@ -1681,8 +1681,7 @@ msgstr "Odblokowanie nie zostało zakończone"
 #: pocketarch-installer:7161 pocketarch-installer:8083
 #: pocketarch-installer:8229 pocketarch-installer:8261
 #: pocketarch-installer:8323 pocketarch-installer:8952
-#: pocketarch-installer:9720 pocketarch-installer:9973
-#: pocketarch-installer:10076
+#: pocketarch-installer:9720 pocketarch-installer:10084
 msgid "Close"
 msgstr "Zamknij"
 
@@ -2872,7 +2871,7 @@ msgid "Whether the bootloader is unlocked is not known yet"
 msgstr "Nie wiadomo jeszcze, czy bootloader jest odblokowany"
 
 #: pocketarch-installer:7812 pocketarch-installer:9122
-#: pocketarch-installer:9914
+#: pocketarch-installer:9911
 msgid "Log in…"
 msgstr "Zaloguj się…"
 
@@ -2906,7 +2905,7 @@ msgstr ""
 #: pocketarch-installer:7869 pocketarch-installer:7977
 #: pocketarch-installer:8018 pocketarch-installer:8024
 #: pocketarch-installer:8573 pocketarch-installer:8600
-#: pocketarch-installer:9254
+#: pocketarch-installer:9254 pocketarch-installer:9974
 msgid "Start the bootloader"
 msgstr "Uruchom bootloader"
 
@@ -2972,7 +2971,7 @@ msgid "Change systems"
 msgstr "Zmień system"
 
 #: pocketarch-installer:7977 pocketarch-installer:8056
-#: pocketarch-installer:8600 pocketarch-installer:9970
+#: pocketarch-installer:8600
 msgid "Start the rescue system"
 msgstr "Uruchom system ratunkowy"
 
@@ -4350,27 +4349,32 @@ msgstr "Czy debugowanie USB jest włączone?"
 msgid "How to turn it on"
 msgstr "Jak je włączyć"
 
-#: pocketarch-installer:9899 pocketarch-installer:9901
+#: pocketarch-installer:9899
+msgid "A phone with Plinius"
+msgstr "Telefon z Plinius"
+
+#: pocketarch-installer:9900
+msgid ""
+"To back up the phone or to install, start its bootloader as shown below."
+msgstr "Aby wykonać kopię zapasową telefonu lub zainstalować system, uruchom jego bootloader, jak opisano poniżej."
+
+#: pocketarch-installer:9902
 msgid "A phone in the USB network"
 msgstr "Telefon w sieci USB"
 
-#: pocketarch-installer:9902
+#: pocketarch-installer:9903
 msgid "Log in with the user name and password of its system to continue."
 msgstr "Zaloguj się nazwą użytkownika i hasłem jego systemu, aby kontynuować."
 
-#: pocketarch-installer:9906
+#: pocketarch-installer:9907
 msgid "locked"
 msgstr "zablokowany"
 
-#: pocketarch-installer:9910
-msgid "Start the bootloader…"
-msgstr "Uruchom bootloader…"
-
-#: pocketarch-installer:9927
+#: pocketarch-installer:9925
 msgid "Found"
 msgstr "Znaleziono"
 
-#: pocketarch-installer:9950
+#: pocketarch-installer:9951
 #, python-brace-format
 msgid ""
 "A phone is connected, but this user may not open it over USB. Install the "
@@ -4379,7 +4383,7 @@ msgstr ""
 "Telefon jest podłączony, ale ten użytkownik nie może go otworzyć przez USB. "
 "Zainstaluj pakiet {package}, a potem podłącz telefon ponownie."
 
-#: pocketarch-installer:9952
+#: pocketarch-installer:9953
 msgid ""
 "A phone is connected, but this user may not open it over USB. It needs udev "
 "rules for Android devices."
@@ -4387,37 +4391,34 @@ msgstr ""
 "Telefon jest podłączony, ale ten użytkownik nie może go otworzyć przez USB. "
 "Potrzebne są reguły udev dla urządzeń Android."
 
-#: pocketarch-installer:9971
+#: pocketarch-installer:9975
 msgid ""
-"The system on the phone lets in SSH keys only, so the app cannot log in with "
-"a password. In the bootloader the app starts its rescue system and can then "
-"install and restore."
-msgstr ""
-"System na telefonie wpuszcza tylko klucze SSH, dlatego aplikacja nie może "
-"zalogować się hasłem. W bootloaderze aplikacja uruchamia swój system "
-"ratunkowy i może wtedy instalować i przywracać."
+"Plinius lets the app in only with an SSH key, not with a password. In the "
+"bootloader the app starts its own rescue system, which backs up the phone "
+"and installs Plinius."
+msgstr "Plinius wpuszcza aplikację tylko z kluczem SSH, nie z hasłem. W bootloaderze aplikacja uruchamia własny system ratunkowy, który wykonuje kopię zapasową telefonu i instaluje Plinius."
 
-#: pocketarch-installer:9979
+#: pocketarch-installer:9987
 msgid "User name"
 msgstr "Nazwa użytkownika"
 
-#: pocketarch-installer:9981
+#: pocketarch-installer:9989
 msgid "Password"
 msgstr "Hasło"
 
-#: pocketarch-installer:9990
+#: pocketarch-installer:9998
 msgid "This user name is not valid."
 msgstr "Ta nazwa użytkownika jest nieprawidłowa."
 
-#: pocketarch-installer:10003
+#: pocketarch-installer:10011
 msgid "Login failed. Check the user name and password."
 msgstr "Logowanie nie powiodło się. Sprawdź nazwę użytkownika i hasło."
 
-#: pocketarch-installer:10014
+#: pocketarch-installer:10022
 msgid "Log in to the phone"
 msgstr "Logowanie do telefonu"
 
-#: pocketarch-installer:10015
+#: pocketarch-installer:10023
 msgid ""
 "Use the user name and password of the system on the phone. The password is "
 "only kept while this app is running."
@@ -4425,39 +4426,51 @@ msgstr ""
 "Użyj nazwy użytkownika i hasła systemu na telefonie. Hasło jest "
 "przechowywane tylko podczas działania tej aplikacji."
 
-#: pocketarch-installer:10017
+#: pocketarch-installer:10025
 msgid "Log in"
 msgstr "Zaloguj się"
 
-#: pocketarch-installer:10041
+#: pocketarch-installer:10049
 msgid "Storage location for backups"
 msgstr "Miejsce zapisu kopii zapasowych"
 
-#: pocketarch-installer:10060
+#: pocketarch-installer:10068
 msgid "Inspect image file"
 msgstr "Zbadaj plik obrazu"
 
-#: pocketarch-installer:10072
+#: pocketarch-installer:10080
 #, python-brace-format
 msgid "Content: {kind}"
 msgstr "Zawartość: {kind}"
 
-#: pocketarch-installer:10073
+#: pocketarch-installer:10081
 #, python-brace-format
 msgid "File size: {size}"
 msgstr "Rozmiar pliku: {size}"
 
-#: pocketarch-installer:10075
+#: pocketarch-installer:10083
 msgid "The file is compressed with zstd."
 msgstr "Plik jest skompresowany za pomocą zstd."
 
-#: pocketarch-installer:10084
+#: pocketarch-installer:10092
 msgid "All tools work."
 msgstr "Wszystkie narzędzia działają."
 
-#: pocketarch-installer:10090
+#: pocketarch-installer:10098
 msgid "Back up and flash Volla and FuriLabs phones."
 msgstr "Tworzenie kopii zapasowych i flashowanie telefonów Volla i FuriLabs."
+
+#~ msgid "Start the bootloader…"
+#~ msgstr "Uruchom bootloader…"
+
+#~ msgid ""
+#~ "The system on the phone lets in SSH keys only, so the app cannot log in "
+#~ "with a password. In the bootloader the app starts its rescue system and "
+#~ "can then install and restore."
+#~ msgstr ""
+#~ "System na telefonie wpuszcza tylko klucze SSH, dlatego aplikacja nie może "
+#~ "zalogować się hasłem. W bootloaderze aplikacja uruchamia swój system "
+#~ "ratunkowy i może wtedy instalować i przywracać."
 
 #~ msgid "Confirm on the phone: press Volume up to unlock."
 #~ msgstr ""

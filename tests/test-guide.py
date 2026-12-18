@@ -1739,6 +1739,17 @@ if app.Gdk.Display.get_default() is not None and os.environ.get("GDK_BACKEND") =
           {"Connect the phone", "Is USB debugging on?", "Waiting for the phone…"} <= shown
           and "Earlier phones and backups" not in shown and "Back to Volla OS or Ubuntu Touch" not in shown
           and not any("to download" in t for t in shown))
+    # A phone with Plinius lets in keys only: the steps to its bootloader right on the page, no button
+    plinius = app.Device("ssh:keys", "ssh", problem="keys only", keys_only=True)
+    start.scanner.visible = lambda: [plinius]
+    start.phone_row = lambda d: app.Window.phone_row(start, d)
+    start.bootloader_steps = app.Window.bootloader_steps
+    app.Window.update_phone_list(start)
+    shown = texts(start_box)
+    check("a phone with Plinius: how to start its bootloader, and that the app waits for it",
+          {"A phone with Plinius", "Start the bootloader", "Turn the phone off completely.",
+           "Waiting for the bootloader…"} <= shown and "Waiting for the phone…" not in shown
+          and not any(isinstance(w, app.Gtk.Button) for w in widgets(start.connected_holder)))
     # Earlier phones: from the menu, without the connected one
     win.known_phones = lambda: [("K2", "Volla Phone Plinius"), ("S1", "Volla Phone Plinius")]
     earlier = app.EarlierPage(win)

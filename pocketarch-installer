@@ -197,7 +197,7 @@ if zstd is None:
 APP_ID = "eu.pocketarch.Installer"
 # A proper name, not translated
 APP_NAME = "PocketArch Installer"
-VERSION = "0.46"
+VERSION = "0.47"
 HERE = os.path.dirname(os.path.realpath(__file__))
 # Data lies next to the bin folder: /usr/share for the package, ~/.local/share after install.sh,
 # /app/share in the Flatpak
@@ -9896,7 +9896,8 @@ class Window(Adw.ApplicationWindow):
         """A connected phone and what to do with it. Without a login the app knows nothing about it yet,
         so it does not pretend to: it says where it is and asks for the login."""
         if d.keys_only:
-            r = row(_("A phone in the USB network"), d.problem)
+            r = row(_("A phone with Plinius"), _(
+                "To back up the phone or to install, start its bootloader as shown below."))
         elif d.login and not d.info:
             r = row(_("A phone in the USB network"), _(
                 "Log in with the user name and password of its system to continue."))
@@ -9906,11 +9907,7 @@ class Window(Adw.ApplicationWindow):
                 parts.append(_("locked"))
             r = row(d.title(), d.problem if d.login or not d.access and d.problem else " · ".join(parts))
         r.add_prefix(Gtk.Image(icon_name="phone-symbolic", icon_size=Gtk.IconSize.LARGE))
-        if d.keys_only:
-            b = Gtk.Button(label=_("Start the bootloader…"), valign=Gtk.Align.CENTER, css_classes=["suggested-action"])
-            b.connect("clicked", lambda _b: self.bootloader_help())
-            r.add_suffix(b)
-        elif d.login:
+        if d.login:
             b = Gtk.Button(label=_("Log in…"), valign=Gtk.Align.CENTER, css_classes=["suggested-action"])
             b.connect("clicked", lambda _b, d=d: self.login(d))
             r.add_suffix(b)
@@ -9924,10 +9921,14 @@ class Window(Adw.ApplicationWindow):
         """The connected phones, or how to connect one. Returns the connected ones."""
         devices = self.scanner.visible()
         if devices:
+            box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=24)
             group = Adw.PreferencesGroup(title=_("Found"))
             for d in devices:
                 group.add(self.phone_row(d))
-            self.connected_holder.set_child(group)
+            box.append(group)
+            if any(d.keys_only for d in devices):
+                box.append(self.bootloader_steps())
+            self.connected_holder.set_child(box)
         else:
             self.connected_holder.set_child(self.waiting_box())
         return devices
@@ -9964,13 +9965,20 @@ class Window(Adw.ApplicationWindow):
                 self.push(InstallPage(self, d))
                 return
 
-    def bootloader_help(self):
-        """For a system that lets in keys only: how to reach the bootloader, where the app starts the rescue
-        system."""
-        alert(self, _("Start the rescue system"), _(
-            "The system on the phone lets in SSH keys only, so the app cannot log in with a password. In the "
-            "bootloader the app starts its rescue system and can then install and restore."),
-              [("close", _("Close"))], None, extra=steps_group(None, None, fastboot_steps()))
+    @staticmethod
+    def bootloader_steps():
+        """For a system that lets in keys only (Plinius): the app cannot log in, so the user starts the
+        bootloader, where the app starts its rescue system. Shown right on the page, not behind a button: the
+        app cannot do this step itself. The phone is connected already, so the steps begin with turning it off."""
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=24)
+        box.append(steps_group(_("Start the bootloader"), _(
+            "Plinius lets the app in only with an SSH key, not with a password. In the bootloader the app starts "
+            "its own rescue system, which backs up the phone and installs Plinius."), fastboot_steps()[1:]))
+        searching = Gtk.Box(halign=Gtk.Align.CENTER, spacing=8)
+        searching.append(Adw.Spinner())
+        searching.append(Gtk.Label(label=_("Waiting for the bootloader…"), css_classes=["dim-label"]))
+        box.append(searching)
+        return box
 
     def login(self, device):
         """Ask for user name and password, test them, and hand them to the scanner (memory only)."""
