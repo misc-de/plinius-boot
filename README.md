@@ -1,6 +1,6 @@
 # PocketArch Installer
 
-A GTK4/libadwaita app for the PC that installs Plinius on a Volla Phone Plinius in one go: onto the
+A GTK4/libadwaita app for the PC that installs PocketArch on a Volla Phone Plinius in one go: onto the
 memory card next to Volla OS, or instead of Volla OS, and leads back to Volla OS or Ubuntu Touch. Under **Advanced** it detects a phone connected
 over USB-C, backs up its partitions and flashes them, unlocks its bootloader and starts a rescue system on it. It supports the Volla Phone Plinius (Plus) and the FuriLabs FLX1/FLX1s; other
 phones with GPT partition names are handled as "unknown phone".
@@ -13,7 +13,7 @@ reaches the phone over the USB network and mounts nothing, which makes a backup 
 > addresses is in the backups: keep them private, and restore them only to the same phone. The app
 > checks this, but the risk stays yours.
 
-## Installing Plinius
+## Installing PocketArch
 
 The app goes in four steps, shown as a bar at the top: **Connect, Check, Download, Install**. One button
 per step; what is not needed right away is folded away. The download starts only on a click, which can
@@ -24,7 +24,7 @@ before the check.
    "OEM unlocking" and "USB debugging" is folded under it. Meanwhile the app looks up the newest image from
    `https://dl.pocketarch.eu/images/latest.json` (name, https link on the same server, size, SHA-256), shown
    from step 2 on. A phone that turns up opens step 2 by itself. Connected phones are listed with what to do
-   (a phone in the USB network whose system needs a login says so, with the button; a phone with Plinius,
+   (a phone in the USB network whose system needs a login says so, with the button; a phone with PocketArch,
    which lets in SSH keys only, comes with the steps to its bootloader, where the app starts its rescue
    system). The phones known from earlier that are not connected are under **Earlier phones and backups…** in
    the menu.
@@ -41,7 +41,7 @@ before the check.
    Starting, pausing, resuming and choosing a file also work during step 2, below what the page shows there. The folder keeps two images, the new one and the one before it; older ones and unfinished
    downloads of them leave. If nothing is published, an image file is chosen instead. The step shows only if
    the phone is ready before the image, and goes on by itself once the image is checked.
-4. **Install:** first the question where Plinius should go, with nothing chosen: **on the memory card**
+4. **Install:** first the question where PocketArch should go, with nothing chosen: **on the memory card**
    (recommended, the system inside the phone stays) or **inside the phone** (instead of that system). The
    button waits for the answer. The texts name what is inside the phone: in the rescue system the app looks
    into `userdata`, mounted read-only (`PHONE_SYSTEM_SCRIPT`), because `vbmeta` says Volla OS whatever was
@@ -51,12 +51,12 @@ before the check.
    the phone, the page first asks for a backup of Volla OS on this computer, as the way back: one status, one
    button, and a page with only the storage location and the size. Which partitions that is (the boot
    partitions of the slot, `userdata` unless unlocking just erased it, `init_boot` with its original) is said
-   on the Advanced pages only. With Plinius inside already, no backup is asked for: one of Plinius is no way
+   on the Advanced pages only. With PocketArch inside already, no backup is asked for: one of PocketArch is no way
    back to Volla OS, and the switch "I have copied what I still need" is enough. Where it
    goes on the card is chosen by the app, the safest way first, and said without partition numbers:
    - **A card with a boot menu** (set up by the Volla Boot Manager or by this app): unused partitions, or
      free space for a new place, both shown as "into the free space", where nothing is lost. If neither is
-     there, nothing is chosen: the user picks which system Plinius replaces (naming the personal files of
+     there, nothing is chosen: the user picks which system PocketArch replaces (naming the personal files of
      other systems that are lost with it), with one more confirmation. A card that holds a boot menu or
      systems is never set up anew here; that is left to the Advanced pages.
    - **A card without a boot menu**, as it comes from the shop: set up the way the Volla Boot Manager does it
@@ -75,7 +75,7 @@ before the check.
    the phone in the rescue system, on the card in the bootloader once the original `init_boot` is back.
    **Done** on the last page restarts it (`restart_phone`), then the start page shows.
 
-On the card Plinius starts with its own kernel and ramdisk from `/usr/share/plinius-boot` in the image, copied
+On the card PocketArch starts with its own kernel and ramdisk from `/usr/share/plinius-boot` in the image, copied
 to `abm_settings/plinius/`, never with the kernel of another system. The entry is called **Arch Linux**, or
 **Arch Linux (SD)** (then with a number) when another entry of the menu has that name. An image with
 plinius-crypt gets the request `fresh` and the language of the prompt on its new data partition, as inside
@@ -86,7 +86,7 @@ covers the whole system and not only the personal files; the entry names only `d
 partition of the place stays empty and keeps only 64 MiB, which keeps the pair for `xpart`: on a new place
 from the start, and on a free or replaced place whose two partitions lie next to each other the rest of the
 system partition goes to the data partition before anything is written (`fit_place`). Its entry is
-written last, then `db/last_index`, so that the menu starts Plinius by itself. The bootloader counts the entries the way lwext4
+written last, then `db/last_index`, so that the menu starts PocketArch by itself. The bootloader counts the entries the way lwext4
 goes through the directory as stored, and Linux lists a directory with a hash index in another order, so the
 app reads the directory from the partition itself (`entry_order`). Then the original `init_boot` goes back and
 the phone starts. Instead of Volla OS it is the way described under 7. below.
@@ -95,42 +95,49 @@ Which `init_boot` is the original depends on what is inside the phone (`expected
 describing Volla OS whatever was installed later, so its checksum only counts for Android. For anything else
 the app takes the `init_boot` it saw itself: read from the running system before it restarted that into the
 bootloader (`remember_init_boot`, kept with `running-system` in its name), or the one it wrote when it put
-Plinius inside the phone, whichever is newer. Kernel updates change `boot`, so that is no sign of whose
+PocketArch inside the phone, whichever is newer. Kernel updates change `boot`, so that is no sign of whose
 system it is. If the app never saw the `init_boot` of the system inside, the rescue system stays, and the
 right one is written back from a file under Advanced.
+
+The rescue system goes into the phone's own `init_boot`, so with a card in the phone only the boot menu's entry
+for the phone's own storage starts it. No fastboot command of the bootloader chooses an entry, and the card
+cannot be written from the bootloader, so the app cannot choose for the user. What it can do: every time it
+reads the card in the rescue system it also reads `db/last_index` and the order of the entries
+(`card_default_entry`) and keeps per phone whether there is a boot menu and whether it starts the phone's own
+storage by itself (`remember_boot_menu`, config `boot_menu`; kept up to date when an installation sets
+`db/last_index`). On the way into the rescue system the page then says nothing about a menu when there is none,
+that the phone starts the rescue system by itself when the menu does, and otherwise the one entry to choose
+(`boot_menu_text`).
 
 Not tried on a real phone yet: setting up a card from the shop, which only the bootloader of a Plinius can
 confirm; installing into free space; the whole way through in one go.
 
 ## Back to Volla OS or Ubuntu Touch
 
-**Back to Volla OS or Ubuntu Touch** is on the page of the first step of the installation, and in its menu, so
-with a phone connected. It asks where Plinius is now, with nothing chosen, unless this app put
-Plinius inside the phone it was opened for or a connected one:
+The way back is a backup, and every backup goes back to where it was made: Volla OS only inside the phone,
+Ubuntu Touch inside the phone or on the memory card. So there is nothing to choose but the backup.
+**Back to Volla OS or Ubuntu Touch** shows on the page of the first step of the installation, and in its menu,
+only when this computer holds such a backup of the connected phone (`return_backups`: signed manifest, same
+serial number, complete). It lists one row per backup: the system, where it goes back to and the date.
 
-- **On the memory card:** nothing has to go back, the system inside the phone was never touched. The page says
-  so: without the card the phone starts that system; with it, the entry for the phone's own storage in the boot
-  menu (`VollaOS`, or the name the card gives it) starts it within the five seconds before Plinius starts by
-  itself; and a card erased on a computer or in Volla OS has no boot menu any more. The app changes nothing on
-  the card here.
-- **Inside the phone:** the way back is the backup of Volla OS that the installation asked for. The page lists
-  the connected phones (or how to start the bootloader by hand, since Plinius lets in SSH keys only), and the
-  next page follows the phone the same way as changing systems: into the bootloader, the rescue system, then the
-  backup. It takes the newest backup this computer made of this phone (signed manifest, serial number) that holds
-  `boot`, `vendor_boot` and `init_boot` of the slot of the rescue system, and whose `init_boot` matches the
-  checksum the phone's `vbmeta` has for it now (`volla_way_back`): so it was made while Volla OS was inside, of
-  the version in `super`, and a backup of Plinius itself never counts. The page shows the date, the partitions
-  with their sizes, and whether `userdata` is missing (erased when the bootloader was unlocked); a switch "I have
-  copied what I still need" and one more confirmation come before anything is written. `run_return_volla` writes
-  `boot`, `vendor_boot` and `userdata` with the restore of the Backups tab, checked before and after, while the
-  phone still starts the rescue system; then it forgets the system it had installed there and writes the
-  `init_boot` of the backup as the original in place of the rescue system, in the bootloader, formatting
-  `userdata` first if the backup has none, and the phone starts Volla OS. Without such a backup the page offers
-  another storage location and names Volla's own installation package for the phone as the only other way, which
-  starts Volla OS anew. Not tried on a real phone yet; only the part in the rescue system has run in a virtual
-  machine.
-- **Ubuntu Touch** is installed with its own program, the UBports Installer
-  (`https://devices.ubuntu-touch.io/installer/`), shown as text. This app does not install Ubuntu Touch.
+- **Volla OS inside the phone:** a backup with `boot`, `vendor_boot` and `init_boot` of one slot whose systems
+  name Android. In the rescue system its `init_boot` must match the checksum the phone's `vbmeta` has for it now
+  (`volla_way_back`), so a backup of PocketArch itself never counts.
+- **Ubuntu Touch inside the phone:** a backup made in the rescue system while Ubuntu Touch was inside (the
+  manifest keeps what was inside, `"inside"`); its own `init_boot` counts by the checksum in the backup
+  (`ubuntu_way_back`).
+- **Ubuntu Touch on the memory card:** a backup holding the card's boot entries (`abm_settings`) and its
+  partitions, listed as `card-p<number>` (`LIST_SCRIPT`), with Ubuntu Touch on one of them (`card_entries`).
+
+The next page follows the phone the same way as changing systems: into the bootloader, then the rescue system.
+It shows the date and the partitions with their sizes, and whether `userdata` is missing (erased when the
+bootloader was unlocked); a switch "I have copied what I still need" and one more confirmation come before
+anything is written. Inside the phone, `run_return_volla` writes `boot`, `vendor_boot` and `userdata` with the
+restore of the Backups tab, checked before and after, while the phone still starts the rescue system; then it
+forgets the system it had installed there and writes the `init_boot` of the backup as the original in place of
+the rescue system, in the bootloader, formatting `userdata` first if the backup has none. On the card
+(`CardRestorePage`) the card's partitions go back the same way, and then the phone leaves the rescue system.
+Only the part in the rescue system has run in a virtual machine so far.
 
 ## Advanced: systems, boot menu and backups
 

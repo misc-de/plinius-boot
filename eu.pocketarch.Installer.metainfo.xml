@@ -10,7 +10,7 @@
   </developer>
   <description>
     <p>
-      Installs Plinius on a Volla Phone Plinius in one go: onto its memory card next to Volla OS, or
+      Installs PocketArch on a Volla Phone Plinius in one go: onto its memory card next to Volla OS, or
       instead of Volla OS, and leads back to Volla OS or Ubuntu Touch. It also detects a phone connected over USB-C, backs up its partitions and
       flashes them, unlocks its bootloader and starts a rescue system on it. It supports the Volla Phone Plinius (Plus) and the
       FuriLabs FLX1 and FLX1s.
@@ -28,6 +28,13 @@
   <url type="homepage">https://github.com/misc-de/pocketarch-installer</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.49" date="2026-12-18">
+      <description>
+        <p>The app calls the system it installs PocketArch; Plinius names only the phone.</p>
+        <p>The way back to Volla OS or Ubuntu Touch shows only when this computer holds a backup of the phone that leads back, and lists just those backups. Each goes back to where it was made: Volla OS inside the phone, Ubuntu Touch inside the phone or on the memory card.</p>
+        <p>On the way into the rescue system the app says only what the boot menu needs: nothing when there is no menu, that the phone starts by itself when the menu does, and otherwise the one entry to choose. It learns this every time it reads the card.</p>
+      </description>
+    </release>
     <release version="0.48" date="2026-12-18">
       <description>
         <p>Checking the phone no longer lists the memory card, which is read only in the rescue system. Once the phone and its unlocked bootloader are known, the button says Continue to the installation.</p>
@@ -35,7 +42,7 @@
     </release>
     <release version="0.47" date="2026-12-18">
       <description>
-        <p>A connected phone with Plinius shows on the start page how to start its bootloader, step by step, and the app waits for it there. Backing up and installing go through the bootloader, because Plinius lets the app in only with an SSH key.</p>
+        <p>A connected phone with PocketArch shows on the start page how to start its bootloader, step by step, and the app waits for it there. Backing up and installing go through the bootloader, because PocketArch lets the app in only with an SSH key.</p>
       </description>
     </release>
     <release version="0.46" date="2026-12-18">

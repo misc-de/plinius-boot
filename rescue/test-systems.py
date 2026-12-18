@@ -555,6 +555,15 @@ except app.Failed as err:
 if guid(userdata["number"], "vda") != before:
     fail("a refused change touched the partition table")
 by_name = {p.name: p for p in access.partitions()}
+# The card's partitions without a name are backed up with the card (see LIST_SCRIPT): card-p<number>
+card_parts = sorted(n for n, p in by_name.items() if p.group == app.SDCARD)
+# The partitions of the card the Volla Boot Manager leaves without a name, as many as the card has by now
+numbered = sorted(int(n[6:]) for n in card_parts if n.startswith("card-p"))
+if card_parts[0] != "abm_settings" or card_parts[-1] != "partition-table-mmcblk0" or len(numbered) < 6 or \
+        numbered != list(range(2, 2 + len(numbered))) or len(card_parts) != len(numbered) + 2 or \
+        by_name["card-p2"].path != "/dev/mmcblk0p2" or by_name["card-p2"].size != 65536 * 512:
+    fail(f"the card in the partition list: {card_parts}")
+ok("every partition of the card is in the partition list, the unnamed ones as card-p<number>")
 if any(n not in by_name for n in app.phone_changes("_b")):
     fail(f"partitions to back up: {sorted(by_name)}")
 app.run_backup(job(), device, [by_name[n] for n in app.phone_changes("_b")], os.path.join(base, "Plinius", "before"))

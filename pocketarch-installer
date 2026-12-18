@@ -197,7 +197,7 @@ if zstd is None:
 APP_ID = "eu.pocketarch.Installer"
 # A proper name, not translated
 APP_NAME = "PocketArch Installer"
-VERSION = "0.48"
+VERSION = "0.49"
 HERE = os.path.dirname(os.path.realpath(__file__))
 # Data lies next to the bin folder: /usr/share for the package, ~/.local/share after install.sh,
 # /app/share in the Flatpak
@@ -828,6 +828,20 @@ for l in $dir/*; do
 	head64 "$l"
 	disks="$disks $disk"
 done
+# The memory card's partitions without a name (the Volla Boot Manager names only abm_settings): card-p<number>
+for b in /sys/block/mmcblk*; do
+	[ "$(cat $b/device/type 2>/dev/null)" = SD ] || continue
+	disk=${b##*/}
+	for p in $b/$disk*; do
+		[ -e $p/start ] || continue
+		grep -q '^PARTNAME=.' $p/uevent && continue
+		dev=${p##*/}
+		printf 'P\tcard-p%s\t%s\t%s\t%s\t%s\tsd\t' "${dev##*p}" "/dev/$dev" "$(( $(cat $p/size) * 512 ))" \
+			"$(busy $dev)" "$disk"
+		head64 /dev/$dev
+		disks="$disks $disk"
+	done
+done
 for disk in $(echo $disks | tr ' ' '\n' | sort -u); do
 	start=$(cat /sys/block/$disk/$disk*/start 2>/dev/null | sort -n | head -n 1)
 	[ -n "$start" ] || continue
@@ -1085,6 +1099,8 @@ read_part() {
 		[ -f "$f" ] || continue
 		while read -r line; do printf 'E\t%s\t%s\n' "${f##*/}" "$line"; done < "$f"
 	done
+	# The entry the boot menu starts by itself: its number, then zeros (see set_last_index)
+	[ -f "$dir/db/last_index" ] && printf 'X\t%s\n' "$(head -c 16 "$dir/db/last_index" | tr -cd '0-9')"
 	[ "$dir" = "$m" ] && umount "$m"
 }
 for b in /sys/block/mmcblk*; do
@@ -1180,6 +1196,7 @@ def parse_card(out):
     """The memory card from the CARD_SCRIPT output, or None without one. The phone is not trusted:
     what does not look like expected is dropped, texts are cleaned, and nothing goes into a command."""
     disk, sectors, running, parts, files, settings, head, userdata = "", 0, "", {}, {}, "", b"", None
+    last_index = None
     for line in out.splitlines():
         f = line.split("\t")
         if f[0] == "D" and len(f) == 3 and re.fullmatch(r"mmcblk\d+", f[1]) and f[2].isdigit() and not disk:
@@ -1193,6 +1210,8 @@ def parse_card(out):
                 head = b""
         elif f[0] == "S" and len(f) == 2 and f[1] in parts:
             settings = f[1]
+        elif f[0] == "X" and len(f) == 2 and f[1].isdigit() and len(f[1]) <= 4:
+            last_index = int(f[1])
         elif f[0] == "A" and len(f) == 2 and f[1] in parts:
             parts[f[1]]["gpt_auto"] = True
         elif f[0] == "L" and len(f) == 2 and f[1] in parts:
@@ -1258,7 +1277,7 @@ def parse_card(out):
     for p in parts.values():
         p["type"] = types.get(p["number"], "")
     return {"disk": disk, "size": sectors * SECTOR, "parts": sorted(parts.values(), key=lambda p: p["number"]),
-            "settings": settings, "userdata": userdata, "sectors": sectors,
+            "settings": settings, "userdata": userdata, "sectors": sectors, "last_index": last_index,
             "entries": entries, "free": sum(s for _start, s in free) * SECTOR,
             "largest_free": max((s for _start, s in free), default=0) * SECTOR}
 
@@ -1315,7 +1334,7 @@ def phone_system(out, android, own=False):
             kv[key] = value
     linux = kv.get("PRETTY_NAME") or kv.get("NAME") or ""
     if own and ("rootfs.img" in has or kv.get("fs") == "luks"):
-        return {"kind": "plinius", "name": linux or "Plinius"}
+        return {"kind": "plinius", "name": linux or "PocketArch"}
     if kv.get("channel") or "ubuntu.img" in has or {"user-data", "system-data"} & has:
         return {"kind": "ubuntu", "name": "Ubuntu Touch"}
     # Android encrypts per file, never the whole partition: LUKS is a Linux system, whose name is inside
@@ -1353,9 +1372,17 @@ def read_layout(device, config=None):
     layout["android"] = android_systems({p.name: p.head for p in parts if p.head}, device.info.get("slot", ""))
     layout["storage"] = [by_name[n] for n in ("super", "userdata") if n in by_name]
     if device.can_read:
-        layout["card"] = device.access.card()
+        layout["card"] = card = device.access.card()
         layout["complete"] = True
-        remember_menu_title(config, device.serial, card_own_title(layout["card"]))
+        # In the rescue system the partition with the boot entries is not mounted, so the order of the entries
+        # can be read as the bootloader counts them: which one it starts by itself
+        if device.rescue and card and card.get("settings") and card.get("last_index") is not None:
+            try:
+                card["order"] = entry_order(device.access, card["settings"])
+            except Exception:
+                card["order"] = None
+        remember_menu_title(config, device.serial, card_own_title(card))
+        remember_boot_menu(config, device.serial, card)
     if device.rescue and device.can_read:
         layout["phone"] = read_phone_system(device, config, layout["android"])
     return layout
@@ -2741,6 +2768,13 @@ class Backup:
                 self._systems = android_systems(images, self.device.get("slot", ""))
         return self._systems
 
+    def inside(self):
+        """What ran in the phone itself when the backup was made (manifest "inside", see run_backup): its kind
+        ("android", "ubuntu", "plinius", "linux"), or "" if the backup does not say."""
+        inside = self.data.get("inside")
+        kind = inside.get("kind") if isinstance(inside, dict) else ""
+        return kind if kind in ("android", "ubuntu", "plinius", "linux") else ""
+
     def systems_text(self):
         """Short form for the list: the active Android build and the Linux systems, else the system the
         backup was made from (not the rescue system, that says nothing about the phone)."""
@@ -3008,6 +3042,10 @@ def run_backup(job, device, parts, target, rescue_in="", original=None):
         "partitions": [],
         "complete": False,
     }
+    # What runs in the phone itself: vbmeta says Volla OS whatever is inside, so only this tells Ubuntu Touch
+    inside = ((getattr(device, "layout", None) or {}).get("phone") or {}) if device.rescue else {}
+    if inside.get("kind") in ("android", "ubuntu", "plinius", "linux"):
+        manifest["inside"] = {"kind": inside["kind"], "name": clean_text(inside.get("name", ""), 60)}
 
     def save():
         # On disk first, then visible: "complete" must never arrive before the data.
@@ -4435,7 +4473,7 @@ def run_install_phone(job, device, config, image, system_size, restart=True, pin
         steps += [(_("Writing {name}").format(name=name), len(boot[name])) for name in ("boot", "vendor_boot", "init_boot")]
         own_entry = card_own_entry(card)
         if own_entry:
-            steps.insert(-3, (_("Choosing Plinius in the boot menu"), 0))
+            steps.insert(-3, (_("Choosing PocketArch in the boot menu"), 0))
         job.plan(steps)
         job.report(0, total, _("Formatting the phone's data partition"))
         run_checked(access, f"{MKFS} {data_path} 2>&1", 7200, _("Formatting the phone's data partition"))
@@ -4449,8 +4487,9 @@ def run_install_phone(job, device, config, image, system_size, restart=True, pin
     # With the memory card in the phone, its boot menu starts the system inside the phone by itself. Done before
     # the slot changes, so that a failure here leaves the rescue system in place and can be repeated.
     if own_entry:
-        job.report(done, total, _("Choosing Plinius in the boot menu"))
+        job.report(done, total, _("Choosing PocketArch in the boot menu"))
         set_last_index(access, card["settings"], own_entry["file"])
+        boot_default_changed(config, serial, True)
     # From here on the slot changes. Without init_boot the phone still starts the rescue system.
     for name in ("boot", "vendor_boot", "init_boot"):
         done, _sha = send_phone_file(job, access, io.BytesIO(boot[name]).read, phone_partition(name + suffix),
@@ -4468,14 +4507,13 @@ def run_install_phone(job, device, config, image, system_size, restart=True, pin
         access.reboot()
 
 
-# --- The way back to Volla OS ------------------------------------------------------------------------------
+# --- The way back to Volla OS or Ubuntu Touch -------------------------------------------------------------
 # A system inside the phone replaced only what phone_changes names: the boot partitions of one slot and
 # userdata. Volla OS itself stays in super, and its vbmeta keeps describing it. So the backup the guided
 # installation asks for (InstallPage.add_volla_backup) is the way back: run_restore writes it in the rescue
-# system, and init_boot, which holds the rescue system then, goes last through write_original. Nobody has
-# tried this on a real phone yet. Ubuntu Touch comes with its own installer; this app does not install it.
-
-UBPORTS_INSTALLER = "https://devices.ubuntu-touch.io/installer/"
+# system, and init_boot, which holds the rescue system then, goes last through write_original. A backup of
+# Ubuntu Touch inside the phone goes back the same way (ubuntu_way_back); one of Ubuntu Touch on the memory
+# card goes back to the card (CardRestorePage). Every backup goes back to where it was made (return_backups).
 
 
 def way_back_names(config, serial):
@@ -4527,19 +4565,63 @@ def volla_way_back(backup, device, config):
     return [by_name[n] for n in names if n in by_name], data, expected
 
 
-def volla_backups(backups, device, config):
-    """The backups that lead back to Volla OS (see volla_way_back), in the order given, which is newest
-    first for list_backups: [(backup, entries)]."""
+def card_entries(backup):
+    """The entries of a backup that belong to the memory card: its boot entries and its partitions."""
+    return [e for e in backup.entries if e["name"] == "abm_settings" or re.fullmatch(r"card-p\d+", e["name"])]
+
+
+def return_backups(backups, serial):
+    """The backups of this phone that bring back Volla OS or Ubuntu Touch, newest first as given:
+    [{"backup", "system" (text), "kind" ("android" or "ubuntu"), "where" ("phone" or "card")}]. Each goes back
+    to where it was made: Volla OS only inside the phone; Ubuntu Touch inside the phone or on the card. A
+    backup of PocketArch or another Linux inside the phone is none."""
     found = []
     for b in backups:
-        if not same_phone(b, device):
+        if not serial or b.device.get("serial") != serial or not b.complete or not signed_here(b.data):
             continue
-        try:
-            entries, _data, _expected = volla_way_back(b, device, config)
-        except Failed:
+        names = {e["name"] for e in b.entries}
+        on_card = names & {e["name"] for e in card_entries(b)}
+        ubuntu_card = [s for s in b.systems() if s.get("name") == "Ubuntu Touch" and s.get("partition") in on_card]
+        if ubuntu_card:
+            found.append({"backup": b, "system": system_text(ubuntu_card[0]), "kind": "ubuntu", "where": "card"})
+        inside = b.inside()
+        if inside in ("plinius", "linux"):
             continue
-        found.append((b, entries))
+        slots = [x for x in ("_a", "_b") if all(n in names for n in phone_changes(x)[:3])]
+        if not slots:
+            continue
+        if inside == "ubuntu":
+            found.append({"backup": b, "system": "Ubuntu Touch", "kind": "ubuntu", "where": "phone"})
+            continue
+        android = [s for s in b.systems() if s.get("slot") and (s.get("active") or len(slots) == 1)]
+        if android:
+            found.append({"backup": b, "system": system_text(android[0]), "kind": "android", "where": "phone"})
     return found
+
+
+def ubuntu_way_back(backup, device, config):
+    """What a backup brings back of Ubuntu Touch inside the phone, as volla_way_back for Volla OS: the
+    partitions an installation inside the phone overwrites, in the slot of the rescue system, and its
+    init_boot as the original. vbmeta says nothing about Ubuntu Touch, so the backup's own checksum counts."""
+    names = way_back_names(config, device.serial)
+    if not names:
+        raise Failed(_("The app must know which partition holds the rescue system. Start the rescue system from the "
+                       "bootloader with this app."))
+    if not same_phone(backup, device) or not signed_here(backup.data):
+        raise Failed(_("This backup was not made of this phone on this computer."))
+    if backup.inside() != "ubuntu":
+        raise Failed(_("This backup is not one of Ubuntu Touch inside the phone."))
+    by_name = {e["name"]: e for e in backup.entries if os.path.isfile(backup.file(e))}
+    missing = [n for n in names if n not in by_name and n != "userdata"]
+    if missing:
+        raise Failed(_("This backup does not hold {names}.").format(names=", ".join(missing)))
+    init = by_name[names[2]]
+    if init.get("rescue") is True or init["size"] > 64 << 20:
+        raise Failed(_("The {name} in this backup is the rescue system, not the original.").format(name=names[2]))
+    data = read_backup_image(backup.file(init), init["size"], init["sha256"])
+    if any(mark in data for mark in RESCUE_MARKS):
+        raise Failed(_("The {name} in this backup is the rescue system, not the original.").format(name=names[2]))
+    return [by_name[n] for n in names if n in by_name], data, (len(data), "sha256", "", hashlib.sha256(data).hexdigest())
 
 
 def return_problem(device, config):
@@ -4554,21 +4636,27 @@ def return_problem(device, config):
     return ""
 
 
-def return_steps(entries, partition, wipe):
-    """The steps of run_return_volla (see Job.plan): each partition checked and written as run_restore names
-    it, then the way out of the rescue system as write_original names it."""
+def restore_steps(entries):
+    """The steps of run_restore (see Job.plan): each partition checked, written and verified on the phone."""
     steps = []
     for i, e in enumerate(entries, 1):
         steps += [(_("Checking {name} ({i} of {n})").format(name=e["name"], i=i, n=len(entries)), e["size"]),
                   (_("Writing {name} ({i} of {n})").format(name=e["name"], i=i, n=len(entries)), e["size"]),
                   (_("Verifying {name} on the phone").format(name=e["name"]), e["size"])]
+    return steps
+
+
+def return_steps(entries, partition, wipe):
+    """The steps of run_return_volla (see Job.plan): each partition as run_restore names it, then the way out
+    of the rescue system as write_original names it."""
+    steps = restore_steps(entries)
     steps += [(_("Restarting into the bootloader…"), 0), (_("Writing the original {name}…").format(name=partition), 0)]
     if wipe:
         steps.append((_("Formatting the data partition…"), 0))
     return steps + [(_("Starting the phone…"), 0)]
 
 
-def run_return_volla(job, device, config, backup, leave=True):
+def run_return_volla(job, device, config, backup, leave=True, way_back=None):
     """Volla OS back in place of a system inside the phone, from its backup (see volla_way_back). In the
     rescue system run_restore writes boot, vendor_boot and userdata, each checked before and after; until
     then the phone still starts the rescue system, so a failure or a cancel can simply be repeated. Then the
@@ -4580,7 +4668,7 @@ def run_return_volla(job, device, config, backup, leave=True):
         raise Failed(problem)
     check_identity(device)
     serial = device.serial
-    entries, original, expected = volla_way_back(backup, device, config)
+    entries, original, expected = (way_back or volla_way_back)(backup, device, config)
     pending = pending_rescue(config, serial)
     rest = [e for e in entries if e["name"] != pending["partition"]]
     wipe = not any(e["name"] == "userdata" for e in rest)
@@ -5094,7 +5182,7 @@ def take_vendor(job, device, source, pins, loop=False):
                               1 if slot == "b" else 0)
     except (Failed, OSError, ValueError, struct.error):
         note(_("The partitions of Volla OS (super) could not be read, so vendor and vendor_dlkm were not copied. "
-               "Plinius takes them from Volla OS's partitions as it starts."))
+               "PocketArch takes them from Volla OS's partitions as it starts."))
         return notes
     plan, unfinished = {}, False
     for name in pins:
@@ -5111,7 +5199,7 @@ def take_vendor(job, device, source, pins, loop=False):
     try:
         out = run_checked(access, vendor_script(source, loop, plan), 3600, _("Copying the drivers of Volla OS"))
     except Failed as err:
-        note(_("vendor and vendor_dlkm could not be copied ({error}). Plinius takes them from Volla OS's "
+        note(_("vendor and vendor_dlkm could not be copied ({error}). PocketArch takes them from Volla OS's "
                "partitions as it starts.").format(error=err))
         return notes
     got = dict(line.split() for line in out.splitlines() if len(line.split()) == 2)
@@ -5120,13 +5208,13 @@ def take_vendor(job, device, source, pins, loop=False):
     if differ and unfinished:
         note(_("Volla OS on this phone has not finished an update, so its drivers may be copied as they were before "
                "it. If some of the hardware does not work: bring Volla OS back from the backup, start it once until "
-               "the update is done and install Plinius again."))
+               "the update is done and install PocketArch again."))
     elif unfinished:
-        job.log(_("Volla OS has not finished an update, but its drivers are the ones Plinius was tested with."))
+        job.log(_("Volla OS has not finished an update, but its drivers are the ones PocketArch was tested with."))
     for name in differ if not unfinished else ():
-        note(_("{name} of Volla OS on this phone is not the one Plinius was tested with. It was taken all the "
+        note(_("{name} of Volla OS on this phone is not the one PocketArch was tested with. It was taken all the "
                "same. If some of the hardware does not work: bring Volla OS back from the backup, update it to "
-               "its newest version and install Plinius again.").format(name=name))
+               "its newest version and install PocketArch again.").format(name=name))
     return notes
 
 
@@ -5186,7 +5274,7 @@ def download_image(job, info, folder=IMAGES):
             hasher, have = hashlib.sha256(), 0
         with open(part, "ab" if have else "wb") as f:
             os.fchmod(f.fileno(), 0o600)
-            done = job.copy(r.read, f.write, hasher, have, total, _("Downloading Plinius"), total - have)
+            done = job.copy(r.read, f.write, hasher, have, total, _("Downloading PocketArch"), total - have)
             more = r.read(1)
             f.flush()
             os.fsync(f.fileno())
@@ -5680,8 +5768,8 @@ def card_system_partition(job, device, image, system, data, wipe, pin_hash, lang
         crypt = Ext4Reader(f).lookup(PHONE_CRYPT_MARK) is not None
     with image.open() as f:
         done, _sha = send_to_partition(job, access, f.read, system, image.size, 0, total,
-                                       _("Writing Plinius to the memory card"),
-                                       _("Checking Plinius on the memory card"))
+                                       _("Writing PocketArch to the memory card"),
+                                       _("Checking PocketArch on the memory card"))
     job.report(done, total, _("Fitting the file system to the partition"))
     finish_filesystem(access, system)
     if wipe:
@@ -5724,8 +5812,8 @@ def card_steps(kind, image, wipe, pin_hash, language, fit=False):
         steps.append((_("Emptying the data partition"), 0))
         steps += system_file_steps(image, _("Fitting the file system to the partition"), pin_hash, language)
     else:
-        steps += [(_("Writing Plinius to the memory card"), image.size),
-                  (_("Checking Plinius on the memory card"), image.size),
+        steps += [(_("Writing PocketArch to the memory card"), image.size),
+                  (_("Checking PocketArch on the memory card"), image.size),
                   (_("Fitting the file system to the partition"), 0)]
         if wipe:
             steps.append((_("Emptying the data partition"), 0))
@@ -6540,7 +6628,7 @@ class BackupCreatePage(Adw.NavigationPage):
         self.parts = parts
         if self.simple:
             group = Adw.PreferencesGroup(title=_("What is backed up"))
-            r = row(_("Everything Plinius overwrites"), _("{size}; packed, the backup is mostly much smaller.").format(
+            r = row(_("Everything PocketArch overwrites"), _("{size}; packed, the backup is mostly much smaller.").format(
                 size=size_text(sum(p.size for p in self.selection()))))
             r.add_prefix(Gtk.Image(icon_name="phone-symbolic"))
             group.add(r)
@@ -7262,6 +7350,67 @@ def card_own_title(card):
     return next((e["title"] for e in (card or {}).get("entries", []) if e["own_system"] and e["title"]), "")
 
 
+def card_default_entry(card):
+    """The entry the boot menu starts by itself (db/last_index, counted as the bootloader counts, see entry_order),
+    or None if that is not known."""
+    order, index = (card or {}).get("order"), (card or {}).get("last_index")
+    if not order or index is None or index >= len(order):
+        return None
+    return next((e for e in card.get("entries", []) if e["file"] == order[index]), None)
+
+
+def remember_boot_menu(config, serial, card):
+    """What the boot menu of this phone does, kept for the next restart into the rescue system, when the card
+    cannot be read: whether there is a card with a menu at all, and whether the menu starts the phone's own
+    storage by itself, where the rescue system goes."""
+    if config is None or not serial:
+        return
+    if not card or not card.get("settings"):
+        # Without a card, or a card without boot entries, the bootloader shows no menu
+        info = {"menu": False}
+    else:
+        default = card_default_entry(card)
+        info = {"menu": True, "default_own": default["own_system"] if default else None}
+    menus = config.setdefault("boot_menu", {})
+    if menus.get(serial) != info:
+        menus[serial] = info
+        save_config(config)
+
+
+def boot_default_changed(config, serial, own):
+    """The app wrote the boot menu and made it start an entry by itself: own is whether that is the phone's own
+    storage. The card has a menu now, also one set up anew."""
+    if not serial:
+        return
+    menus = config.setdefault("boot_menu", {})
+    if menus.get(serial) != {"menu": True, "default_own": own}:
+        menus[serial] = {"menu": True, "default_own": own}
+        save_config(config)
+
+
+def boot_menu_text(device, config, system=None):
+    """What to do in the boot menu while the phone restarts into what its own storage holds: the rescue system,
+    which sits in the phone's own init_boot, or system, a system written back there. (title, text), or None when
+    there is nothing to do (no menu, or the menu starts the phone's own storage by itself)."""
+    info = config.get("boot_menu", {}).get(device.serial) if device.serial else None
+    if info and not info.get("menu"):
+        return None
+    system = system or _("the rescue system")
+    if info and info.get("default_own"):
+        return "", _("The boot menu shows for five seconds, then the phone starts {system} by itself.").format(
+            system=system)
+    title = own_menu_title(device, config)
+    if title:
+        return _("Choose in the boot menu"), _(
+            "In the boot menu, choose “{title}” within five seconds: that entry starts {system} now, whatever its "
+            "name says. If another system starts, restart the phone and choose again.").format(title=title,
+                                                                                               system=system)
+    return _("Choose in the boot menu"), _(
+        "If the phone shows its boot menu, choose the entry for the system inside the phone within five seconds, "
+        "usually the first one: it starts {system} now. If another system starts, restart the phone and choose "
+        "again.").format(system=system)
+
+
 def remember_menu_title(config, serial, title):
     """Keep that title per phone: before the next restart into the rescue system the card cannot be read."""
     if config is None or not serial or not title:
@@ -7340,23 +7489,11 @@ class FollowingPage(Adw.NavigationPage):
     def add_waiting(self, prefs):
         """While the phone restarts it is gone from USB for a moment."""
         if self.starting:
-            # The rescue system sits in the phone's own init_boot: the entry for the phone's own storage starts it,
-            # whatever the name of that entry and whatever else the menu offers
-            title = own_menu_title(self.device, self.win.config) or self.menu_title
-            if title:
-                text = _(
-                    "With a memory card in the phone, its boot menu appears for a few seconds. Choose “{title}” there: "
-                    "that entry starts what is in the phone itself, where the rescue system is now, whatever its name "
-                    "says. Every other entry starts something else, another rescue system as well. If that happens, "
-                    "restart the phone and choose again.").format(title=title)
-            else:
-                text = _(
-                    "With a memory card in the phone, its boot menu appears for a few seconds. Choose the entry for "
-                    "the system inside the phone there, usually the first one: it starts what is in the phone itself, "
-                    "where the rescue system is now. Its name need not fit: on many cards it is “VollaOS”, even with "
-                    "Ubuntu Touch or Arch Linux inside. Every other entry starts something else, another rescue system as well. If that "
-                    "happens, restart the phone and choose again.")
-            prefs.add(Adw.PreferencesGroup(title=_("Choose in the boot menu"), description=text))
+            # The rescue system sits in the phone's own init_boot: the entry for the phone's own storage starts it.
+            # What the menu does is known from the last time the card was read (see remember_boot_menu)
+            menu = boot_menu_text(self.device, self.win.config)
+            if menu:
+                prefs.add(Adw.PreferencesGroup(title=menu[0], description=menu[1]))
         group = Adw.PreferencesGroup()
         group.add(spinner_row(_("Waiting for the phone. If nothing happens, check the cable.")))
         prefs.add(group)
@@ -8207,7 +8344,7 @@ class ChangePage(FollowingPage):
         """A system instead of Volla OS, in the phone's own storage. Works without a memory card."""
         group = Adw.PreferencesGroup(title=_("Install on the phone itself"), description=_(
             "Replaces Volla OS with a system from an image file. It then starts without a memory card, from storage "
-            "that is much faster. All data of Volla OS is erased. Nobody has tried this on a real phone yet."))
+            "that is much faster. All data of Volla OS is erased."))
         group.add(button_row(_("Choose image…"), "document-open-symbolic", self.on_phone_image, sensitive=backed_up))
         prefs.add(group)
 
@@ -8325,8 +8462,8 @@ class ChangePage(FollowingPage):
             self.run_operation(_("Making places on the phone"), "dialog-warning-symbolic", lambda job: run_internal_places(
                 job, self.device, card, self.win.config, *sizes, backup_dir(self.win.config)),
                 _("The places are ready"), _(
-                "Volla OS will be formatted when you write the original back. Check that it starts, before you install "
-                "anything: nobody has tried this on a real phone yet."))
+                "Volla OS will be formatted when you write the original back. Check that it starts before you install "
+                "anything."))
 
         alert(self.win, _("Make places on the phone?"), _(
             "An experiment: it is not known yet whether Volla OS and its updates get along with this. All data of Volla "
@@ -8437,9 +8574,16 @@ class ChangePage(FollowingPage):
 
 # --- The way back to the system before Plinius -------------------------------------------------------------
 
-def return_row(win, device=None):
-    """The way into ReturnPage, from the installation."""
-    r = row(_("Back to Volla OS or Ubuntu Touch"), _("How a phone with Plinius gets its system from before back"),
+def has_way_back(win, device):
+    """Whether a backup of this phone brings back Volla OS or Ubuntu Touch (see return_backups)."""
+    return bool(device and return_backups(win.backups, device.serial))
+
+
+def return_row(win, device):
+    """The way into ReturnPage, from the installation; None without a backup that leads back."""
+    if not has_way_back(win, device):
+        return None
+    r = row(_("Back to Volla OS or Ubuntu Touch"), _("How a phone with PocketArch gets its system from before back"),
             activatable=True)
     r.add_prefix(Gtk.Image(icon_name="edit-undo-symbolic"))
     r.add_suffix(Gtk.Image(icon_name="go-next-symbolic"))
@@ -8485,127 +8629,162 @@ class EarlierPage(Adw.NavigationPage):
 
 
 class ReturnPage(Adw.NavigationPage):
-    """The way back to the system before Plinius, in words for everybody. From the memory card nothing has to
-    go back, only the card out or another entry in the boot menu; from inside the phone the backup of Volla OS
-    goes back (see VollaReturnPage); Ubuntu Touch comes with its own installer. Needs no phone for reading,
-    and offers the connected ones for the way back from inside the phone."""
-
-    def __init__(self, win, device=None):
-        super().__init__(title=_("Back to Volla OS or Ubuntu Touch"))
-        self.win, self.device, self.phones = win, device, None
-        # Inside the phone if this app put Plinius in this or a connected phone; otherwise nothing is chosen
-        own = win.config.get("phone_system", {})
-        self.where = "phone" if any(d.serial and d.serial in own for d in ([device] if device else
-                                                                            win.scanner.visible())) else None
-        self.toolbar = Adw.ToolbarView()
-        self.toolbar.add_top_bar(Adw.HeaderBar())
-        self.set_child(self.toolbar)
-        self.on_devices(win.scanner.visible())
-
-    def on_devices(self, devices):
-        phones = [d for d in devices if d.access and d.serial and is_plinius(d) is not False]
-        if self.phones is None or [d.key for d in phones] != [d.key for d in self.phones]:
-            self.phones = phones
-            self.render()
-
-    def render(self):
-        prefs = Adw.PreferencesPage()
-        group = Adw.PreferencesGroup(title=_("Where is Plinius now?"), description=_(
-            "When Plinius was installed, the app asked where it should go."))
-        card_row, card_check = radio_row(_("On the memory card"), _(
-            "The system inside the phone stayed as it was."), active=self.where == "card")
-        phone_row, phone_check = radio_row(_("Inside the phone"), _(
-            "Plinius replaced Volla OS there."), group=card_check, active=self.where == "phone")
-        # Neither is active at first: a hidden third button of the same group holds that state
-        none = Gtk.CheckButton(active=self.where is None)
-        none.set_group(card_check)
-        for check, where in ((card_check, "card"), (phone_check, "phone")):
-            check.connect("toggled", lambda c, w=where: c.get_active() and self.set_where(w))
-        group.add(card_row)
-        group.add(phone_row)
-        prefs.add(group)
-        if self.where == "card":
-            self.add_card(prefs)
-        elif self.where == "phone":
-            self.add_phone(prefs)
-        self.add_ubuntu(prefs)
-        self.toolbar.set_content(prefs)
-
-    def set_where(self, where):
-        if where != self.where:
-            self.where = where
-            self.render()
-
-    def add_card(self, prefs):
-        """Nothing to write back: the bootloader starts the system inside when there is no card or no menu."""
-        title = own_menu_title(self.device, self.win.config) if self.device else ""
-        group = Adw.PreferencesGroup(title=_("The system from before is still there"), description=_(
-            "Installing on the memory card left the inside of the phone as it was: Volla OS or Ubuntu Touch, "
-            "with all its data."))
-        for icon, text, subtitle in (
-                ("media-removable-symbolic", _("Take the memory card out"), _(
-                    "Without it the phone starts the system inside, as before.")),
-                ("view-list-symbolic", _("Or choose “{title}” in the boot menu").format(title=title) if title else
-                 _("Or choose the system inside in the boot menu"), _(
-                    "With the card in the phone, its boot menu shows for five seconds at every start. That entry "
-                    "starts the system inside the phone; after five seconds Plinius starts by itself.")),
-                ("user-trash-symbolic", _("No longer need Plinius?"), _(
-                    "Erase the memory card on a computer or in Volla OS, and use it for something else. Without its "
-                    "boot menu the phone starts only the system inside."))):
-            r = row(text, subtitle)
-            r.add_prefix(Gtk.Image(icon_name=icon))
-            group.add(r)
-        prefs.add(group)
-
-    def add_phone(self, prefs):
-        """Volla OS from the backup made before Plinius went inside the phone, on a page that follows the phone."""
-        group = Adw.PreferencesGroup(title=_("Volla OS from its backup"), description=_(
-            "Before Plinius went inside the phone, the app made a backup of Volla OS on this computer. Writing it "
-            "back erases Plinius with all its files, and Volla OS comes back as it was then. Nobody has tried this "
-            "on a real phone yet."))
-        for d in self.phones:
-            group.add(button_row(_("Continue with {phone}").format(phone=d.title()), "go-next-symbolic",
-                                 lambda d=d: self.win.push(VollaReturnPage(self.win, d)), suggested=True))
-        prefs.add(group)
-        if not self.phones:
-            group.add(spinner_row(_("Waiting for the phone…")))
-            # Plinius lets in SSH keys only: the app can reach it in the bootloader
-            prefs.add(steps_group(_("Start the bootloader"), _(
-                "If the phone does not show up here while Plinius runs, start its bootloader by hand."),
-                fastboot_steps()))
-        prefs.add(Adw.PreferencesGroup(title=_("Without a backup"), description=_(
-            "Then Volla OS comes back only with Volla's own installation package for this phone and its "
-            "instructions. Volla OS starts anew that way: its data from before is gone.")))
-
-    def add_ubuntu(self, prefs):
-        group = Adw.PreferencesGroup(title=_("Ubuntu Touch"), description=_(
-            "Ubuntu Touch comes with its own program for the computer, the UBports Installer. It installs Ubuntu "
-            "Touch inside the phone and erases what is there now. This app does not install Ubuntu Touch."))
-        group.add(info_row("UBports Installer", UBPORTS_INSTALLER))
-        prefs.add(group)
-
-
-class VollaReturnPage(ChangePage):
-    """The way back to Volla OS from a system inside the phone: the first two steps of changing systems (into
-    the bootloader, start the rescue system), then the backup of Volla OS goes back (see run_return_volla)."""
-
-    # [(backup, entries)] from volla_backups, and for which phone and list of backups it was looked up
-    found, found_for = None, None
+    """The way back to Volla OS or Ubuntu Touch: the backups of this phone that bring one of them back (see
+    return_backups), each to where it was made. Offered only when there is one (see has_way_back)."""
 
     def __init__(self, win, device):
+        super().__init__(title=_("Back to Volla OS or Ubuntu Touch"))
+        self.win, self.device = win, device
+        toolbar = Adw.ToolbarView()
+        toolbar.add_top_bar(Adw.HeaderBar())
+        self.set_child(toolbar)
+        prefs = Adw.PreferencesPage()
+        group = Adw.PreferencesGroup(title=_("Choose a backup"), description=_(
+            "It goes back to where it was made. Nothing is erased before you confirm it."))
+        for found in return_backups(win.backups, device.serial):
+            phone = found["where"] == "phone"
+            r = row(found["system"], _("{where} · backup of {date}").format(
+                where=_("Inside the phone") if phone else _("On the memory card"),
+                date=found["backup"].created_text()), activatable=True)
+            r.add_prefix(Gtk.Image(icon_name="phone-symbolic" if phone else "media-removable-symbolic"))
+            r.add_suffix(Gtk.Image(icon_name="go-next-symbolic"))
+            r.connect("activated", lambda _r, f=found: self.open(f))
+            group.add(r)
+        prefs.add(group)
+        toolbar.set_content(prefs)
+
+    def open(self, found):
+        win, backup = self.win, found["backup"]
+        if found["where"] == "card":
+            win.push(CardRestorePage(win, self.device, backup, found["system"]))
+        else:
+            win.push(VollaReturnPage(win, self.device, backup, ubuntu=found["kind"] == "ubuntu"))
+
+
+class CardRestorePage(ChangePage):
+    """Ubuntu Touch back onto the memory card from a backup made of it there: into the bootloader, start the rescue
+    system, which reaches the card, then the card's partitions of the backup go back (see card_entries), and the
+    phone leaves the rescue system."""
+
+    def __init__(self, win, device, backup, system):
+        self.backup, self.system = backup, system
         super().__init__(win, device)
-        self.set_title(_("Back to Volla OS"))
+        self.set_title(_("Back to {system}").format(system=system))
 
     def step_names(self):
-        return _("Start the bootloader"), _("Start the rescue system"), _("Write Volla OS back")
+        return _("Start the bootloader"), _("Start the rescue system"), _("Write {system} back").format(
+            system=self.system)
 
     def steps_text(self):
         return _("Nothing is erased before you confirm it. The rescue system only runs while it is needed.")
 
     def add_backup_hint(self, prefs):
         prefs.add(Adw.PreferencesGroup(title=_("Copy what you still need"), description=_(
-            "Writing Volla OS back erases Plinius on the phone with all its files. Copy what you still need to this "
-            "computer first.")))
+            "Writing it back replaces what is on the memory card now, PocketArch included. Copy what you still "
+            "need to this computer first.")))
+
+    def show_layout(self, prefs, layout):
+        """Nothing about the systems: only the way back (see after_layout)."""
+
+    def after_layout(self, prefs):
+        d, win, backup = self.device, self.win, self.backup
+        if not (d.layout or {}).get("card"):
+            prefs.add(Adw.PreferencesGroup(title=_("No memory card in the phone"), description=_(
+                "Put the card in and restart the phone into the rescue system, or go back.")))
+            return
+        entries = card_entries(backup)
+        group = Adw.PreferencesGroup(title=_("The backup of {system}").format(system=self.system), description=_(
+            "Made on {date}, on the memory card. These partitions of the card are written back.").format(
+            date=backup.created_text()))
+        for e in entries:
+            group.add(info_row(e["name"], size_text(e["size"])))
+        prefs.add(group)
+        go = Adw.PreferencesGroup(description=_("With much data this takes a long time. Keep the phone connected."))
+        sure = Adw.SwitchRow(title=_("I have copied what I still need"),
+                             subtitle=_("What is on these partitions now is erased."))
+        button = button_row(_("Write {system} back").format(system=self.system), "document-revert-symbolic",
+                            lambda: alert(win, _("Write {system} back?").format(system=self.system), _(
+                                "What is on these partitions of the memory card now is erased. {system} comes back as "
+                                "it was on {date}. This cannot be undone.").format(
+                                system=self.system, date=backup.created_text()),
+                                [("cancel", _("Cancel")), ("go", _("Erase and write back"))],
+                                lambda rid: rid == "go" and self.run(entries), Adw.ResponseAppearance.DESTRUCTIVE),
+                            sensitive=False)
+        button.add_css_class("destructive-action")
+        sure.connect("notify::active", lambda s, _p: button.set_sensitive(s.get_active() and d.can_write))
+        go.add(sure)
+        go.add(button)
+        prefs.add(go)
+
+    def run(self, entries):
+        d, win, backup, system = self.device, self.win, self.backup, self.system
+        page = OperationPage(_("Writing {system} back").format(system=system), "document-revert-symbolic")
+        job = Job(page)
+        win.nav.push(page)
+        win.scanner.busy.add(d.key)
+        self.working = True
+
+        def body():
+            try:
+                job.plan(restore_steps(entries))
+                run_restore(job, backup, entries, d)
+                return "ok"
+            except Cancelled:
+                return "cancelled"
+
+        def back():
+            d.layout = None
+            win.nav.pop_to_page(self)
+            self.render()
+
+        def done(result, error):
+            win.scanner.busy.discard(d.key)
+            self.working = False
+            if result == "ok":
+                page.finish(True, _("{system} is back on the memory card").format(system=system), _(
+                    "Now the phone leaves the rescue system: it gets back what the rescue system replaced and starts "
+                    "as before."), [(_("Leave the rescue system"), lambda: (win.nav.pop_to_page(self),
+                                                                         win.push(RescuePage(win, d))),
+                                     "suggested-action")])
+            elif result == "cancelled":
+                page.finish(False, _("Cancelled"), _(
+                    "A partition that was being written may be incomplete: write the backup back once more before you "
+                    "use the card."), [(_("Back"), back, None)])
+            else:
+                page.finish(False, _("{system} was not written back").format(system=system), error,
+                            [(_("Back"), back, None)])
+            win.scanner.rescan()
+            return False
+
+        in_thread(body, done)
+
+
+class VollaReturnPage(ChangePage):
+    """The way back to Volla OS, or to Ubuntu Touch, inside the phone from a backup made of it there: into the
+    bootloader, start the rescue system, then the backup goes back (see run_return_volla, volla_way_back and
+    ubuntu_way_back)."""
+
+    # [(backup, entries)] once the backup was checked in the rescue system, why it cannot go back, and for which
+    # phone and list of backups that was looked up
+    found, problem, found_for = None, "", None
+
+    def __init__(self, win, device, backup, ubuntu=False):
+        self.backup, self.ubuntu = backup, ubuntu
+        self.system = "Ubuntu Touch" if ubuntu else "Volla OS"
+        super().__init__(win, device)
+        self.set_title(_("Back to {system}").format(system=self.system))
+
+    def step_names(self):
+        return _("Start the bootloader"), _("Start the rescue system"), _("Write {system} back").format(
+            system=self.system)
+
+    def steps_text(self):
+        return _("Nothing is erased before you confirm it. The rescue system only runs while it is needed.")
+
+    def add_backup_hint(self, prefs):
+        prefs.add(Adw.PreferencesGroup(title=_("Copy what you still need"), description=_(
+            "Writing {system} back erases PocketArch on the phone with all its files. Copy what you still need to "
+            "this computer first.").format(system=self.system)))
 
     def show_layout(self, prefs, layout):
         """Nothing about the systems: only the way back (see after_layout)."""
@@ -8614,63 +8793,50 @@ class VollaReturnPage(ChangePage):
         d, win = self.device, self.win
         problem = return_problem(d, win.config)
         if problem:
-            prefs.add(Adw.PreferencesGroup(title=_("Back to Volla OS"), description=problem))
-            return
-        if ((d.layout or {}).get("phone") or {}).get("kind") == "android":
-            group = Adw.PreferencesGroup(title=_("Volla OS is inside the phone"), description=_(
-                "There is nothing to write back. Leave the rescue system, and the phone starts Volla OS."))
-            group.add(button_row(_("Write original back and restart"), "system-reboot-symbolic",
-                                 lambda: win.push(RescuePage(win, d)), suggested=True))
-            prefs.add(group)
+            prefs.add(Adw.PreferencesGroup(title=_("Back to {system}").format(system=self.system),
+                                           description=problem))
             return
         key = (d.key, id(win.backups))
         if self.found_for != key:
             group = Adw.PreferencesGroup()
-            group.add(spinner_row(_("Looking for the backup of Volla OS…")))
+            group.add(spinner_row(_("Checking the backup…")))
             prefs.add(group)
-            backups, config = win.backups, win.config
+            backup, config, way_back = self.backup, win.config, ubuntu_way_back if self.ubuntu else volla_way_back
 
-            def done(found, _error):
-                self.found, self.found_for = found or [], key
+            def look():
+                return [(backup, way_back(backup, d, config)[0])]
+
+            def done(found, error):
+                self.found, self.problem, self.found_for = found or [], error or "", key
                 if self.device is d and self.content() is prefs:
                     self.render()
                 return False
 
-            in_thread(lambda: volla_backups(backups, d, config), done)
+            in_thread(look, done)
             return
         if self.found:
             self.add_plan(prefs, *self.found[0])
         else:
-            self.add_none(prefs)
-
-    def add_none(self, prefs):
-        group = Adw.PreferencesGroup(title=_("No backup of Volla OS found"), description=_(
-            "The app finds no backup in {dir} that it made of this phone while Volla OS was inside. If it is in "
-            "another folder, choose that folder. Without a backup, Volla OS comes back only with Volla's own "
-            "installation package for this phone and its instructions; its data from before is gone then.").format(
-            dir=backup_dir(self.win.config)))
-        group.add(button_row(_("Choose the storage location…"), "folder-open-symbolic", self.win.choose_dir))
-        prefs.add(group)
+            prefs.add(Adw.PreferencesGroup(title=_("This backup cannot go back"), description=self.problem))
 
     def add_plan(self, prefs, backup, entries):
-        """What is written back, and the one button, behind a switch as when Plinius went in."""
-        d, inside = self.device, inside_names(self.device)
-        group = Adw.PreferencesGroup(title=_("The backup of Volla OS"), description=_(
-            "Made on {date}, while Volla OS was inside the phone. These partitions are written back; nobody has "
-            "tried this on a real phone yet.").format(date=backup.created_text()))
-        if backup.systems_text():
-            group.add(info_row(_("System"), backup.systems_text()))
+        """What is written back, and the one button, behind a switch as when PocketArch went in."""
+        d, inside, system = self.device, inside_names(self.device), self.system
+        group = Adw.PreferencesGroup(title=_("The backup of {system}").format(system=system), description=_(
+            "Made on {date}, while {system} was inside the phone. These partitions are written back.").format(
+            date=backup.created_text(), system=system))
         for e in entries:
             group.add(info_row(e["name"], size_text(e["size"])))
         if not any(e["name"] == "userdata" for e in entries):
             group.add(check_row(_("Without your data from then"), _(
-                "Unlocking the bootloader had erased it. Volla OS starts as on its first day."), None))
+                "Unlocking the bootloader had erased it. {system} starts as on its first day.").format(system=system),
+                None))
         prefs.add(group)
         go = Adw.PreferencesGroup(description=_("With much data this takes a long time. Keep the phone connected."))
         sure = Adw.SwitchRow(title=_("I have copied what I still need"),
                              subtitle=_("{Name} is erased with all its data.").format(**inside))
-        button = button_row(_("Erase {name} and write Volla OS back").format(**inside), "document-revert-symbolic",
-                            lambda: self.confirm_return(backup), sensitive=False)
+        button = button_row(_("Erase {name} and write {system} back").format(system=system, **inside),
+                            "document-revert-symbolic", lambda: self.confirm_return(backup), sensitive=False)
         button.add_css_class("destructive-action")
         sure.connect("notify::active", lambda s, _p: button.set_sensitive(s.get_active() and d.can_write))
         go.add(sure)
@@ -8678,26 +8844,27 @@ class VollaReturnPage(ChangePage):
         prefs.add(go)
 
     def confirm_return(self, backup):
-        alert(self.win, _("Write Volla OS back?"), _(
-            "{Name} and everything on it is erased: apps, files and settings. Volla OS comes back as it was on "
-            "{date}. This cannot be undone.").format(date=backup.created_text(), **inside_names(self.device)),
+        alert(self.win, _("Write {system} back?").format(system=self.system), _(
+            "{Name} and everything on it is erased: apps, files and settings. {system} comes back as it was on "
+            "{date}. This cannot be undone.").format(date=backup.created_text(), system=self.system,
+                                                      **inside_names(self.device)),
               [("cancel", _("Cancel")), ("go", _("Erase and write back"))],
               lambda rid: rid == "go" and self.run_return(backup), Adw.ResponseAppearance.DESTRUCTIVE)
 
     def run_return(self, backup):
-        d, win, config = self.device, self.win, self.win.config
-        title = own_menu_title(d, config) or self.menu_title
-        page = OperationPage(_("Writing Volla OS back"), "document-revert-symbolic")
+        d, win, config, system = self.device, self.win, self.win.config, self.system
+        page = OperationPage(_("Writing {system} back").format(system=system), "document-revert-symbolic")
         job = Job(page)
         win.nav.push(page)
         # The phone changes from the rescue system to the bootloader and on: probe neither meanwhile
         keys = {d.key, "fastboot:" + d.serial}
         win.scanner.busy.update(keys)
         self.working = True
+        way_back = ubuntu_way_back if self.ubuntu else None
 
         def body():
             try:
-                run_return_volla(job, d, config, backup)
+                run_return_volla(job, d, config, backup, way_back=way_back)
                 return "ok"
             except Cancelled:
                 return "cancelled"
@@ -8711,12 +8878,11 @@ class VollaReturnPage(ChangePage):
             win.scanner.busy.difference_update(keys)
             self.working = False
             if result == "ok":
-                page.finish(True, _("Volla OS is back"), _(
-                    "The phone is starting Volla OS; the first start can take a few minutes. With a memory card in "
-                    "the phone, choose “{title}” in its boot menu.").format(title=title) if title else _(
-                    "The phone is starting Volla OS; the first start can take a few minutes. With a memory card in "
-                    "the phone, choose the entry for the system inside the phone in its boot menu, usually the "
-                    "first one."),
+                # The phone's own storage starts it: the boot menu of a card in the phone may need a choice
+                menu = boot_menu_text(d, config, system)
+                page.finish(True, _("{system} is back").format(system=system), " ".join(x for x in (_(
+                    "The phone is starting {system}; the first start can take a few minutes.").format(system=system),
+                    menu[1] if menu else "") if x),
                             [(_("Done"), lambda: win.nav.pop_to_tag("main"), "suggested-action")])
             elif result == "cancelled":
                 page.finish(False, _("Cancelled"), _(
@@ -8725,7 +8891,8 @@ class VollaReturnPage(ChangePage):
             else:
                 text = _("{error}\n\nThe phone still holds the rescue system, so you can try again.").format(
                     error=error) if pending_rescue(config, d.serial) else error
-                page.finish(False, _("Volla OS was not written back"), text, [(_("Back"), back, None)])
+                page.finish(False, _("{system} was not written back").format(system=system), text,
+                            [(_("Back"), back, None)])
             win.scanner.rescan()
             return False
 
@@ -8921,7 +9088,7 @@ class ImageSource:
             listener.image_progress()
 
     def choose_file(self):
-        dialog = Gtk.FileDialog(title=_("Image of Plinius"))
+        dialog = Gtk.FileDialog(title=_("Image of PocketArch"))
 
         def chosen(dlg, result):
             try:
@@ -8961,12 +9128,12 @@ class ImageSource:
         """Plinius with its version for the image from the server, else the name of the file."""
         if self.image and self.offer and os.path.basename(self.image.path) == self.offer["name"] \
                 and self.offer["version"]:
-            return _("Plinius {version}").format(version=self.offer["version"])
+            return _("PocketArch {version}").format(version=self.offer["version"])
         if self.image:
             return os.path.basename(self.image.path)
         if self.offer and self.offer["version"]:
-            return _("Plinius {version}").format(version=self.offer["version"])
-        return self.offer["name"] if self.offer else _("Plinius")
+            return _("PocketArch {version}").format(version=self.offer["version"])
+        return self.offer["name"] if self.offer else _("PocketArch")
 
 
 def image_row(source, owner, change=False):
@@ -8976,7 +9143,7 @@ def image_row(source, owner, change=False):
     if source.checking:
         return spinner_row(_("Checking the image… A compressed one takes a few minutes."))
     if source.job:
-        r = row(_("Downloading Plinius"), "")
+        r = row(_("Downloading PocketArch"), "")
         r.add_prefix(Adw.Spinner())
         bar = Gtk.ProgressBar(valign=Gtk.Align.CENTER, width_request=120)
         r.add_suffix(bar)
@@ -9037,11 +9204,11 @@ class InstallPage(FollowingPage):
     wait for a click."""
 
     def __init__(self, win, device):
-        super().__init__(win, device, _("Install Plinius"))
+        super().__init__(win, device, _("Install PocketArch"))
         self.source = win.images
-        menu = Gio.Menu()
-        menu.append(_("Back to Volla OS or Ubuntu Touch…"), "install.return")
-        menu.append(_("Advanced…"), "install.advanced")
+        self.menu = Gio.Menu()
+        menu = self.menu
+        self.update_menu()
         actions = Gio.SimpleActionGroup()
         advanced = Gio.SimpleAction(name="advanced")
         advanced.connect("activate", lambda *_a: self.win.push(PhonePage(self.win, self.device)))
@@ -9100,7 +9267,7 @@ class InstallPage(FollowingPage):
         self.go_button = self.pin_note = self.meanwhile = None
         self.show_steps(INSTALL if self.working or self.finished else CHECK)
         if self.finished:
-            prefs.add(Adw.PreferencesGroup(title=_("Plinius is installed"), description=_(
+            prefs.add(Adw.PreferencesGroup(title=_("PocketArch is installed"), description=_(
                 "You can disconnect the phone.")))
             return
         if self.working:
@@ -9114,7 +9281,7 @@ class InstallPage(FollowingPage):
         self.starting = False
         if is_plinius(d) is False:
             prefs.add(Adw.PreferencesGroup(title=_("This is not a Volla Phone Plinius"), description=_(
-                "Plinius is made for the Volla Phone Plinius and Plinius Plus only. Backups of this phone are under "
+                "PocketArch is made for the Volla Phone Plinius and Plinius Plus only. Backups of this phone are under "
                 "Advanced, in the menu at the top right.")))
             return
         if d.login:
@@ -9150,6 +9317,17 @@ class InstallPage(FollowingPage):
 
     # Step 2: check
 
+    def update_menu(self):
+        """The way back is offered only with a backup that leads back (see has_way_back)."""
+        self.menu.remove_all()
+        if has_way_back(self.win, self.device):
+            self.menu.append(_("Back to Volla OS or Ubuntu Touch…"), "install.return")
+        self.menu.append(_("Advanced…"), "install.advanced")
+
+    def backups_changed(self):
+        self.update_menu()
+        super().backups_changed()
+
     def add_check(self, prefs):
         """What is known about the phone so far; the rest shows once it runs the rescue system. The memory card
         is not named here: it is read in the rescue system and shown with the place to install (see
@@ -9178,9 +9356,11 @@ class InstallPage(FollowingPage):
         go = Adw.PreferencesGroup()
         go.add(button_row(button, icon, self.start, suggested=True))
         prefs.add(go)
-        back = Adw.PreferencesGroup()
-        back.add(return_row(self.win, d))
-        prefs.add(back)
+        way_back = return_row(self.win, d)
+        if way_back:
+            back = Adw.PreferencesGroup()
+            back.add(way_back)
+            prefs.add(back)
 
     def start(self):
         self.started = True
@@ -9287,7 +9467,7 @@ class InstallPage(FollowingPage):
             prefs.add(group)
             return
         group = Adw.PreferencesGroup(title=_("Unlock the bootloader"), description=self.error or _(
-            "Plinius needs it. Unlocking erases all data on the phone: apps, photos, messages and accounts."))
+            "PocketArch needs it. Unlocking erases all data on the phone: apps, photos, messages and accounts."))
         if self.status and (d.serial or d.key, "unlock") in self.done and not self.error:
             group.add(spinner_row(self.status))
         else:
@@ -9334,8 +9514,8 @@ class InstallPage(FollowingPage):
             self.meanwhile = None
         if not image:
             self.show_steps(DOWNLOAD)
-            group = Adw.PreferencesGroup(title=_("Download Plinius"), description=_(
-                "The phone is ready. Once Plinius is downloaded and checked, it goes on by itself."))
+            group = Adw.PreferencesGroup(title=_("Download PocketArch"), description=_(
+                "The phone is ready. Once PocketArch is downloaded and checked, it goes on by itself."))
             group.add(image_row(self.source, self))
             if self.source.offer:
                 group.add(button_row(_("Choose an image file…"), "document-open-symbolic", self.source.choose_file))
@@ -9366,12 +9546,12 @@ class InstallPage(FollowingPage):
         user; on the card the app picks a place where nothing is lost. Without one, the user chooses what
         is replaced, and setting the card up anew is not offered here if it holds systems."""
         names = self.inside()
-        group = Adw.PreferencesGroup(title=_("Where should Plinius go?"))
+        group = Adw.PreferencesGroup(title=_("Where should PocketArch go?"))
         card_row, card_check = radio_row(_("On the memory card"), _(
             "Recommended. {Name} stays inside the phone, and at each start a menu lets you choose.").format(**names),
             active=self.target == "card")
         phone_row, phone_check = radio_row(_("Inside the phone"), _(
-            "Replaces {name}: everything on it is erased. Plinius then starts without a memory card, and "
+            "Replaces {name}: everything on it is erased. PocketArch then starts without a memory card, and "
             "faster.").format(**names), group=card_check, active=self.target == "phone")
         # Neither is active at first: a hidden third button of the same group holds that state
         none = Gtk.CheckButton(active=self.target is None)
@@ -9393,7 +9573,7 @@ class InstallPage(FollowingPage):
         if self.target == "card" and choices:
             safe = [c for c in choices if c["kind"] in ("free", "add")]
             if not safe:
-                r = row(_("There is no free space on the card. Choose what Plinius should replace:"))
+                r = row(_("There is no free space on the card. Choose what PocketArch should replace:"))
                 r.add_prefix(Gtk.Image(icon_name="dialog-warning-symbolic", css_classes=["warning"]))
                 r.set_margin_start(24)
                 group.add(r)
@@ -9415,7 +9595,7 @@ class InstallPage(FollowingPage):
             return _("No memory card found. Put one of {size} or more into the phone, then look again.").format(
                 size=card_size_hint(card_need(image)))
         if not choices and card["size"] < card_need(image):
-            return _("The memory card is too small: Plinius needs {need} or more, this one has {size}.").format(
+            return _("The memory card is too small: PocketArch needs {need} or more, this one has {size}.").format(
                 need=card_size_hint(card_need(image)), size=size_text(card["size"]))
         if not choices:
             return _("There is no free space on the card, and none of its systems can be replaced. Setting it up "
@@ -9423,7 +9603,7 @@ class InstallPage(FollowingPage):
         return ""
 
     def add_summary(self, prefs):
-        group = Adw.PreferencesGroup(title=_("Plinius"))
+        group = Adw.PreferencesGroup(title=_("PocketArch"))
         change = Gtk.Button(label=_("Done") if self.editing else _("Change"), valign=Gtk.Align.CENTER,
                             css_classes=["flat"])
         change.connect("clicked", lambda _b: self.toggle_editing())
@@ -9486,7 +9666,7 @@ class InstallPage(FollowingPage):
 
     def add_pin_group(self, prefs):
         group = Adw.PreferencesGroup(title=_("PIN"), description=_(
-            "Plinius asks for it on the lock screen. Choose 4 to 12 digits and keep it in mind."))
+            "PocketArch asks for it on the lock screen. Choose 4 to 12 digits and keep it in mind."))
         for attr, title in (("pin", _("PIN")), ("pin_again", _("Repeat PIN"))):
             entry = Adw.PasswordEntryRow(title=title, text=getattr(self, attr))
             entry.set_input_purpose(Gtk.InputPurpose.PIN)
@@ -9515,13 +9695,13 @@ class InstallPage(FollowingPage):
     def add_card_go(self, prefs, card):
         safe = self.target != "card" or not self.choice or self.choice["kind"] in ("free", "add")
         if not self.target:
-            text = _("Choose above where Plinius should go.")
+            text = _("Choose above where PocketArch should go.")
         elif not self.choice:
-            text = _("Choose above what Plinius should replace.")
+            text = _("Choose above what PocketArch should replace.")
         else:
             text = _("This takes up to an hour. Keep the phone connected.")
         group = Adw.PreferencesGroup(description=text)
-        self.go_button = button_row(_("Install Plinius") if safe else _("Erase and install Plinius"),
+        self.go_button = button_row(_("Install PocketArch") if safe else _("Erase and install PocketArch"),
                                     "system-software-install-symbolic", lambda: self.confirm_card(card))
         self.go_button.add_css_class("suggested-action" if safe else "destructive-action")
         self.go_button.allowed = self.target == "card" and self.choice is not None
@@ -9587,7 +9767,7 @@ class InstallPage(FollowingPage):
             return _("Into the free space"), _("{size} on the card are unused. Nothing on the card is erased.").format(
                 size=size_text(p["system"]["size"] + p["data"]["size"]))
         if kind == "add":
-            return _("Into the free space"), _("{system} for Plinius and {data} for your files. Nothing on the card is "
+            return _("Into the free space"), _("{system} for PocketArch and {data} for your files. Nothing on the card is "
                                                "erased.").format(system=size_text(choice["system"]),
                                                                  data=size_text(choice["data"]))
         if kind == "replace":
@@ -9602,7 +9782,7 @@ class InstallPage(FollowingPage):
             return _("Instead of {title}").format(title=title), " ".join(text)
         data = card["size"] - choice["settings"] - choice["system"]
         return _("Erase the memory card and set it up anew"), _(
-            "Everything on the card is erased. {system} for Plinius and about {data} for your files.").format(
+            "Everything on the card is erased. {system} for PocketArch and about {data} for your files.").format(
             system=size_text(choice["system"]), data=size_text(data))
 
     def confirm_card(self, card):
@@ -9611,6 +9791,8 @@ class InstallPage(FollowingPage):
         def work(job):
             run_install_card(job, d, card, choice, image, None, self.pin_hash, self.language,
                              then=leave_steps(d, self.win.config, start=False))
+            # The boot menu starts the new system on the card by itself now (see run_install_card)
+            boot_default_changed(self.win.config, d.serial, False)
             return leave_rescue(job, d, self.win.config, start=False)
 
         if choice["kind"] in ("free", "add"):
@@ -9637,7 +9819,7 @@ class InstallPage(FollowingPage):
         by_itself = (by_itself or {}).get("title", "") if target == "phone" else ""
         self.pin_hash = sha512_crypt(self.pin) if self.needs_pin() else None
         self.pin = self.pin_again = ""
-        page = OperationPage(_("Installing Plinius"), "system-software-install-symbolic")
+        page = OperationPage(_("Installing PocketArch"), "system-software-install-symbolic")
         job = Job(page)
         win.nav.push(page)
         # The phone changes from the rescue system to the bootloader and on: probe neither meanwhile
@@ -9670,28 +9852,28 @@ class InstallPage(FollowingPage):
                 self.render()
                 # The phone waits until the user is done (see restart_phone)
                 if by_itself:
-                    text = _("Done restarts the phone, and Plinius starts. The first start takes a few minutes; unlock "
+                    text = _("Done restarts the phone, and PocketArch starts. The first start takes a few minutes; unlock "
                              "it with your PIN. With a memory card in the phone, its boot menu starts “{title}” by "
-                             "itself: that entry now starts Plinius, whatever its name says.").format(title=by_itself)
+                             "itself: that entry now starts PocketArch, whatever its name says.").format(title=by_itself)
                 elif target == "phone":
-                    text = _("Done restarts the phone, and Plinius starts. The first start takes a few minutes; unlock "
-                             "it with your PIN. With a memory card in the phone, choose the entry for the system inside "
-                             "the phone in its boot menu, usually the first one: it now starts Plinius.")
+                    # Without a boot menu on a card: the phone starts its own storage
+                    text = _("Done restarts the phone, and PocketArch starts. The first start takes a few minutes; "
+                             "unlock it with your PIN.")
                 elif title:
                     text = _("Done restarts the phone. At every start a menu shows for five seconds, then it starts "
-                             "Plinius by itself. Its entry “{title}” starts what is inside the phone: {name}, whatever "
-                             "the entry's name says. The first start of Plinius takes a few minutes; unlock it with "
+                             "PocketArch by itself. Its entry “{title}” starts what is inside the phone: {name}, whatever "
+                             "the entry's name says. The first start of PocketArch takes a few minutes; unlock it with "
                              "your PIN.").format(title=title, **names)
                 else:
                     text = _("Done restarts the phone. At every start a menu shows for five seconds, then it starts "
-                             "Plinius by itself. The entry for the system inside the phone, usually the first one, "
-                             "starts {name}. The first start of Plinius takes a few minutes; unlock it with your "
+                             "PocketArch by itself. The entry for the system inside the phone, usually the first one, "
+                             "starts {name}. The first start of PocketArch takes a few minutes; unlock it with your "
                              "PIN.").format(**names)
-                finish, = page.finish(True, _("Plinius is installed"), text, [
+                finish, = page.finish(True, _("PocketArch is installed"), text, [
                     (_("Done"), lambda: self.restart(finish, to_main), "suggested-action")])
             elif result == "original":
                 page.finish(False, _("Almost done"), _(
-                    "Plinius is installed, but the phone still holds the rescue system: the original it replaced was "
+                    "PocketArch is installed, but the phone still holds the rescue system: the original it replaced was "
                     "not found on the update server. Choose it on the next page, as a file."),
                             [(_("Continue"), lambda: (back(), win.push(RescuePage(win, self.device))), "suggested-action")])
             elif result == "cancelled":
@@ -9699,7 +9881,7 @@ class InstallPage(FollowingPage):
                     "The boot menu still shows what it showed before. Start again when you are ready."),
                             [(_("Back"), back, None)])
             else:
-                page.finish(False, _("Plinius was not installed"), _(
+                page.finish(False, _("PocketArch was not installed"), _(
                     "{error}\n\nThe phone still holds the rescue system, so you can try again.").format(error=error),
                             [(_("Back"), back, None)])
             win.scanner.rescan()
@@ -9896,7 +10078,7 @@ class Window(Adw.ApplicationWindow):
         """A connected phone and what to do with it. Without a login the app knows nothing about it yet,
         so it does not pretend to: it says where it is and asks for the login."""
         if d.keys_only:
-            r = row(_("A phone with Plinius"), _(
+            r = row(_("A phone with PocketArch"), _(
                 "To back up the phone or to install, start its bootloader as shown below."))
         elif d.login and not d.info:
             r = row(_("A phone in the USB network"), _(
@@ -9972,8 +10154,8 @@ class Window(Adw.ApplicationWindow):
         app cannot do this step itself. The phone is connected already, so the steps begin with turning it off."""
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=24)
         box.append(steps_group(_("Start the bootloader"), _(
-            "Plinius lets the app in only with an SSH key, not with a password. In the bootloader the app starts "
-            "its own rescue system, which backs up the phone and installs Plinius."), fastboot_steps()[1:]))
+            "PocketArch lets the app in only with an SSH key, not with a password. In the bootloader the app starts "
+            "its own rescue system, which backs up the phone and installs PocketArch."), fastboot_steps()[1:]))
         searching = Gtk.Box(halign=Gtk.Align.CENTER, spacing=8)
         searching.append(Adw.Spinner())
         searching.append(Gtk.Label(label=_("Waiting for the bootloader…"), css_classes=["dim-label"]))

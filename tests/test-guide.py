@@ -156,6 +156,30 @@ check("the boot menu in the order of its files", [app.entry_title(e) for e in ap
       == ["VollaOS", "Ubuntu Touch", "Arch Linux"])
 check("without a card only the phone's own system", app.boot_entries(dict(layout, card=None)) == [app.OWN_ENTRY]
       and app.entry_title(app.OWN_ENTRY) == "Volla OS")
+# The entry the boot menu starts by itself: db/last_index, counted in the bootloader's order (see entry_order)
+check("the card's last_index is read, a strange one is not", card["last_index"] is None
+      and app.parse_card((here / "card-plinius.txt").read_text() + "X\t2\n")["last_index"] == 2
+      and app.parse_card((here / "card-plinius.txt").read_text() + "X\t12345\n")["last_index"] is None)
+menu_card = dict(card, last_index=1, order=["rom1.conf", "real.conf", "rom0.conf"])
+check("the default entry in the bootloader's order, not in the order of the files",
+      app.card_default_entry(menu_card)["file"] == "real.conf"
+      and app.card_default_entry(dict(menu_card, last_index=0))["title"] == "Arch Linux"
+      and app.card_default_entry(dict(menu_card, last_index=7)) is None and app.card_default_entry(card) is None)
+menus = {}
+app.remember_boot_menu(menus, "M1", menu_card)
+app.remember_boot_menu(menus, "M2", dict(menu_card, last_index=0))
+app.remember_boot_menu(menus, "M3", None)
+app.remember_boot_menu(menus, "M4", dict(card, settings=""))
+app.remember_boot_menu(menus, "M5", card)
+check("kept per phone: no menu without a card or without boot entries, and whether it starts the phone itself",
+      menus["boot_menu"] == {"M1": {"menu": True, "default_own": True}, "M2": {"menu": True, "default_own": False},
+                             "M3": {"menu": False}, "M4": {"menu": False}, "M5": {"menu": True, "default_own": None}})
+# The card's partitions without a name: in the partition list as card-p<number>, in the group of the card
+listed = app.parse_partitions("P\tcard-p2\t/dev/mmcblk0p2\t1048576\t-\tmmcblk0\tsd\t\n"
+                              "P\tabm_settings\t/dev/mmcblk0p1\t4096\t-\tmmcblk0\tsd\t\n"
+                              "P\tboot_a\t/dev/sdc12\t4096\t-\tsdc\tintern\t\n")
+check("unnamed partitions of the card are backed up with it", [(p.name, p.group) for p in listed] == [
+    ("card-p2", app.SDCARD), ("abm_settings", app.SDCARD), ("boot_a", app.BOOT)])
 check("where an entry is", app.entry_internal(by_file["real.conf"]) and not app.entry_internal(ut)
       and app.entry_summary(layout, arch) == "Arch Linux ARM · Memory card")
 segments = app.card_segments(card)
@@ -354,12 +378,12 @@ app.kernel_size = lambda _image: 30
 img = types.SimpleNamespace(size=2000, vendor=None, in_data=False, android_size=0)
 steps = app.card_steps("replace", img, True, "hash", "de_DE")
 check("instead of a system: write, check, fit, empty, PIN, language, kernel, entries", [t for t, _s in steps] == [
-    "Writing Plinius to the memory card", "Checking Plinius on the memory card",
+    "Writing PocketArch to the memory card", "Checking PocketArch on the memory card",
     "Fitting the file system to the partition", "Emptying the data partition", "Setting the PIN", "Setting the language", "Copying the kernel", "Writing the boot entries"]
-      and dict(steps)["Writing Plinius to the memory card"] == 2000 and dict(steps)["Copying the kernel"] == 30)
+      and dict(steps)["Writing PocketArch to the memory card"] == 2000 and dict(steps)["Copying the kernel"] == 30)
 steps = app.card_steps("fresh", types.SimpleNamespace(size=1, vendor=["vendor"], in_data=False), False, None, None)
 check("a card set up anew starts with that, the drivers when they come along", [t for t, _s in steps] == [
-    "Setting up the memory card", "Writing Plinius to the memory card", "Checking Plinius on the memory card", "Fitting the file system to the partition",
+    "Setting up the memory card", "Writing PocketArch to the memory card", "Checking PocketArch on the memory card", "Fitting the file system to the partition",
     "Copying the drivers of Volla OS", "Copying the kernel", "Writing the boot entries"])
 check("a new place starts with the partition table",
       app.card_steps("add", img, False, None, None)[0][0] == "Changing the partition table")
@@ -753,7 +777,7 @@ check("running from its data partition counts as running", app.entry_running(Non
       and not app.entry_running(None, inner["rom1.conf"]) and app.entry_running(None, by_file["rom1.conf"]))
 variants = (here / "card-plinius.txt").read_text() + "".join(
     f"E\trom1-kernel-{kind}.conf\t{line}\n" for kind in ("previous", "trial") for line in (
-        f"title Arch Linux (previous kernel 6.1.192)", "linux rom1-kernel-previous/zImage", "initrd rom0/initrd.cpio.gz",
+        "title Arch Linux (previous kernel 6.1.192)", "linux rom1-kernel-previous/zImage", "initrd rom0/initrd.cpio.gz",
         "options bootopt=64S3,32N2,64N2 androidboot.selinux=permissive systempart=/dev/mmcblk0p4 "
         "datapart=/dev/mmcblk0p5 plinius.kernel=previous", "xtype UT", "xpart 4:5")) + "".join(
     f"E\trom0-kernel-previous.conf\t{line}\n" for line in ("title Not a copy", "linux x/zImage", "xpart 4:5"))
@@ -1253,7 +1277,7 @@ source, listener = app.ImageSource(None), Listener()
 source.listeners["page"] = listener
 source.show_offer(offer, None)
 check("at the start the newest image is only named, nothing is downloaded", not downloads and not source.looking
-      and listener.changes == 1 and source.title() == "Plinius 2026.11.25" and not source.image and not source.job)
+      and listener.changes == 1 and source.title() == "PocketArch 2026.11.25" and not source.image and not source.job)
 source.start_download()
 check("a click downloads the newest image, then checks it", downloads == [offer["name"]]
       and checked == [os.path.join(app.IMAGES, offer["name"])] and source.image and not source.job)
@@ -1265,7 +1289,7 @@ here_already.show_offer(offer, None)
 check("an image downloaded before is checked without asking", downloads == [offer["name"]] * 2
       and here_already.image)
 os.remove(os.path.join(app.IMAGES, offer["name"]))
-check("the image from the server is named by its version", source.title() == "Plinius 2026.11.25")
+check("the image from the server is named by its version", source.title() == "PocketArch 2026.11.25")
 source.download_progress(3, 7)
 check("progress reaches the pages without drawing them anew", source.downloaded == (3, 7) and listener.progress == 1)
 source.image.path = "/home/user/own.img"
@@ -1321,12 +1345,12 @@ real_idle = app.GLib.idle_add
 app.GLib.idle_add = lambda function, *args: function(*args)
 page = Page()
 job = app.Job(page)
-for done, text in ((0, "Setting up the memory card"), (1, "Setting up the memory card"), (2, "Writing Plinius"),
-                   (3, "Writing Plinius"), (4, "")):
+for done, text in ((0, "Setting up the memory card"), (1, "Setting up the memory card"), (2, "Writing PocketArch"),
+                   (3, "Writing PocketArch"), (4, "")):
     job.report(done, 4, text)
 app.GLib.idle_add = real_idle
 check("each new step goes into the details once, with the time",
-      [line.split("  ", 1)[1] for line in page.lines] == ["Setting up the memory card", "Writing Plinius"]
+      [line.split("  ", 1)[1] for line in page.lines] == ["Setting up the memory card", "Writing PocketArch"]
       and all(re.fullmatch(r"\d\d:\d\d:\d\d", line.split("  ", 1)[0]) for line in page.lines))
 
 # What runs inside the phone: PHONE_SYSTEM_SCRIPT in a local shell, mount replaced by copying a prepared tree
@@ -1373,7 +1397,7 @@ check("encrypted and not of this app: a Linux system, never Android",
 check("installed by this app once, Volla OS restored since: Android",
       app.phone_system(phone_script(tree("data", "media", "misc")), volla, own=True)["kind"] == "android")
 check("encrypted, of this app: Plinius", app.phone_system(phone_script(head=b"LUKS\xba\xbe" + b"\0" * 10), volla,
-                                                          own=True) == {"kind": "plinius", "name": "Plinius"})
+                                                          own=True) == {"kind": "plinius", "name": "PocketArch"})
 check("unreadable: unknown", app.phone_system(phone_script(), volla) == {"kind": "unknown", "name": ""})
 
 # The guided installation never offers to set up a card anew that holds a boot menu or systems
@@ -1537,7 +1561,7 @@ images = {"boot_b": b"ANDROID!" + b"Volla boot " * 300, "vendor_boot_b": b"VNDRB
           "init_boot_b": volla_init, "userdata": b"\0" * 4096 + b"Volla data " * 500}
 
 
-def image_backup(stamp, images, serial="S1", sign=True, extra=None, damaged=()):
+def image_backup(stamp, images, serial="S1", sign=True, extra=None, damaged=(), more=None):
     folder = store / f"Plinius_{serial}" / stamp.replace(":", "")
     folder.mkdir(parents=True)
     entries = []
@@ -1547,7 +1571,8 @@ def image_backup(stamp, images, serial="S1", sign=True, extra=None, damaged=()):
         entries.append({"name": name, "size": len(data), "sha256": hashlib.sha256(data).hexdigest(),
                         **(extra or {}).get(name, {})})
     manifest = {"format": 1, "created": f"2026-11-20T{stamp}:00+01:00", "complete": True, "partitions": entries,
-                "device": {"serial": serial, "os_id": app.RESCUE_ID, "profile": "volla-plinius", "name": "Plinius"}}
+                "device": {"serial": serial, "os_id": app.RESCUE_ID, "profile": "volla-plinius", "name": "Plinius"},
+                **(more or {})}
     if sign:
         app.sign_manifest(manifest)
     (folder / app.MANIFEST).write_text(json.dumps(manifest))
@@ -1582,26 +1607,59 @@ real_avb, real_save, real_write, real_idle = app.avb_hashes, app.save_config, ap
 app.avb_hashes = lambda head: {"init_boot": volla_descriptor} if head.startswith(b"AVB0") else {}
 app.save_config = lambda config: None
 app.GLib.idle_add = lambda function, *args: function(*args)
-newest = image_backup("10:00", dict(images, init_boot_b=plinius_init))            # a backup of Plinius itself
-volla = image_backup("09:00", images, extra={"init_boot_b": {"replaced": "update server"}})
+volla_os = {"systems": [{"name": "Volla OS", "version": "16.0", "slot": "b", "active": True}]}
+newest = image_backup("10:00", dict(images, init_boot_b=plinius_init),                # a backup of Plinius itself
+                      more=dict(volla_os, inside={"kind": "plinius", "name": "PocketArch"}))
+volla = image_backup("09:00", images, extra={"init_boot_b": {"replaced": "update server"}}, more=volla_os)
 image_backup("08:50", images, sign=False)
 image_backup("08:40", images, serial="S2")
 image_backup("08:30", dict(images, init_boot_b=b"ANDROID!" + app.RESCUE_MARK), extra={"init_boot_b": {"rescue": True}})
 image_backup("08:20", {n: d for n, d in images.items() if n != "vendor_boot_b"})
 image_backup("08:10", {n.replace("_b", "_a"): d for n, d in images.items()})
 image_backup("08:05", images, damaged=("init_boot_b",))
-erased = image_backup("08:00", {n: d for n, d in images.items() if n != "userdata"})
+erased = image_backup("08:00", {n: d for n, d in images.items() if n != "userdata"}, more=volla_os)
+ubuntu_init = b"ANDROID!" + b"init_boot of Ubuntu Touch " * 40
+ubuntu = image_backup("07:00", dict(images, init_boot_b=ubuntu_init),
+                      more={"inside": {"kind": "ubuntu", "name": "Ubuntu Touch"}})
+on_card = image_backup("06:00", {"abm_settings": b"entries " * 64, "card-p2": b"Ubuntu Touch on the card " * 99},
+                       more={"systems": [{"name": "Ubuntu Touch", "version": "24.04", "partition": "card-p2"}]})
+image_backup("05:00", images, more={"inside": {"kind": "linux", "name": "postmarketOS"}, **volla_os})
 backups = app.list_backups(str(store))
 by_folder = {b.path: b for b in backups}
+offered = app.return_backups(backups, "S1")
+check("the way back: only backups of this phone from this computer that bring back Volla OS or Ubuntu Touch, "
+      "each to where it was made, newest first",
+      [(f["backup"].path, f["kind"], f["where"]) for f in offered]
+      == [(str(volla), "android", "phone"), (str(erased), "android", "phone"), (str(ubuntu), "ubuntu", "phone"),
+          (str(on_card), "ubuntu", "card")]
+      and offered[0]["system"].startswith("Volla OS 16.0") and offered[3]["system"] == "Ubuntu Touch 24.04"
+      and app.return_backups(backups, "S3") == [] and app.return_backups(backups, "") == [])
+check("of the card only its boot entries and partitions go back",
+      [e["name"] for e in app.card_entries(by_folder[str(on_card)])] == ["abm_settings", "card-p2"])
 check("without knowing the rescue partition there is no way back",
-      app.volla_backups(backups, way_phone, {}) == [] and "which partition" in app.return_problem(way_phone, {}))
+      "which partition" in app.return_problem(way_phone, {}))
 config = {"rescue_in": {"S1": {"partition": "init_boot_b"}}}
-found = app.volla_backups(backups, way_phone, config)
-check("only backups of Volla OS from this phone and this computer, newest first",
-      [b.path for b, _e in found] == [str(volla), str(erased)])
 check("what goes back: the boot partitions of the slot and userdata, in this order",
-      [e["name"] for e in found[0][1]] == ["boot_b", "vendor_boot_b", "init_boot_b", "userdata"]
-      and [e["name"] for e in found[1][1]] == ["boot_b", "vendor_boot_b", "init_boot_b"])
+      [e["name"] for e in app.volla_way_back(by_folder[str(volla)], way_phone, config)[0]]
+      == ["boot_b", "vendor_boot_b", "init_boot_b", "userdata"]
+      and [e["name"] for e in app.volla_way_back(by_folder[str(erased)], way_phone, config)[0]]
+      == ["boot_b", "vendor_boot_b", "init_boot_b"])
+ut_entries, ut_original, ut_expected = app.ubuntu_way_back(by_folder[str(ubuntu)], way_phone, config)
+check("Ubuntu Touch inside the phone: the same partitions, its own init_boot as the original, by its checksum",
+      [e["name"] for e in ut_entries] == ["boot_b", "vendor_boot_b", "init_boot_b", "userdata"]
+      and ut_original == ubuntu_init and ut_expected[3] == hashlib.sha256(ubuntu_init).hexdigest())
+
+
+def ubuntu_refusal(folder, config=config):
+    try:
+        app.ubuntu_way_back(by_folder[str(folder)], way_phone, config)
+    except app.Failed as e:
+        return str(e)
+    return ""
+
+
+check("a backup of Volla OS is no way back to Ubuntu Touch", "not one of Ubuntu Touch" in ubuntu_refusal(volla)
+      and "which partition" in ubuntu_refusal(ubuntu, {}))
 
 
 def refusal(stamp, config=config):
@@ -1725,6 +1783,10 @@ if app.Gdk.Display.get_default() is not None and os.environ.get("GDK_BACKEND") =
     install = app.InstallPage(win, in_volla)
     find(install, app.Adw.ActionRow, "Back to Volla OS or Ubuntu Touch").emit("activated")
     check("the first step of the installation leads there too", isinstance(pages.pop(), app.ReturnPage))
+    saved, win.backups = win.backups, [by_folder[str(newest)]]
+    check("without a backup that leads back: no way back offered", app.return_row(win, in_volla) is None
+          and "Back to Volla OS or Ubuntu Touch" not in texts(app.InstallPage(win, in_volla)))
+    win.backups = saved
     shown = texts(install)
     check("checking a phone not known yet: the model and the bootloader, never the memory card",
           "Check the phone" in shown and "Memory card" not in shown and not any("memory card" in t for t in shown))
@@ -1748,15 +1810,15 @@ if app.Gdk.Display.get_default() is not None and os.environ.get("GDK_BACKEND") =
           {"Connect the phone", "Is USB debugging on?", "Waiting for the phone…"} <= shown
           and "Earlier phones and backups" not in shown and "Back to Volla OS or Ubuntu Touch" not in shown
           and not any("to download" in t for t in shown))
-    # A phone with Plinius lets in keys only: the steps to its bootloader right on the page, no button
+    # A phone with PocketArch lets in keys only: the steps to its bootloader right on the page, no button
     plinius = app.Device("ssh:keys", "ssh", problem="keys only", keys_only=True)
     start.scanner.visible = lambda: [plinius]
     start.phone_row = lambda d: app.Window.phone_row(start, d)
     start.bootloader_steps = app.Window.bootloader_steps
     app.Window.update_phone_list(start)
     shown = texts(start_box)
-    check("a phone with Plinius: how to start its bootloader, and that the app waits for it",
-          {"A phone with Plinius", "Start the bootloader", "Turn the phone off completely.",
+    check("a phone with PocketArch: how to start its bootloader, and that the app waits for it",
+          {"A phone with PocketArch", "Start the bootloader", "Turn the phone off completely.",
            "Waiting for the bootloader…"} <= shown and "Waiting for the phone…" not in shown
           and not any(isinstance(w, app.Gtk.Button) for w in widgets(start.connected_holder)))
     # Earlier phones: from the menu, without the connected one
@@ -1771,45 +1833,76 @@ if app.Gdk.Display.get_default() is not None and os.environ.get("GDK_BACKEND") =
     earlier.on_devices([phone])
     check("no earlier phones: says so", "No earlier phones" in texts(earlier))
     shown = texts(back)
-    check("a phone this app put Plinius in: inside the phone is chosen, with the phone to continue",
-          "Continue with Volla Phone Plinius" in shown and "Volla OS from its backup" in shown
-          and app.UBPORTS_INSTALLER in shown and any("Nobody has tried this on a real phone yet." in t for t in shown))
-    back.set_where("card")
-    shown = texts(back)
-    check("on the card: the card out, or the entry of the boot menu, nothing to write",
-          "Take the memory card out" in shown and "Or choose the system inside in the boot menu" in shown
-          and "Continue with Volla Phone Plinius" not in shown and not any("VollaOS" in t for t in shown))
-    ui_config["menu_title"] = {"S1": "Arch Linux"}
-    back.render()
-    check("with the name of the entry known: that name",
-          "Or choose “Arch Linux” in the boot menu" in texts(back))
-    del ui_config["menu_title"]
+    check("the way back: one row per backup, with where it goes back to, nothing else to choose",
+          any(t.startswith("Volla OS 16.0") for t in shown) and "Ubuntu Touch 24.04" in shown
+          and any(t.startswith("Inside the phone · backup of") for t in shown)
+          and any(t.startswith("On the memory card · backup of") for t in shown)
+          and not any("tried" in t or "Plinius" in t for t in shown)
+          and not any(isinstance(w, (app.Gtk.CheckButton, app.Adw.SwitchRow)) for w in widgets(back)))
+    back.open(offered[3])
+    card_page = pages.pop()
+    check("a backup of the card goes back to the card", isinstance(card_page, app.CardRestorePage)
+          and card_page.system == "Ubuntu Touch 24.04")
+    phone.layout = dict(phone.layout, card=None)
+    card_page.render()
+    check("without a card: says so", "No memory card in the phone" in texts(card_page))
+    phone.layout = dict(phone.layout, card={"size": 64 << 30, "entries": []})
+    card_page.render()
+    check("with the card: its partitions from the backup, the button behind the switch",
+          {"abm_settings", "card-p2", "Write Ubuntu Touch 24.04 back"} <= texts(card_page)
+          and not find(card_page, app.Adw.ButtonRow, "Write Ubuntu Touch 24.04 back").get_sensitive())
+    restored = []
+    real_restore, app.run_restore = app.run_restore, lambda job, backup, entries, d: restored.append(
+        [e["name"] for e in entries])
+    card_page.run(app.card_entries(by_folder[str(on_card)]))
+    shown = texts(pages.pop())
+    check("written back to the card: then out of the rescue system", restored == [["abm_settings", "card-p2"]]
+          and "Ubuntu Touch 24.04 is back on the memory card" in shown and "Leave the rescue system" in shown
+          and not scanner.busy)
+    app.run_restore = real_restore
+    phone.layout = dict(phone.layout, card=None)
+    back.open(offered[2])
+    ut_page = pages.pop()
+    back.open(offered[0])
+    volla_page = pages.pop()
+    check("a backup inside the phone goes back inside the phone, Volla OS or Ubuntu Touch",
+          isinstance(ut_page, app.VollaReturnPage) and ut_page.ubuntu and ut_page.system == "Ubuntu Touch"
+          and isinstance(volla_page, app.VollaReturnPage) and not volla_page.ubuntu)
     following = app.FollowingPage(win, types.SimpleNamespace(layout=None, serial="S7", key="ssh:S7"), "Phone")
     following.starting = True
     prefs = following.new_prefs()
     following.add_waiting(prefs)
     shown = " ".join(texts(prefs))
     check("on the way into the rescue system, the card not read yet: the entry described, no name taken as given",
-          "Choose the entry for the system inside the phone there" in shown and "Choose “" not in shown)
+          "choose the entry for the system inside the phone" in shown and "choose “" not in shown)
     ui_config["menu_title"] = {"S7": "Arch Linux"}
     prefs = following.new_prefs()
     following.add_waiting(prefs)
     check("with the name kept from the last time: that name",
-          "Choose “Arch Linux” there" in " ".join(texts(prefs)))
-    del ui_config["menu_title"]
-    scanner.visible = lambda: []
-    back.on_devices([])
-    back.set_where("phone")
-    shown = texts(back)
-    check("without a phone: waiting, and how to reach the bootloader by hand",
-          "Waiting for the phone…" in shown and "Start the bootloader" in shown)
-    other = app.ReturnPage(win)
-    check("without a phone nothing is chosen", "Volla OS from its backup" not in texts(other)
-          and "Take the memory card out" not in texts(other))
-    scanner.visible = lambda: [phone]
-    check("from the start page: inside, if this app put Plinius into the connected phone",
-          "Continue with Volla Phone Plinius" in texts(app.ReturnPage(win)))
-    returning = app.VollaReturnPage(win, phone)
+          "choose “Arch Linux” within five seconds" in " ".join(texts(prefs)))
+    # What the boot menu does is known from the last read of the card
+    ui_config["boot_menu"] = {"S7": {"menu": False}}
+    prefs = following.new_prefs()
+    following.add_waiting(prefs)
+    shown = " ".join(texts(prefs))
+    check("no card, or one without a menu: not a word about a boot menu",
+          "boot menu" not in shown and "Waiting for the phone" in shown)
+    ui_config["boot_menu"] = {"S7": {"menu": True, "default_own": True}}
+    prefs = following.new_prefs()
+    following.add_waiting(prefs)
+    shown = " ".join(texts(prefs))
+    check("a menu that starts the phone's own storage by itself: nothing to choose",
+          "starts the rescue system by itself" in shown and "choose" not in shown)
+    ui_config["boot_menu"] = {"S7": {"menu": True, "default_own": False}}
+    prefs = following.new_prefs()
+    following.add_waiting(prefs)
+    check("a menu that starts another entry by itself: the one to choose",
+          "choose “Arch Linux” within five seconds" in " ".join(texts(prefs)))
+    app.boot_default_changed(ui_config, "S7", True)
+    check("the app made the menu start the phone's own storage: kept",
+          ui_config["boot_menu"]["S7"] == {"menu": True, "default_own": True})
+    del ui_config["menu_title"], ui_config["boot_menu"]
+    returning = app.VollaReturnPage(win, phone, by_folder[str(volla)])
     shown = texts(returning)
     check("in the rescue system: the backup of Volla OS and what it writes",
           "Write Volla OS back" in shown and "The backup of Volla OS" in shown
@@ -1834,14 +1927,19 @@ if app.Gdk.Display.get_default() is not None and os.environ.get("GDK_BACKEND") =
     shown = " ".join(texts(pages.pop()))
     check("a failure says the rescue system is still there", "Volla OS was not written back" in shown
           and "still holds the rescue system" in shown)
-    win.backups = []
-    returning.backups_changed()
-    check("without a backup: the storage location, and Volla's own package", "No backup of Volla OS found" in
-          texts(returning) and "Choose the storage location…" in texts(returning))
-    phone.layout = dict(phone.layout, phone={"kind": "android", "name": "Volla OS"})
-    returning.render()
-    check("Volla OS inside already: only the way out of the rescue system", "Volla OS is inside the phone" in
-          texts(returning) and "Write original back and restart" in texts(returning))
+    refused = texts(app.VollaReturnPage(win, phone, by_folder[str(newest)]))
+    check("a backup that is no way back: why, and nothing to write", "This backup cannot go back" in refused
+          and any("not the one of Volla OS" in t for t in refused) and "I have copied what I still need" not in refused)
+    app.write_original = lambda device, config, original, step: written.append(original[0])
+    written.clear()
+    ut_page.render()
+    shown = texts(ut_page)
+    check("Ubuntu Touch inside the phone: its backup and its button",
+          {"Write Ubuntu Touch back", "The backup of Ubuntu Touch", "Erase Arch Linux ARM and write Ubuntu Touch back"}
+          <= shown)
+    ut_page.run_return(by_folder[str(ubuntu)])
+    check("Ubuntu Touch goes back with its own init_boot", written == [ubuntu_init]
+          and "Ubuntu Touch is back" in texts(pages.pop()))
     # In the rescue system while the card is still read: the download shows meanwhile, then once under its step
     reading = []
     app.in_thread = lambda work, done: reading.append(done)
@@ -1853,7 +1951,7 @@ if app.Gdk.Display.get_default() is not None and os.environ.get("GDK_BACKEND") =
 
     def download_rows():
         return [w for w in widgets(install) if isinstance(w, app.Adw.ActionRow)
-                and w.get_title() == "Downloading Plinius"]
+                and w.get_title() == "Downloading PocketArch"]
 
     def groups():
         return [w.get_title() for w in widgets(install) if isinstance(w, app.Adw.PreferencesGroup)]
@@ -1862,7 +1960,7 @@ if app.Gdk.Display.get_default() is not None and os.environ.get("GDK_BACKEND") =
           len(reading) == 1 and "Download" in groups() and len(download_rows()) == 1)
     reading.pop()(dict(phone.layout), None)
     check("the card read: the download once, under its own step",
-          "Download Plinius" in groups() and "Download" not in groups() and len(download_rows()) == 1
+          "Download PocketArch" in groups() and "Download" not in groups() and len(download_rows()) == 1
           and install.download_row is download_rows()[0])
     # Nothing is downloaded by itself: while the phone is checked, the download waits for a click, or a file
     offered = app.ImageSource(None)
@@ -1905,9 +2003,10 @@ if app.Gdk.Display.get_default() is not None and os.environ.get("GDK_BACKEND") =
     install.run(lambda job: True)
     end = pages.pop()
     buttons = [w for w in widgets(end) if isinstance(w, app.Gtk.Button) and w.get_label()]
-    check("installed: one button, Done; nothing restarts by itself; without a card the entry is to be chosen",
+    check("installed: one button, Done; nothing restarts by itself; without a boot menu nothing to choose",
           [b.get_label() for b in buttons] == ["Done"] and not restarted
-          and any(t.startswith("Done restarts the phone") and "choose the entry" in t for t in texts(end)))
+          and any(t.startswith("Done restarts the phone, and PocketArch starts") for t in texts(end))
+          and not any("choose" in t or "memory card" in t for t in texts(end)))
     # With the card in the phone the menu starts the phone's own entry by itself (see run_install_phone)
     without_card = fresh.layout
     fresh.layout = dict(fresh.layout, card=app.parse_card((here / "card-plinius.txt").read_text()))
