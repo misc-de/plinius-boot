@@ -346,7 +346,7 @@ def scan_refused(err):
 found = scan_refused("root@10.15.19.82: Permission denied (publickey).")
 d = found.get(f"ssh:{app.USBNET_HOST}:22")
 check("keys only: no login, the rescue system instead", d and d.keys_only and d.login is None
-      and "SSH keys only" in d.problem and not d.access)
+      and "bootloader" in d.problem and "SSH" not in d.problem and not d.access)
 found = scan_refused("root@10.15.19.82: Permission denied (publickey,password).")
 d = found.get(f"ssh:{app.USBNET_HOST}:22")
 check("a system that takes a password keeps the login", d and not d.keys_only and d.login

@@ -197,7 +197,7 @@ if zstd is None:
 APP_ID = "eu.pocketarch.Installer"
 # A proper name, not translated
 APP_NAME = "PocketArch Installer"
-VERSION = "0.51"
+VERSION = "0.52"
 HERE = os.path.dirname(os.path.realpath(__file__))
 # Data lies next to the bin folder: /usr/share for the package, ~/.local/share after install.sh,
 # /app/share in the Flatpak
@@ -1964,8 +1964,8 @@ class Scanner(threading.Thread):
             else:
                 if refused and not any(takes_password(a.methods) for a in refused):
                     new[prefix] = Device(prefix, "ssh", problem=_(
-                        "Its system lets in SSH keys only, no password. Start the bootloader on the phone; "
-                        "the app then starts the rescue system there."), keys_only=True)
+                        "Start the bootloader on the phone; the app then starts the rescue system there."),
+                        keys_only=True)
                 elif refused:
                     new[prefix] = Device(prefix, "ssh", problem=_("Log in to read the partitions."),
                                          login=(host, port, usbnet, link))
@@ -10348,13 +10348,12 @@ class Window(Adw.ApplicationWindow):
 
     @staticmethod
     def bootloader_steps():
-        """For a system that lets in keys only (Plinius): the app cannot log in, so the user starts the
+        """For a system that lets in keys only (PocketArch): the app cannot log in, so the user starts the
         bootloader, where the app starts its rescue system. Shown right on the page, not behind a button: the
         app cannot do this step itself. The phone is connected already, so the steps begin with turning it off."""
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=24)
         box.append(steps_group(_("Start the bootloader"), _(
-            "PocketArch lets the app in only with an SSH key, not with a password. In the bootloader the app starts "
-            "its own rescue system, which backs up the phone and installs PocketArch."), fastboot_steps()[1:]))
+            "In the bootloader the app starts its own rescue system, which backs up the phone and installs PocketArch."), fastboot_steps()[1:]))
         searching = Gtk.Box(halign=Gtk.Align.CENTER, spacing=8)
         searching.append(Adw.Spinner())
         searching.append(Gtk.Label(label=_("Waiting for the bootloader…"), css_classes=["dim-label"]))

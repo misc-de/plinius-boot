@@ -28,6 +28,11 @@
   <url type="homepage">https://github.com/misc-de/pocketarch-installer</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.52" date="2026-12-18">
+      <description>
+        <p>The steps to the bootloader no longer explain SSH keys.</p>
+      </description>
+    </release>
     <release version="0.51" date="2026-12-18">
       <description>
         <p>While the rescue system waits for the installation, a button restores the previous start without installing: the app writes back what the rescue system replaced and sets the boot menu as it was.</p>

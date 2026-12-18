@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pocketarch-installer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 13:24+0100\n"
+"POT-Creation-Date: 2026-12-18 15:03+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -328,8 +328,8 @@ msgstr ""
 
 #: pocketarch-installer:1967
 msgid ""
-"Its system lets in SSH keys only, no password. Start the bootloader on the "
-"phone; the app then starts the rescue system there."
+"Start the bootloader on the phone; the app then starts the rescue system "
+"there."
 msgstr ""
 
 #: pocketarch-installer:1970
@@ -384,7 +384,7 @@ msgstr ""
 msgid "The bootloader was not unlocked: {error}"
 msgstr ""
 
-#: pocketarch-installer:2246 pocketarch-installer:10360
+#: pocketarch-installer:2246 pocketarch-installer:10359
 msgid "Waiting for the bootloader…"
 msgstr ""
 
@@ -1445,7 +1445,7 @@ msgstr ""
 #: pocketarch-installer:8618 pocketarch-installer:8634
 #: pocketarch-installer:8834 pocketarch-installer:8975
 #: pocketarch-installer:9467 pocketarch-installer:9697
-#: pocketarch-installer:10003 pocketarch-installer:10406
+#: pocketarch-installer:10003 pocketarch-installer:10405
 msgid "Cancel"
 msgstr ""
 
@@ -1555,7 +1555,7 @@ msgstr ""
 #: pocketarch-installer:7322 pocketarch-installer:8344
 #: pocketarch-installer:8490 pocketarch-installer:8522
 #: pocketarch-installer:8584 pocketarch-installer:9243
-#: pocketarch-installer:10101 pocketarch-installer:10465
+#: pocketarch-installer:10101 pocketarch-installer:10464
 msgid "Close"
 msgstr ""
 
@@ -3985,67 +3985,66 @@ msgstr ""
 
 #: pocketarch-installer:10356
 msgid ""
-"PocketArch lets the app in only with an SSH key, not with a password. In the "
-"bootloader the app starts its own rescue system, which backs up the phone "
-"and installs PocketArch."
+"In the bootloader the app starts its own rescue system, which backs up the "
+"phone and installs PocketArch."
 msgstr ""
 
-#: pocketarch-installer:10368
+#: pocketarch-installer:10367
 msgid "User name"
 msgstr ""
 
-#: pocketarch-installer:10370
+#: pocketarch-installer:10369
 msgid "Password"
 msgstr ""
 
-#: pocketarch-installer:10379
+#: pocketarch-installer:10378
 msgid "This user name is not valid."
 msgstr ""
 
-#: pocketarch-installer:10392
+#: pocketarch-installer:10391
 msgid "Login failed. Check the user name and password."
 msgstr ""
 
-#: pocketarch-installer:10403
+#: pocketarch-installer:10402
 msgid "Log in to the phone"
 msgstr ""
 
-#: pocketarch-installer:10404
+#: pocketarch-installer:10403
 msgid ""
 "Use the user name and password of the system on the phone. The password is "
 "only kept while this app is running."
 msgstr ""
 
-#: pocketarch-installer:10406
+#: pocketarch-installer:10405
 msgid "Log in"
 msgstr ""
 
-#: pocketarch-installer:10430
+#: pocketarch-installer:10429
 msgid "Storage location for backups"
 msgstr ""
 
-#: pocketarch-installer:10449
+#: pocketarch-installer:10448
 msgid "Inspect image file"
 msgstr ""
 
-#: pocketarch-installer:10461
+#: pocketarch-installer:10460
 #, python-brace-format
 msgid "Content: {kind}"
 msgstr ""
 
-#: pocketarch-installer:10462
+#: pocketarch-installer:10461
 #, python-brace-format
 msgid "File size: {size}"
 msgstr ""
 
-#: pocketarch-installer:10464
+#: pocketarch-installer:10463
 msgid "The file is compressed with zstd."
 msgstr ""
 
-#: pocketarch-installer:10473
+#: pocketarch-installer:10472
 msgid "All tools work."
 msgstr ""
 
-#: pocketarch-installer:10479
+#: pocketarch-installer:10478
 msgid "Back up and flash Volla and FuriLabs phones."
 msgstr ""

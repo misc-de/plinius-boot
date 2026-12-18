@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pocketarch-installer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 13:24+0100\n"
+"POT-Creation-Date: 2026-12-18 15:03+0100\n"
 "PO-Revision-Date: 2026-10-28 11:10+0100\n"
 "Last-Translator: pocketarch-installer\n"
 "Language-Team: none\n"
@@ -342,11 +342,11 @@ msgstr ""
 
 #: pocketarch-installer:1967
 msgid ""
-"Its system lets in SSH keys only, no password. Start the bootloader on the "
-"phone; the app then starts the rescue system there."
+"Start the bootloader on the phone; the app then starts the rescue system "
+"there."
 msgstr ""
-"O seu sistema só aceita chaves SSH, sem palavra-passe. Inicia o bootloader "
-"no telefone; a aplicação arranca lá o sistema de recuperação."
+"Inicia o bootloader no telefone; a aplicação arranca lá o sistema de "
+"recuperação."
 
 #: pocketarch-installer:1970
 msgid "Log in to read the partitions."
@@ -409,7 +409,7 @@ msgstr ""
 msgid "The bootloader was not unlocked: {error}"
 msgstr "O bootloader não foi desbloqueado: {error}"
 
-#: pocketarch-installer:2246 pocketarch-installer:10360
+#: pocketarch-installer:2246 pocketarch-installer:10359
 msgid "Waiting for the bootloader…"
 msgstr "A aguardar o bootloader…"
 
@@ -1590,7 +1590,7 @@ msgstr "Detalhes"
 #: pocketarch-installer:8618 pocketarch-installer:8634
 #: pocketarch-installer:8834 pocketarch-installer:8975
 #: pocketarch-installer:9467 pocketarch-installer:9697
-#: pocketarch-installer:10003 pocketarch-installer:10406
+#: pocketarch-installer:10003 pocketarch-installer:10405
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -1711,7 +1711,7 @@ msgstr "O desbloqueio não foi concluído"
 #: pocketarch-installer:7322 pocketarch-installer:8344
 #: pocketarch-installer:8490 pocketarch-installer:8522
 #: pocketarch-installer:8584 pocketarch-installer:9243
-#: pocketarch-installer:10101 pocketarch-installer:10465
+#: pocketarch-installer:10101 pocketarch-installer:10464
 msgid "Close"
 msgstr "Fechar"
 
@@ -4450,37 +4450,34 @@ msgstr ""
 
 #: pocketarch-installer:10356
 msgid ""
-"PocketArch lets the app in only with an SSH key, not with a password. In the "
-"bootloader the app starts its own rescue system, which backs up the phone "
-"and installs PocketArch."
+"In the bootloader the app starts its own rescue system, which backs up the "
+"phone and installs PocketArch."
 msgstr ""
-"O PocketArch só deixa entrar a aplicação com uma chave SSH, não com uma "
-"palavra-passe. No bootloader a aplicação inicia o seu próprio sistema de "
-"recuperação, que faz a cópia de segurança do telemóvel e instala o "
-"PocketArch."
+"No bootloader a aplicação inicia o seu próprio sistema de recuperação, que "
+"faz a cópia de segurança do telemóvel e instala o PocketArch."
 
-#: pocketarch-installer:10368
+#: pocketarch-installer:10367
 msgid "User name"
 msgstr "Nome de utilizador"
 
-#: pocketarch-installer:10370
+#: pocketarch-installer:10369
 msgid "Password"
 msgstr "Palavra-passe"
 
-#: pocketarch-installer:10379
+#: pocketarch-installer:10378
 msgid "This user name is not valid."
 msgstr "Este nome de utilizador não é válido."
 
-#: pocketarch-installer:10392
+#: pocketarch-installer:10391
 msgid "Login failed. Check the user name and password."
 msgstr ""
 "Falha ao iniciar sessão. Verifique o nome de utilizador e a palavra-passe."
 
-#: pocketarch-installer:10403
+#: pocketarch-installer:10402
 msgid "Log in to the phone"
 msgstr "Iniciar sessão no telemóvel"
 
-#: pocketarch-installer:10404
+#: pocketarch-installer:10403
 msgid ""
 "Use the user name and password of the system on the phone. The password is "
 "only kept while this app is running."
@@ -4488,37 +4485,37 @@ msgstr ""
 "Use o nome de utilizador e a palavra-passe do sistema no telemóvel. A "
 "palavra-passe só é guardada enquanto esta aplicação estiver em execução."
 
-#: pocketarch-installer:10406
+#: pocketarch-installer:10405
 msgid "Log in"
 msgstr "Iniciar sessão"
 
-#: pocketarch-installer:10430
+#: pocketarch-installer:10429
 msgid "Storage location for backups"
 msgstr "Local de armazenamento das cópias de segurança"
 
-#: pocketarch-installer:10449
+#: pocketarch-installer:10448
 msgid "Inspect image file"
 msgstr "Inspecionar ficheiro de imagem"
 
-#: pocketarch-installer:10461
+#: pocketarch-installer:10460
 #, python-brace-format
 msgid "Content: {kind}"
 msgstr "Conteúdo: {kind}"
 
-#: pocketarch-installer:10462
+#: pocketarch-installer:10461
 #, python-brace-format
 msgid "File size: {size}"
 msgstr "Tamanho do ficheiro: {size}"
 
-#: pocketarch-installer:10464
+#: pocketarch-installer:10463
 msgid "The file is compressed with zstd."
 msgstr "O ficheiro está comprimido com zstd."
 
-#: pocketarch-installer:10473
+#: pocketarch-installer:10472
 msgid "All tools work."
 msgstr "Todas as ferramentas funcionam."
 
-#: pocketarch-installer:10479
+#: pocketarch-installer:10478
 msgid "Back up and flash Volla and FuriLabs phones."
 msgstr ""
 "Fazer cópias de segurança e gravar sistemas em telemóveis Volla e FuriLabs."
