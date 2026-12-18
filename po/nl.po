@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pocketarch-installer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 10:12+0100\n"
+"POT-Creation-Date: 2026-12-18 10:24+0100\n"
 "PO-Revision-Date: 2026-10-28 11:10+0100\n"
 "Last-Translator: pocketarch-installer\n"
 "Language-Team: none\n"
@@ -60,7 +60,6 @@ msgstr "Je bestanden, apps en instellingen. Zeer groot en vaak versleuteld."
 #: pocketarch-installer:302 pocketarch-installer:7015 pocketarch-installer:7017
 #: pocketarch-installer:7451 pocketarch-installer:7623
 #: pocketarch-installer:7675 pocketarch-installer:7713
-#: pocketarch-installer:9176
 msgid "Memory card"
 msgstr "Geheugenkaart"
 
@@ -280,7 +279,7 @@ msgstr "Kan de partitielijst niet lezen."
 msgid "The phone was disconnected."
 msgstr "De verbinding met de telefoon is verbroken."
 
-#: pocketarch-installer:1679 pocketarch-installer:9174
+#: pocketarch-installer:1679 pocketarch-installer:9175
 msgid "Bootloader"
 msgstr "Bootloader"
 
@@ -1691,7 +1690,7 @@ msgstr "Ontgrendelen is niet voltooid"
 msgid "Close"
 msgstr "Sluiten"
 
-#: pocketarch-installer:6182 pocketarch-installer:9174
+#: pocketarch-installer:6182 pocketarch-installer:9175
 msgid "Bootloader unlocked"
 msgstr "Bootloader ontgrendeld"
 
@@ -2871,7 +2870,7 @@ msgid "The bootloader is unlocked"
 msgstr "De bootloader is ontgrendeld"
 
 #: pocketarch-installer:7806 pocketarch-installer:8044
-#: pocketarch-installer:9171
+#: pocketarch-installer:9172
 msgid "The bootloader is locked"
 msgstr "De bootloader is vergrendeld"
 
@@ -3891,23 +3890,21 @@ msgstr "De telefoon kan nog niet worden gebruikt"
 msgid "Choose an image file…"
 msgstr "Imagebestand kiezen…"
 
-#: pocketarch-installer:9160
-msgid "Check the memory card"
-msgstr "Geheugenkaart controleren"
-
 #: pocketarch-installer:9161
-msgid ""
-"Only the rescue system can read the memory card, so the phone restarts into "
-"it. Nothing is erased without asking you first."
-msgstr ""
-"Alleen het reddingssysteem kan de geheugenkaart lezen, dus de telefoon start "
-"daarin opnieuw op. Er wordt niets gewist zonder het je eerst te vragen."
+msgid "Continue to the installation"
+msgstr "Naar de installatie"
 
-#: pocketarch-installer:9164 pocketarch-installer:9167
+#: pocketarch-installer:9162
+msgid ""
+"For the installation the phone restarts into the rescue system of this app. "
+"Nothing is erased without asking you first."
+msgstr "Voor de installatie start de telefoon opnieuw op in het reddingssysteem van deze app. Er wordt niets gewist zonder het je eerst te vragen."
+
+#: pocketarch-installer:9165 pocketarch-installer:9168
 msgid "Check the phone"
 msgstr "Telefoon controleren"
 
-#: pocketarch-installer:9165
+#: pocketarch-installer:9166
 msgid ""
 "Click “Check the phone” below. The phone restarts a few times for this; "
 "nothing is erased without asking you first."
@@ -3915,20 +3912,19 @@ msgstr ""
 "Klik hieronder op ‘Telefoon controleren’. De telefoon start hiervoor een "
 "paar keer opnieuw op; er wordt niets gewist zonder het je eerst te vragen."
 
-#: pocketarch-installer:9168
+#: pocketarch-installer:9169
 msgid "Volla Phone Plinius"
 msgstr "Volla Phone Plinius"
 
-#: pocketarch-installer:9168
+#: pocketarch-installer:9169
 msgid "Phone model"
 msgstr "Telefoonmodel"
 
-#: pocketarch-installer:9169 pocketarch-installer:9175
-#: pocketarch-installer:9176
+#: pocketarch-installer:9170 pocketarch-installer:9176
 msgid "Checked after the click below"
 msgstr "Wordt gecontroleerd na de klik hieronder"
 
-#: pocketarch-installer:9172
+#: pocketarch-installer:9173
 msgid ""
 "Unlocking it erases all data on the phone. Copy what you still need first."
 msgstr ""
@@ -4367,7 +4363,9 @@ msgstr "Een telefoon met Plinius"
 #: pocketarch-installer:9900
 msgid ""
 "To back up the phone or to install, start its bootloader as shown below."
-msgstr "Start de bootloader van de telefoon zoals hieronder beschreven om een back-up te maken of te installeren."
+msgstr ""
+"Start de bootloader van de telefoon zoals hieronder beschreven om een back-"
+"up te maken of te installeren."
 
 #: pocketarch-installer:9902
 msgid "A phone in the USB network"
@@ -4409,7 +4407,10 @@ msgid ""
 "Plinius lets the app in only with an SSH key, not with a password. In the "
 "bootloader the app starts its own rescue system, which backs up the phone "
 "and installs Plinius."
-msgstr "Plinius laat de app alleen binnen met een SSH-sleutel, niet met een wachtwoord. In de bootloader start de app haar eigen reddingssysteem, dat een back-up van de telefoon maakt en Plinius installeert."
+msgstr ""
+"Plinius laat de app alleen binnen met een SSH-sleutel, niet met een "
+"wachtwoord. In de bootloader start de app haar eigen reddingssysteem, dat "
+"een back-up van de telefoon maakt en Plinius installeert."
 
 #: pocketarch-installer:9987
 msgid "User name"
@@ -4472,6 +4473,17 @@ msgstr "Alle hulpmiddelen werken."
 #: pocketarch-installer:10098
 msgid "Back up and flash Volla and FuriLabs phones."
 msgstr "Volla- en FuriLabs-telefoons back-uppen en flashen."
+
+#~ msgid "Check the memory card"
+#~ msgstr "Geheugenkaart controleren"
+
+#~ msgid ""
+#~ "Only the rescue system can read the memory card, so the phone restarts "
+#~ "into it. Nothing is erased without asking you first."
+#~ msgstr ""
+#~ "Alleen het reddingssysteem kan de geheugenkaart lezen, dus de telefoon "
+#~ "start daarin opnieuw op. Er wordt niets gewist zonder het je eerst te "
+#~ "vragen."
 
 #~ msgid "Start the bootloader…"
 #~ msgstr "Bootloader starten…"

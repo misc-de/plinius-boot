@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pocketarch-installer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 10:12+0100\n"
+"POT-Creation-Date: 2026-12-18 10:24+0100\n"
 "PO-Revision-Date: 2026-10-28 11:10+0100\n"
 "Last-Translator: pocketarch-installer\n"
 "Language-Team: none\n"
@@ -62,7 +62,6 @@ msgstr ""
 #: pocketarch-installer:302 pocketarch-installer:7015 pocketarch-installer:7017
 #: pocketarch-installer:7451 pocketarch-installer:7623
 #: pocketarch-installer:7675 pocketarch-installer:7713
-#: pocketarch-installer:9176
 msgid "Memory card"
 msgstr "Карта памяти"
 
@@ -281,7 +280,7 @@ msgstr "Не удалось прочитать список разделов."
 msgid "The phone was disconnected."
 msgstr "Телефон отключён."
 
-#: pocketarch-installer:1679 pocketarch-installer:9174
+#: pocketarch-installer:1679 pocketarch-installer:9175
 msgid "Bootloader"
 msgstr "Загрузчик"
 
@@ -1680,7 +1679,7 @@ msgstr "Разблокировка не завершена"
 msgid "Close"
 msgstr "Закрыть"
 
-#: pocketarch-installer:6182 pocketarch-installer:9174
+#: pocketarch-installer:6182 pocketarch-installer:9175
 msgid "Bootloader unlocked"
 msgstr "Загрузчик разблокирован"
 
@@ -2854,7 +2853,7 @@ msgid "The bootloader is unlocked"
 msgstr "Загрузчик разблокирован"
 
 #: pocketarch-installer:7806 pocketarch-installer:8044
-#: pocketarch-installer:9171
+#: pocketarch-installer:9172
 msgid "The bootloader is locked"
 msgstr "Загрузчик заблокирован"
 
@@ -3870,23 +3869,21 @@ msgstr "Телефон пока нельзя использовать"
 msgid "Choose an image file…"
 msgstr "Выбрать файл образа…"
 
-#: pocketarch-installer:9160
-msgid "Check the memory card"
-msgstr "Проверить карту памяти"
-
 #: pocketarch-installer:9161
-msgid ""
-"Only the rescue system can read the memory card, so the phone restarts into "
-"it. Nothing is erased without asking you first."
-msgstr ""
-"Карту памяти может прочитать только аварийная система, поэтому телефон "
-"перезагрузится в неё. Ничего не будет удалено без вашего согласия."
+msgid "Continue to the installation"
+msgstr "Перейти к установке"
 
-#: pocketarch-installer:9164 pocketarch-installer:9167
+#: pocketarch-installer:9162
+msgid ""
+"For the installation the phone restarts into the rescue system of this app. "
+"Nothing is erased without asking you first."
+msgstr "Для установки телефон перезагрузится в аварийную систему этого приложения. Ничего не будет удалено без вашего согласия."
+
+#: pocketarch-installer:9165 pocketarch-installer:9168
 msgid "Check the phone"
 msgstr "Проверить телефон"
 
-#: pocketarch-installer:9165
+#: pocketarch-installer:9166
 msgid ""
 "Click “Check the phone” below. The phone restarts a few times for this; "
 "nothing is erased without asking you first."
@@ -3894,20 +3891,19 @@ msgstr ""
 "Нажмите ниже «Проверить телефон». Телефон несколько раз перезагрузится; "
 "ничего не будет удалено без вашего согласия."
 
-#: pocketarch-installer:9168
+#: pocketarch-installer:9169
 msgid "Volla Phone Plinius"
 msgstr "Volla Phone Plinius"
 
-#: pocketarch-installer:9168
+#: pocketarch-installer:9169
 msgid "Phone model"
 msgstr "Модель телефона"
 
-#: pocketarch-installer:9169 pocketarch-installer:9175
-#: pocketarch-installer:9176
+#: pocketarch-installer:9170 pocketarch-installer:9176
 msgid "Checked after the click below"
 msgstr "Проверяется после нажатия кнопки ниже"
 
-#: pocketarch-installer:9172
+#: pocketarch-installer:9173
 msgid ""
 "Unlocking it erases all data on the phone. Copy what you still need first."
 msgstr ""
@@ -4340,7 +4336,9 @@ msgstr "Телефон с Plinius"
 #: pocketarch-installer:9900
 msgid ""
 "To back up the phone or to install, start its bootloader as shown below."
-msgstr "Чтобы сделать резервную копию телефона или установить систему, запустите его загрузчик, как описано ниже."
+msgstr ""
+"Чтобы сделать резервную копию телефона или установить систему, запустите его "
+"загрузчик, как описано ниже."
 
 #: pocketarch-installer:9902
 msgid "A phone in the USB network"
@@ -4380,7 +4378,10 @@ msgid ""
 "Plinius lets the app in only with an SSH key, not with a password. In the "
 "bootloader the app starts its own rescue system, which backs up the phone "
 "and installs Plinius."
-msgstr "Plinius впускает приложение только по SSH-ключу, а не по паролю. В загрузчике приложение запускает собственную аварийную систему, которая создаёт резервную копию телефона и устанавливает Plinius."
+msgstr ""
+"Plinius впускает приложение только по SSH-ключу, а не по паролю. В "
+"загрузчике приложение запускает собственную аварийную систему, которая "
+"создаёт резервную копию телефона и устанавливает Plinius."
 
 #: pocketarch-installer:9987
 msgid "User name"
@@ -4443,6 +4444,16 @@ msgstr "Все инструменты работают."
 #: pocketarch-installer:10098
 msgid "Back up and flash Volla and FuriLabs phones."
 msgstr "Резервное копирование и прошивка телефонов Volla и FuriLabs."
+
+#~ msgid "Check the memory card"
+#~ msgstr "Проверить карту памяти"
+
+#~ msgid ""
+#~ "Only the rescue system can read the memory card, so the phone restarts "
+#~ "into it. Nothing is erased without asking you first."
+#~ msgstr ""
+#~ "Карту памяти может прочитать только аварийная система, поэтому телефон "
+#~ "перезагрузится в неё. Ничего не будет удалено без вашего согласия."
 
 #~ msgid "Start the bootloader…"
 #~ msgstr "Запустить загрузчик…"

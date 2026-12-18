@@ -28,6 +28,11 @@
   <url type="homepage">https://github.com/misc-de/pocketarch-installer</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.48" date="2026-12-18">
+      <description>
+        <p>Checking the phone no longer lists the memory card, which is read only in the rescue system. Once the phone and its unlocked bootloader are known, the button says Continue to the installation.</p>
+      </description>
+    </release>
     <release version="0.47" date="2026-12-18">
       <description>
         <p>A connected phone with Plinius shows on the start page how to start its bootloader, step by step, and the app waits for it there. Backing up and installing go through the bootloader, because Plinius lets the app in only with an SSH key.</p>

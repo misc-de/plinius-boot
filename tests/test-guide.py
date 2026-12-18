@@ -1725,6 +1725,15 @@ if app.Gdk.Display.get_default() is not None and os.environ.get("GDK_BACKEND") =
     install = app.InstallPage(win, in_volla)
     find(install, app.Adw.ActionRow, "Back to Volla OS or Ubuntu Touch").emit("activated")
     check("the first step of the installation leads there too", isinstance(pages.pop(), app.ReturnPage))
+    shown = texts(install)
+    check("checking a phone not known yet: the model and the bootloader, never the memory card",
+          "Check the phone" in shown and "Memory card" not in shown and not any("memory card" in t for t in shown))
+    unlocked = app.Device("adb:unlocked", "adb", WayBackAccess(), {"serial": "S1", "codename": "ansuz",
+                                                                    "verified_boot": "orange"})
+    shown = texts(app.InstallPage(win, unlocked))
+    check("a Plinius with its bootloader open: on to the installation, the memory card not named",
+          {"Volla Phone Plinius", "Bootloader unlocked", "Continue to the installation"} <= shown
+          and "Check the memory card" not in shown and not any("emory card" in t for t in shown))
     app.return_row(win, phone).emit("activated")
     back = pages.pop()
     check("the way back opens from the installation", isinstance(back, app.ReturnPage))

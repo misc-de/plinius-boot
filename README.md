@@ -28,7 +28,8 @@ before the check.
    which lets in SSH keys only, comes with the steps to its bootloader, where the app starts its rescue
    system). The phones known from earlier that are not connected are under **Earlier phones and backups…** in
    the menu.
-2. **Check:** what is known about the phone so far, then one click. The app goes on by itself while the
+2. **Check:** what is known about the phone so far (model, bootloader; the memory card is read only later),
+   then one click, **Continue to the installation** once both are known. The app goes on by itself while the
    phone restarts: into the bootloader, unlocking it if it is still locked (this erases the phone's data and
    waits for a click on **Unlock and erase…** in the app; the phone then asks once more: Volume down moves
    through its menu, Power selects), into the rescue system, which reads the memory card. If
