@@ -171,9 +171,11 @@ app.remember_boot_menu(menus, "M2", dict(menu_card, last_index=0))
 app.remember_boot_menu(menus, "M3", None)
 app.remember_boot_menu(menus, "M4", dict(card, settings=""))
 app.remember_boot_menu(menus, "M5", card)
-check("kept per phone: no menu without a card or without boot entries, and whether it starts the phone itself",
-      menus["boot_menu"] == {"M1": {"menu": True, "default_own": True}, "M2": {"menu": True, "default_own": False},
-                             "M3": {"menu": False}, "M4": {"menu": False}, "M5": {"menu": True, "default_own": None}})
+check("kept per phone: no menu without a card or without boot entries, whether it starts the phone itself, and which "
+      "entry it starts", menus["boot_menu"] == {
+          "M1": {"menu": True, "default_own": True, "default": "real.conf"},
+          "M2": {"menu": True, "default_own": False, "default": "rom1.conf"},
+          "M3": {"menu": False}, "M4": {"menu": False}, "M5": {"menu": True, "default_own": None}})
 # The card's partitions without a name: in the partition list as card-p<number>, in the group of the card
 listed = app.parse_partitions("P\tcard-p2\t/dev/mmcblk0p2\t1048576\t-\tmmcblk0\tsd\t\n"
                               "P\tabm_settings\t/dev/mmcblk0p1\t4096\t-\tmmcblk0\tsd\t\n"
@@ -1425,24 +1427,90 @@ check("Android needs none of them", app.known_init_boot(cfg, "S1", "b", "android
 
 
 class RescueAccess:
-    def __init__(self):
-        self.vars = {}
+    """The rescue system as expected_original reads it: vendor_boot of slot b is the file vendor (none: empty)."""
+
+    def __init__(self, vendor=b"", links=0):
+        self.vars, self.links, self.ran = {}, links, []
+        self.vendor = tmp / f"vendor_boot-{len(list(tmp.glob('vendor_boot-*')))}"
+        self.vendor.write_bytes(vendor)
+
+    def run_root(self, script, timeout=60):
+        self.ran.append(script)
+        return (self.links, "", "no links") if script == "plinius-partlinks" else (1, "", "unexpected")
+
+    def reader(self, path, size):
+        assert path == "/dev/disk/by-partlabel/vendor_boot_b"
+        return subprocess.Popen(["head", "-c", str(size), str(self.vendor)], stdout=subprocess.PIPE)
 
 
-def rescue_device(serial="S1"):
-    return types.SimpleNamespace(rescue=True, serial=serial, access=RescueAccess(), info={"slot": "b"},
+def rescue_device(serial="S1", vendor=b""):
+    return types.SimpleNamespace(rescue=True, serial=serial, access=RescueAccess(vendor), info={"slot": "b"},
                                  load_parts=lambda: [types.SimpleNamespace(name="vbmeta_b", head=b"vbmeta")])
 
 
+def vendor_head(magic, page=4096, header_size=2128):
+    """The start of a vendor_boot (header version 4) whose ramdisk begins with magic."""
+    head = bytearray(8192)
+    head[:8] = b"VNDRBOOT"
+    struct.pack_into("<II", head, 8, 4, page)
+    struct.pack_into("<I", head, 2096, header_size)
+    start = (header_size + page - 1) // page * page if page else 4096
+    head[start:start + len(magic)] = magic
+    return bytes(head)
+
+
+def init_boot_image(ramdisk, length=16384, version=4, kernel=0):
+    """An init_boot image as UT's: header page, ramdisk, zeros up to length."""
+    head = bytearray(4096)
+    head[:8] = b"ANDROID!"
+    struct.pack_into("<II", head, 8, kernel, len(ramdisk))
+    struct.pack_into("<I", head, 16, 0x1ab)
+    struct.pack_into("<I", head, 40, version)
+    data = bytes(head) + ramdisk
+    return data + bytes(length - len(data))
+
+
+PACKED, LZ4 = vendor_head(app.ZSTD_MAGIC), vendor_head(b"\x02\x21\x4c\x18")
+# init_boot's ramdisk on a Plinius whose PocketArch packed it, as read from the phone
+check("the empty archive of a packed init_boot, byte for byte as pocketarch-crypt writes it", app.EMPTY_CPIO ==
+      b"07070100000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000B00000000"
+      b"TRAILER!!!\0\0\0\0" and len(app.EMPTY_CPIO) == 124)
+check("a packed vendor_boot: its ramdisk is one zstd archive", app.packed_vendor_boot(RescueAccess(PACKED), "_b")
+      and app.packed_vendor_boot(RescueAccess(LZ4), "_b") is False
+      and app.packed_vendor_boot(RescueAccess(vendor_head(app.ZSTD_MAGIC, page=2048, header_size=2112)), "_b"))
+check("no vendor_boot, a short one, one without page size, or no partition names: not known",
+      app.packed_vendor_boot(RescueAccess(b"ANDROID!" + PACKED[8:]), "_b") is None
+      and app.packed_vendor_boot(RescueAccess(PACKED[:2000]), "_b") is None
+      and app.packed_vendor_boot(RescueAccess(vendor_head(app.ZSTD_MAGIC, page=0)), "_b") is None
+      and app.packed_vendor_boot(RescueAccess(PACKED, links=1), "_b") is None)
+linked = RescueAccess(PACKED)
+app.packed_vendor_boot(linked, "_b")
+check("the rescue system names its partitions first", linked.ran == ["plinius-partlinks"])
+check("no init_boot of PocketArch kept: none to build", app.packed_init_boot("P1") is None)
+ut_init = init_boot_image(b"\x02\x21\x4c\x18 UT's ramdisk and the hook " * 50)
+stamp = time.time() - 1000
+for source, data in (("installed-system", ut_init), ("volla-16.0-ota.zip", init_boot_image(b"Volla OS " * 9)),
+                     ("running-system", init_boot_image(b"rescue " + app.RESCUE_MARK)),
+                     ("running-system", init_boot_image(b"x", kernel=1)), ("running-system", init_boot_image(b"x", version=2)),
+                     ("running-system", init_boot_image(b"x")[:6000])):
+    app.keep_candidate("P1", "init_boot", source, data)
+    stamp += 10
+    os.utime(app.candidates("P1", "init_boot")[0][1], (stamp, stamp))
+packed_init = app.packed_init_boot("P1")
+check("the packed init_boot: the header of PocketArch's own, the empty archive, zeros up to its length",
+      len(packed_init) == len(ut_init) and packed_init[:12] == ut_init[:12] and packed_init[16:4096] == ut_init[16:4096]
+      and struct.unpack_from("<I", packed_init, 12)[0] == 124 and packed_init[4096:4220] == app.EMPTY_CPIO
+      and not any(packed_init[4220:]))
 real_read, real_avb, real_save = app.read_phone_system, app.avb_hashes, app.save_config
 app.avb_hashes = lambda head: {"init_boot": [8, "sha256", "", "volla"]}
 app.save_config = lambda config: None
 
 
-def expected_for(kind, config):
+def expected_for(kind, config, vendor=b"", serial="S1", digest=True):
     app.read_phone_system = lambda device, config=None, android=(): {"kind": kind, "name": "Arch Linux ARM"}
-    config = dict(config, rescue_in={"S1": {"partition": "init_boot_b"}})
-    return app.expected_original(rescue_device(), config, config["rescue_in"]["S1"])[1][3]
+    config = dict(config, rescue_in={serial: {"partition": "init_boot_b"}})
+    expected = app.expected_original(rescue_device(serial, vendor), config, config["rescue_in"][serial])[1]
+    return expected[3] if digest else expected
 
 
 check("Volla OS inside: the init_boot its vbmeta names", expected_for("android", {}) == "volla")
@@ -1453,6 +1521,15 @@ try:
     check("another Linux the app never saw: the rescue system stays", False)
 except app.Failed as e:
     check("another Linux the app never saw: the rescue system stays", "never saw" in str(e))
+packed_descriptor = [8192, "sha256", "", hashlib.sha256(packed_init[:8192]).hexdigest()]
+cfg_p1 = {"init_boot_seen": {"P1": seen}, "phone_system": {"P1": installed}}
+check("PocketArch packed its ramdisk: the init_boot that belongs to it, not the one the app installed",
+      expected_for("plinius", cfg_p1, PACKED, "P1", False) == packed_descriptor
+      and expected_for("unknown", {}, PACKED, "P1", False) == packed_descriptor
+      and app.find_original("P1", "init_boot", packed_descriptor)[0] == packed_init)
+check("the earlier layout, or Volla OS inside: as before", expected_for("plinius", cfg_p1, LZ4, "P1") == "seen"
+      and expected_for("android", cfg_p1, PACKED, "P1") == "volla")
+check("a packed vendor_boot but no init_boot of PocketArch kept: as before", expected_for("plinius", cfg, PACKED) == "seen")
 app.read_phone_system, app.avb_hashes = real_read, real_avb
 
 
@@ -1537,6 +1614,117 @@ for start in (True, False):
     else:
         check("the original goes back, the phone waits in the bootloader", waiting.flashed == ["init_boot_b"]
               and not waiting.rebooted and "Starting the phone…" not in said)
+
+
+# Leaving from the rescue system: the boot menu first, while the card can be written, then the bootloader
+class LeavingRescue:
+    def __init__(self):
+        self.rebooted = []
+
+    def reboot(self, target=""):
+        self.rebooted.append(target)
+
+
+real_fastboot, real_fastboot_access, real_restore_menu = app.fastboot_devices, app.FastbootAccess, app.restore_boot_menu
+app.fastboot_devices = lambda: ["S9"]
+for failing in (False, True):
+    waiting, said, order = WaitingBootloader(), [], []
+    app.FastbootAccess = lambda serial: order.append("bootloader") or waiting
+
+    def menu(device, config, pending, step, failing=failing):
+        order.append("menu")
+        if failing:
+            raise app.Failed("the card is gone")
+
+    app.restore_boot_menu = menu
+    kept = {"rescue_in": {"S9": {"partition": "init_boot_b",
+                                 "expected": [len(own_init), "sha256", "", hashlib.sha256(own_init).hexdigest()]}}}
+    leaving = types.SimpleNamespace(serial="S9", mode="ssh", rescue=True, access=LeavingRescue())
+    app.write_original(leaving, kept, (own_init, "x"), said.append)
+    if failing:
+        check("a card that cannot be written keeps its menu; the original goes back all the same",
+              "The boot menu stays as it is: the card is gone" in said and waiting.flashed == ["init_boot_b"])
+    else:
+        check("from the rescue system: the boot menu as it was, then the bootloader and the original",
+              order == ["menu", "bootloader"] and leaving.access.rebooted == ["bootloader"]
+              and waiting.flashed == ["init_boot_b"] and waiting.rebooted == [""])
+app.fastboot_devices, app.FastbootAccess, app.restore_boot_menu = real_fastboot, real_fastboot_access, real_restore_menu
+
+
+# The boot menu as it was before the rescue system went in
+class MenuAccess:
+    def __init__(self, card):
+        self.menu, self.written = card, []
+
+    def card(self):
+        return self.menu
+
+
+real_order, real_set_index = app.entry_order, app.set_last_index
+app.set_last_index = lambda access, settings, name: access.written.append((settings, name))
+rescue_entry = {"file": "rescue.conf", "title": "Arch Linux Rescuesystem", "own_system": False, "system": None,
+                "data": None, "raw": [], "options": "root=/dev/ram"}
+menu_order = ["real.conf", "rom0.conf", "rom1.conf", "rescue.conf"]
+app.entry_order = lambda access, settings: menu_order
+
+
+plinius_card = app.parse_card((here / "card-plinius.txt").read_text())
+
+
+def restored(before, index=3, card_change=None, **device):
+    menu = dict(plinius_card, entries=plinius_card["entries"] + [rescue_entry], last_index=index, settings="mmcblk0p1")
+    menu.update(card_change or {})
+    phone = types.SimpleNamespace(**({"rescue": True, "can_write": True, "serial": "R1", "access": MenuAccess(menu)}
+                                     | device))
+    config, said = {}, []
+    result = app.restore_boot_menu(phone, config, {"partition": "init_boot_b", "menu_before": before}, said.append)
+    return result, phone.access.written, config.get("boot_menu", {}).get("R1"), said
+
+
+result, written_menu, remembered, said = restored({"menu": True, "default_own": False, "default": "rom1.conf"})
+check("the menu started a system on the card: that one again, and the app knows it",
+      result == "rom1.conf" and written_menu == [("mmcblk0p1", "rom1.conf")]
+      and remembered == {"menu": True, "default_own": False, "default": "rom1.conf"}
+      and said == ["Setting the boot menu as it was…"])
+check("it started the rescue system's own entry, an entry that is gone, or nothing known: the phone's own storage",
+      all(restored(before)[:2] == ("real.conf", [("mmcblk0p1", "real.conf")]) for before in (
+          {"menu": True, "default_own": False, "default": "rescue.conf"},
+          {"menu": True, "default_own": False, "default": "gone.conf"}, {}, None)))
+result, written_menu, remembered, said = restored({"menu": True, "default_own": True, "default": "real.conf"}, index=0)
+check("the menu starts that entry already: nothing written", result == "real.conf" and not written_menu and not said
+      and remembered == {"menu": True, "default_own": True, "default": "real.conf"})
+check("a strange last_index is set anew", restored({}, index=9)[1] == [("mmcblk0p1", "real.conf")]
+      and restored({}, index=None)[1] == [("mmcblk0p1", "real.conf")])
+check("not known what it started before, and it starts a system now: that stays",
+      restored({}, index=2)[:2] == ("rom1.conf", [])
+      and restored({"menu": True, "default_own": False, "default": "rescue.conf"}, index=1)[:2] == ("rom0.conf", []))
+check("outside the rescue system, without root, without a menu or without an entry for the phone: nothing",
+      restored({}, rescue=False)[:2] == (None, []) and restored({}, can_write=False)[:2] == (None, [])
+      and restored({}, card_change={"settings": ""})[:2] == (None, [])
+      and restored({}, card_change={"entries": [rescue_entry]})[:2] == (None, []))
+app.entry_order, app.set_last_index = real_order, real_set_index
+
+# Writing the rescue system remembers what the menu started; a menu the app sets meanwhile takes its place
+class FlashAccess(WaitingBootloader):
+    pass
+
+
+real_ramdisk = app.rescue_ramdisk_data
+app.rescue_ramdisk_data = lambda serial="", accent="": b"the rescue system " + app.RESCUE_MARK
+flashing = types.SimpleNamespace(access=FlashAccess(), serial="P1", info={},
+                                 profile=types.SimpleNamespace(rescue_partition="init_boot", ota_index=""))
+menu_cfg = {"boot_menu": {"P1": {"menu": True, "default_own": False, "default": "rom1.conf"}}}
+app.flash_rescue(flashing, menu_cfg, lambda text: None)
+check("writing the rescue system keeps what the boot menu started", flashing.access.flashed == ["init_boot_b"]
+      and menu_cfg["rescue_in"]["P1"] == {"partition": "init_boot_b", "menu_before": {
+          "menu": True, "default_own": False, "default": "rom1.conf"}})
+app.boot_default_changed(menu_cfg, "P1", False, "plinius.conf")
+check("the app sets the menu while the rescue system is in: that is what leaving it keeps",
+      menu_cfg["rescue_in"]["P1"]["menu_before"] == menu_cfg["boot_menu"]["P1"]
+      == {"menu": True, "default_own": False, "default": "plinius.conf"})
+app.boot_default_changed(menu_cfg, "", True)
+check("without a serial number nothing is kept", menu_cfg["boot_menu"]["P1"]["default"] == "plinius.conf")
+app.rescue_ramdisk_data = real_ramdisk
 app.save_config = real_save
 
 # Starting the phone at the end of the guided installation: from the bootloader, or from the rescue system
@@ -2033,6 +2221,44 @@ if app.Gdk.Display.get_default() is not None and os.environ.get("GDK_BACKEND") =
     check("Done restarts the phone, then the start page shows",
           restarted == [fresh] and mains == ["main"] and not button.get_sensitive()
           and button.get_label() == "The phone is restarting")
+    # Not installing after all: the rescue system waits in init_boot, a button restores the previous start
+    install.finished, mains[:], alerts[:] = False, [], []
+    install.render()
+    restore = find(install, app.Adw.ButtonRow, "Restore the previous start…")
+    check("the rescue system in the phone: a way back to the previous start, without installing",
+          "Start as before" in groups() and restore.get_sensitive())
+    asked = []
+    app.alert = lambda *a, **k: asked.append(a)
+    restore.emit("activated")
+    check("it asks first", asked and asked[0][1] == "Restore the previous start?")
+    real_leave, left = app.leave_rescue, []
+    for outcome, title in ((True, "The phone starts as before"), (False, "The rescue system is still there"),
+                           (app.Failed("The phone did not appear in the bootloader."),
+                            "The previous start was not restored")):
+        def leave(job, device, config, start=True, outcome=outcome):
+            left.append((device, start))
+            if isinstance(outcome, Exception):
+                raise outcome
+            return outcome
+
+        app.leave_rescue = leave
+        asked[0][4]("restore")
+        end = pages.pop()
+        check(f"restoring: {title}", isinstance(end, app.OperationPage) and title in texts(end)
+              and left[-1] == (fresh, True) and not install.restoring and not scanner.busy)
+    done = [w for w in widgets(end) if isinstance(w, app.Gtk.Button) and w.get_label() == "Back"]
+    check("after a failure the way back leads to the page again", len(done) == 1)
+    asked[0][4]("cancel")
+    check("Cancel does nothing", len(left) == 3)
+    ui_config["rescue_in"], kept_rescue = {}, ui_config["rescue_in"]
+    install.render()
+    check("without the rescue system in the phone: no such button", "Start as before" not in groups())
+    ui_config["rescue_in"] = kept_rescue
+    app.leave_rescue, app.alert = real_leave, lambda *a, **k: alerts.append(a[2])
+    install.restoring = True
+    install.render()
+    check("while it is restored the page says so", any("Restoring the previous start" in t for t in texts(install)))
+    install.restoring = False
     win.nav.pop_to_tag = real_pop
     app.restart_phone, app.alert = real_restart, real_alert
     app.in_thread = real_thread

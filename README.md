@@ -100,16 +100,30 @@ describing Volla OS whatever was installed later, so its checksum only counts fo
 the app takes the `init_boot` it saw itself: read from the running system before it restarted that into the
 bootloader (`remember_init_boot`, kept with `running-system` in its name), or the one it wrote when it put
 PocketArch inside the phone, whichever is newer. Kernel updates change `boot`, so that is no sign of whose
-system it is. If the app never saw the `init_boot` of the system inside, the rescue system stays, and the
-right one is written back from a file under Advanced.
+system it is. PocketArch packs its ramdisk at its first start: all of it as one zstd archive in `vendor_boot`,
+and in `init_boot`, behind the header of UT's `init_boot`, an empty cpio archive. So the `init_boot` the app
+installed is no longer the one inside the phone. The rescue system leaves `vendor_boot` alone; when its ramdisk
+begins with a zstd archive, the original is that header with the empty archive (`packed_expected`), built from
+the `init_boot` the app kept of PocketArch. If the app never saw the `init_boot` of the system inside, the
+rescue system stays, and the right one is written back from a file under Advanced.
+
+**Restore the previous start:** while the rescue system sits in `init_boot`, the installation page has a button
+that leaves it without installing (`restore_start`): it writes the original back as above, and, in the rescue
+system, sets the boot menu as it was. Writing the rescue system keeps what the menu started by itself until then
+(`rescue_in` → `menu_before`, from `boot_menu`); an installation that sets the menu meanwhile takes its place.
+Leaving sets that entry again if it is a system. If that is not known (or it is gone, or it started a rescue
+system itself), the entry the menu starts now stays if it is a system; otherwise it becomes the entry for the
+phone's own storage, whose original goes back (`restore_boot_menu`). Every way
+out of the rescue system through `write_original` does this, and writes nothing when the menu already starts that
+entry.
 
 The rescue system goes into the phone's own `init_boot`, so with a card in the phone only the boot menu's entry
 for the phone's own storage starts it. No fastboot command of the bootloader chooses an entry, and the card
 cannot be written from the bootloader, so the app cannot choose for the user. What it can do: every time it
 reads the card in the rescue system it also reads `db/last_index` and the order of the entries
-(`card_default_entry`) and keeps per phone whether there is a boot menu and whether it starts the phone's own
-storage by itself (`remember_boot_menu`, config `boot_menu`; kept up to date when an installation sets
-`db/last_index`). On the way into the rescue system the page then says nothing about a menu when there is none,
+(`card_default_entry`) and keeps per phone whether there is a boot menu, whether it starts the phone's own
+storage by itself and which entry it starts (`remember_boot_menu`, config `boot_menu`; kept up to date when an
+installation sets `db/last_index`). On the way into the rescue system the page then says nothing about a menu when there is none,
 that the phone starts the rescue system by itself when the menu does, and otherwise the one entry to choose
 (`boot_menu_text`); while it does not know yet whether a menu comes, it names the entry only for the case that
 the menu shows.

@@ -197,7 +197,7 @@ if zstd is None:
 APP_ID = "eu.pocketarch.Installer"
 # A proper name, not translated
 APP_NAME = "PocketArch Installer"
-VERSION = "0.50"
+VERSION = "0.51"
 HERE = os.path.dirname(os.path.realpath(__file__))
 # Data lies next to the bin folder: /usr/share for the package, ~/.local/share after install.sh,
 # /app/share in the Flatpak
@@ -2580,8 +2580,10 @@ def flash_rescue(device, config, step):
     out = os.path.join(cache_dir(), "rescue-init_boot.img")
     with open(out, "wb") as f:
         f.write(image)
-    # Remembered before writing: from now on the phone only starts the rescue system
-    config.setdefault("rescue_in", {})[serial] = {"partition": partition}
+    # Remembered before writing: from now on the phone only starts the rescue system. With it what the boot menu
+    # started by itself until now, as the app last read the card: leaving the rescue system sets that again
+    config.setdefault("rescue_in", {})[serial] = {"partition": partition,
+                                                  "menu_before": dict(config.get("boot_menu", {}).get(serial) or {})}
     save_config(config)
     step(_("Writing the rescue system to {name}…").format(name=partition))
     proc = access.flash(partition, out)
@@ -2592,8 +2594,9 @@ def flash_rescue(device, config, step):
 
 
 def write_original(device, config, original, step, start=True):
-    """Leave the rescue system: restart into the bootloader if needed, write the original back to the
-    rescue partition and start the phone's own system. original: (data, source) from find_original.
+    """Leave the rescue system: set the boot menu as it was (from the rescue system, see restore_boot_menu),
+    restart into the bootloader if needed, write the original back to the rescue partition and start the
+    phone's own system. original: (data, source) from find_original.
     start=False: the phone waits in the bootloader until restart_phone."""
     serial = device.serial
     pending = pending_rescue(config, serial)
@@ -2609,6 +2612,12 @@ def write_original(device, config, original, step, start=True):
     if device.mode == "fastboot":
         access = device.access
     else:
+        # The card can be written only here, in the rescue system. A card that fails here keeps its menu; the
+        # original still goes back, without it the phone starts nothing else
+        try:
+            restore_boot_menu(device, config, pending, step)
+        except Failed as e:
+            step(_("The boot menu stays as it is: {error}").format(error=e))
         step(_("Restarting into the bootloader…"))
         device.access.reboot("bootloader")
         deadline = time.monotonic() + 120
@@ -4489,7 +4498,7 @@ def run_install_phone(job, device, config, image, system_size, restart=True, pin
     if own_entry:
         job.report(done, total, _("Choosing PocketArch in the boot menu"))
         set_last_index(access, card["settings"], own_entry["file"])
-        boot_default_changed(config, serial, True)
+        boot_default_changed(config, serial, True, own_entry["file"])
     # From here on the slot changes. Without init_boot the phone still starts the rescue system.
     for name in ("boot", "vendor_boot", "init_boot"):
         done, _sha = send_phone_file(job, access, io.BytesIO(boot[name]).read, phone_partition(name + suffix),
@@ -6156,6 +6165,67 @@ class OperationPage(Adw.NavigationPage):
         return made
 
 
+# PocketArch packs its whole ramdisk (pocketarch-crypt's halium-rebuild in the Volla project): one zstd archive in
+# vendor_boot, and in init_boot, behind the header of UT's init_boot, an empty cpio archive. The app installs the
+# earlier layout, the system packs it at its first start, so the init_boot the app wrote is no longer the one
+# inside the phone. From the rescue system, vendor_boot (which the rescue system leaves alone) shows the layout.
+ZSTD_MAGIC = b"\x28\xb5\x2f\xfd"
+EMPTY_CPIO = b"070701" + b"".join(b"%08X" % v for v in (0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 11, 0)) + b"TRAILER!!!" + bytes(4)
+# What the descriptor of a packed init_boot covers: the header page and the page of the empty archive
+PACKED_INIT_BOOT = 8192
+
+
+def packed_vendor_boot(access, suffix):
+    """Whether vendor_boot of this slot holds the packed ramdisk of PocketArch (its ramdisk begins with a zstd
+    archive); None if it cannot be read as a vendor_boot."""
+    try:
+        # The rescue system names its partitions only after this
+        run_checked(access, "plinius-partlinks", 120, _("Reading the partition table"))
+        proc = access.reader(phone_partition("vendor_boot" + suffix), 8192)
+        head = proc.stdout.read(8193)
+        proc.wait()
+    except (Failed, OSError):
+        return None
+    if len(head) < 2100 or head[:8] != b"VNDRBOOT":
+        return None
+    # Header version 3 and 4: page size at 12, header size at 2096; the ramdisk starts on the next page
+    page, header_size = struct.unpack_from("<I", head, 12)[0], struct.unpack_from("<I", head, 2096)[0]
+    if not page:
+        return None
+    start = (header_size + page - 1) // page * page
+    return head[start:start + 4] == ZSTD_MAGIC
+
+
+def packed_init_boot(serial):
+    """The init_boot that belongs to a packed vendor_boot (see packed_vendor_boot): the header of an init_boot
+    PocketArch brought or ran with, as the app kept it, with the empty archive as its ramdisk and zeros up to that
+    image's length, as halium-rebuild writes it. None if the app never kept one."""
+    for source, path in candidates(serial, "init_boot"):
+        if source not in ("installed-system", "running-system"):
+            continue
+        data = read_candidate(path)
+        if len(data) < PACKED_INIT_BOOT or data[:8] != b"ANDROID!" or struct.unpack_from("<I", data, 40)[0] < 3 \
+                or struct.unpack_from("<I", data, 8)[0] != 0 or any(mark in data for mark in RESCUE_MARKS):
+            continue
+        header = bytearray(data[:4096])
+        struct.pack_into("<I", header, 12, len(EMPTY_CPIO))
+        return bytes(header) + EMPTY_CPIO + bytes(len(data) - 4096 - len(EMPTY_CPIO))
+    return None
+
+
+def packed_expected(device, name, suffix):
+    """Hash descriptor of the init_boot of PocketArch with its packed ramdisk inside the phone, the image kept
+    among the candidates (see find_original); None if vendor_boot holds no packed ramdisk or the app knows no
+    header for it."""
+    if name != "init_boot" or not packed_vendor_boot(device.access, suffix):
+        return None
+    data = packed_init_boot(device.serial)
+    if data is None:
+        return None
+    keep_candidate(device.serial, name, "pocketarch-packed", data)
+    return [PACKED_INIT_BOOT, "sha256", "", hashlib.sha256(data[:PACKED_INIT_BOOT]).hexdigest()]
+
+
 def expected_original(device, config, pending):
     """Hash descriptor of the original of the partition the rescue system occupies (see avb_hashes):
     read from the phone's vbmeta in the rescue system and remembered, so that it can also be checked
@@ -6165,8 +6235,11 @@ def expected_original(device, config, pending):
         suffix = pending["partition"][len(name):]
         inside = read_phone_system(device, config)
         # vbmeta describes Volla OS whatever was installed later: its checksum only fits Android. Anything
-        # else needs its own init_boot as this app saw it; Volla OS's would stop it from starting
-        expected = known_init_boot(config, device.serial, suffix[1:], inside["kind"])
+        # else needs its own init_boot as this app saw it; Volla OS's would stop it from starting. PocketArch
+        # rebuilds its init_boot after the app installed it; with its packed ramdisk the phone's vendor_boot
+        # tells which one belongs to it
+        expected = packed_expected(device, name, suffix) if inside["kind"] != "android" else None
+        expected = expected or known_init_boot(config, device.serial, suffix[1:], inside["kind"])
         if not expected and inside["kind"] in ("android", "unknown"):
             vbmeta = "vbmeta" + suffix
             head = next((p.head for p in device.load_parts() if p.name == vbmeta), b"")
@@ -7362,7 +7435,8 @@ def card_default_entry(card):
 def remember_boot_menu(config, serial, card):
     """What the boot menu of this phone does, kept for the next restart into the rescue system, when the card
     cannot be read: whether there is a card with a menu at all, and whether the menu starts the phone's own
-    storage by itself, where the rescue system goes."""
+    storage by itself, where the rescue system goes, and which entry that is ("default", its file), so that
+    leaving the rescue system can set it again (see restore_boot_menu)."""
     if config is None or not serial:
         return
     if not card or not card.get("settings"):
@@ -7371,21 +7445,65 @@ def remember_boot_menu(config, serial, card):
     else:
         default = card_default_entry(card)
         info = {"menu": True, "default_own": default["own_system"] if default else None}
+        if default:
+            info["default"] = default["file"]
     menus = config.setdefault("boot_menu", {})
     if menus.get(serial) != info:
         menus[serial] = info
         save_config(config)
 
 
-def boot_default_changed(config, serial, own):
+def boot_default_changed(config, serial, own, file=None):
     """The app wrote the boot menu and made it start an entry by itself: own is whether that is the phone's own
-    storage. The card has a menu now, also one set up anew."""
+    storage, file the entry. The card has a menu now, also one set up anew. While the rescue system sits in the
+    phone, this is also what leaving it sets again (see restore_boot_menu)."""
     if not serial:
         return
+    info = {"menu": True, "default_own": own} | ({"default": file} if file else {})
     menus = config.setdefault("boot_menu", {})
-    if menus.get(serial) != {"menu": True, "default_own": own}:
-        menus[serial] = {"menu": True, "default_own": own}
+    pending = pending_rescue(config, serial)
+    if menus.get(serial) != info or pending and pending.get("menu_before") != info:
+        menus[serial] = info
+        if pending:
+            pending["menu_before"] = dict(info)
         save_config(config)
+
+
+def restore_boot_menu(device, config, pending, step):
+    """Leaving the rescue system: the boot menu starts by itself what it started before the rescue system went in
+    (see flash_rescue), if that is a system. Not known (or no system): what it starts now, if that is a system;
+    otherwise, as when that is an entry that starts a rescue system itself, the entry for the phone's own storage,
+    whose original goes back now. Only in the rescue system, which can write the card, and only if the entry is not
+    the one the menu starts already. Returns the entry's file, or None without a boot menu."""
+    if not getattr(device, "rescue", False) or not device.can_write:
+        return None
+    card = device.access.card()
+    if not card or not card.get("settings"):
+        return None
+    entries = {e["file"]: e for e in card["entries"]}
+    order = entry_order(device.access, card["settings"])
+    index = card.get("last_index")
+    now = order[index] if index is not None and 0 <= index < len(order) else None
+
+    def system(entry):
+        return bool(entry and (entry["own_system"] or entry["system"] or entry["data"]))
+
+    entry = entries.get((pending.get("menu_before") or {}).get("default"))
+    if not system(entry):
+        entry = entries.get(now)
+    if not system(entry):
+        entry = card_own_entry(card)
+    if not entry:
+        return None
+    if now != entry["file"]:
+        step(_("Setting the boot menu as it was…"))
+        set_last_index(device.access, card["settings"], entry["file"])
+    info = {"menu": True, "default_own": entry["own_system"], "default": entry["file"]}
+    menus = config.setdefault("boot_menu", {})
+    if menus.get(device.serial) != info:
+        menus[device.serial] = info
+        save_config(config)
+    return entry["file"]
 
 
 def boot_menu_text(device, config, system=None):
@@ -9231,6 +9349,8 @@ class InstallPage(FollowingPage):
         self.target, self.pin, self.pin_again, self.pin_hash = None, "", "", None
         self.language = default_language()
         self.started, self.working, self.finished = False, False, False
+        # The previous start is being restored (see restore_start)
+        self.restoring = False
         # Automatic steps already done, and the one running now with its last message
         self.done, self.status, self.error = set(), "", ""
         self.choice, self.editing = None, False
@@ -9281,6 +9401,11 @@ class InstallPage(FollowingPage):
             group.add(spinner_row(_("Installing… The progress is on the page in front.")))
             prefs.add(group)
             return
+        if self.restoring:
+            group = Adw.PreferencesGroup()
+            group.add(spinner_row(_("Restoring the previous start… The progress is on the page in front.")))
+            prefs.add(group)
+            return
         if self.waiting or self.starting and not d.rescue:
             self.add_waiting(prefs)
             return
@@ -9320,6 +9445,74 @@ class InstallPage(FollowingPage):
                 self.meanwhile.add(button_row(_("Choose an image file…"), "document-open-symbolic",
                                               self.source.choose_file))
             prefs.add(self.meanwhile)
+        if d.rescue:
+            self.add_restore(prefs)
+
+    def add_restore(self, prefs):
+        """While the rescue system waits for the installation: the way back to how the phone started before,
+        without installing (see restore_start)."""
+        d = self.device
+        if not pending_rescue(self.win.config, d.serial):
+            return
+        group = Adw.PreferencesGroup(title=_("Start as before"), description=_(
+            "Until PocketArch is installed, the phone starts only the rescue system. To leave without installing, "
+            "the app writes back what the rescue system replaced and sets the boot menu as it was."))
+        group.add(button_row(_("Restore the previous start…"), "edit-undo-symbolic", self.confirm_restore,
+                             sensitive=d.can_write))
+        prefs.add(group)
+
+    def confirm_restore(self):
+        alert(self.win, _("Restore the previous start?"), _(
+            "PocketArch is not installed. The phone restarts and starts what it started before the rescue system."),
+              [("cancel", _("Cancel")), ("restore", _("Restore the previous start"))],
+              lambda rid: rid == "restore" and self.restore_start(), Adw.ResponseAppearance.SUGGESTED)
+
+    def restore_start(self):
+        """Leaves the rescue system on an OperationPage: the boot menu as it was, the original back, and the phone
+        starts (see leave_rescue)."""
+        d, win = self.device, self.win
+        page = OperationPage(_("Restoring the previous start"), "edit-undo-symbolic")
+        job = Job(page)
+        win.nav.push(page)
+        # The phone changes from the rescue system to the bootloader and on: probe neither meanwhile
+        keys = {d.key, "fastboot:" + d.serial}
+        win.scanner.busy.update(keys)
+        self.restoring = True
+        self.render()
+
+        def body():
+            try:
+                job.plan(leave_steps(d, win.config))
+                return "ok" if leave_rescue(job, d, win.config) else "original"
+            except Cancelled:
+                return "cancelled"
+
+        def back():
+            d.layout = None
+            win.nav.pop_to_page(self)
+            self.render()
+
+        def done(result, error):
+            win.scanner.busy.difference_update(keys)
+            self.restoring = False
+            if result == "ok":
+                page.finish(True, _("The phone starts as before"), _(
+                    "The rescue system is gone. You can disconnect the phone."),
+                            [(_("Done"), lambda: win.nav.pop_to_tag("main"), "suggested-action")])
+            elif result == "original":
+                page.finish(False, _("The rescue system is still there"), _(
+                    "The original it replaced was not found. Choose it on the next page, as a file."),
+                            [(_("Continue"), lambda: (back(), win.push(RescuePage(win, d))), "suggested-action")])
+            elif result == "cancelled":
+                page.finish(False, _("Cancelled"), _("The phone still holds the rescue system."), [(_("Back"), back, None)])
+            else:
+                page.finish(False, _("The previous start was not restored"), _(
+                    "{error}\n\nThe phone still holds the rescue system, so you can try again.").format(error=error),
+                            [(_("Back"), back, None)])
+            win.scanner.rescan()
+            return False
+
+        in_thread(body, done)
 
     # Step 2: check
 
@@ -9795,10 +9988,10 @@ class InstallPage(FollowingPage):
         d, choice, image = self.device, self.choice, self.source.image
 
         def work(job):
-            run_install_card(job, d, card, choice, image, None, self.pin_hash, self.language,
-                             then=leave_steps(d, self.win.config, start=False))
+            name = run_install_card(job, d, card, choice, image, None, self.pin_hash, self.language,
+                                    then=leave_steps(d, self.win.config, start=False))
             # The boot menu starts the new system on the card by itself now (see run_install_card)
-            boot_default_changed(self.win.config, d.serial, False)
+            boot_default_changed(self.win.config, d.serial, False, name)
             return leave_rescue(job, d, self.win.config, start=False)
 
         if choice["kind"] in ("free", "add"):
