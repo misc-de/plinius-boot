@@ -1727,7 +1727,29 @@ if app.Gdk.Display.get_default() is not None and os.environ.get("GDK_BACKEND") =
     check("the first step of the installation leads there too", isinstance(pages.pop(), app.ReturnPage))
     app.return_row(win, phone).emit("activated")
     back = pages.pop()
-    check("the way back opens from the start page and the installation", isinstance(back, app.ReturnPage))
+    check("the way back opens from the installation", isinstance(back, app.ReturnPage))
+    # The start page asks for the phone and nothing else: no image, no earlier phones, no way back
+    start = types.SimpleNamespace(scanner=types.SimpleNamespace(visible=lambda: [], usb_blocked=False),
+                                  check_tools_now=lambda: None)
+    start.waiting_box = lambda: app.Window.waiting_box(start)
+    start_box = app.Window.build_devices(start)
+    app.Window.update_phone_list(start)
+    shown = texts(start_box)
+    check("the start page without a phone: how to connect it, and that the app waits",
+          {"Connect the phone", "Is USB debugging on?", "Waiting for the phone…"} <= shown
+          and "Earlier phones and backups" not in shown and "Back to Volla OS or Ubuntu Touch" not in shown
+          and not any("to download" in t for t in shown))
+    # Earlier phones: from the menu, without the connected one
+    win.known_phones = lambda: [("K2", "Volla Phone Plinius"), ("S1", "Volla Phone Plinius")]
+    earlier = app.EarlierPage(win)
+    shown = texts(earlier)
+    check("earlier phones: the ones not connected, with their serial number",
+          "Not connected · K2" in shown and not any("S1" in t for t in shown))
+    earlier.on_devices([])
+    check("a phone that goes away joins them", any("S1" in t for t in texts(earlier)))
+    win.known_phones = lambda: []
+    earlier.on_devices([phone])
+    check("no earlier phones: says so", "No earlier phones" in texts(earlier))
     shown = texts(back)
     check("a phone this app put Plinius in: inside the phone is chosen, with the phone to continue",
           "Continue with Volla Phone Plinius" in shown and "Volla OS from its backup" in shown

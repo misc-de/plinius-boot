@@ -197,7 +197,7 @@ if zstd is None:
 APP_ID = "eu.pocketarch.Installer"
 # A proper name, not translated
 APP_NAME = "PocketArch Installer"
-VERSION = "0.44"
+VERSION = "0.45"
 HERE = os.path.dirname(os.path.realpath(__file__))
 # Data lies next to the bin folder: /usr/share for the package, ~/.local/share after install.sh,
 # /app/share in the Flatpak
@@ -8447,6 +8447,43 @@ def return_row(win, device=None):
     return r
 
 
+class EarlierPage(Adw.NavigationPage):
+    """The phones known from their backups or an earlier connection that are not connected now, for their
+    backups (see PhonePage). From the menu of the start page."""
+
+    def __init__(self, win):
+        super().__init__(title=_("Earlier phones and backups"))
+        self.win = win
+        self.toolbar = Adw.ToolbarView()
+        self.toolbar.add_top_bar(Adw.HeaderBar())
+        self.set_child(self.toolbar)
+        self.shown = None
+        self.on_devices(win.scanner.visible())
+
+    def on_devices(self, devices):
+        connected = {d.serial for d in devices if d.serial}
+        known = [(serial, name) for serial, name in self.win.known_phones() if serial not in connected]
+        if known == self.shown:
+            return
+        self.shown = known
+        if not known:
+            self.toolbar.set_content(Adw.StatusPage(
+                icon_name="drive-harddisk-symbolic", title=_("No earlier phones"), description=_(
+                    "Phones this app was connected to, and phones it has backups of, appear here.")))
+            return
+        prefs = Adw.PreferencesPage()
+        group = Adw.PreferencesGroup(description=_("Their backups, also without a connection"))
+        for serial, name in known:
+            r = row(name, " · ".join((MODES["offline"], serial)), activatable=True)
+            r.add_prefix(Gtk.Image(icon_name="phone-symbolic"))
+            r.add_suffix(Gtk.Image(icon_name="go-next-symbolic"))
+            r.connect("activated", lambda _r, s=serial, n=name: self.win.push(
+                PhonePage(self.win, offline_device(s, n, self.win.config))))
+            group.add(r)
+        prefs.add(group)
+        self.toolbar.set_content(prefs)
+
+
 class ReturnPage(Adw.NavigationPage):
     """The way back to the system before Plinius, in words for everybody. From the memory card nothing has to
     go back, only the card out or another entry in the boot menu; from inside the phone the backup of Volla OS
@@ -8932,10 +8969,9 @@ class ImageSource:
         return self.offer["name"] if self.offer else _("Plinius")
 
 
-def image_row(source, owner, change=False, pending=False):
+def image_row(source, owner, change=False):
     """One row for where the image stands: looking, downloading (with a bar), checking, ready, or what
-    to do. pending: before the user decided to install, the newest image is only named, not offered for
-    download. The owner gets image_progress() calls for the bar (see show_image_progress)."""
+    to do. The owner gets image_progress() calls for the bar (see show_image_progress)."""
     owner.download_bar = owner.download_row = None
     if source.checking:
         return spinner_row(_("Checking the image… A compressed one takes a few minutes."))
@@ -8963,19 +8999,9 @@ def image_row(source, owner, change=False, pending=False):
         r = row(source.title(), _("Paused: {done} of {total}").format(
             done=size_text(source.part_size()), total=size_text(source.offer["size"])))
         r.add_prefix(Gtk.Image(icon_name="media-playback-pause-symbolic"))
-        if not pending:
-            resume = Gtk.Button(label=_("Resume"), valign=Gtk.Align.CENTER, css_classes=["suggested-action"])
-            resume.connect("clicked", lambda _b: source.start_download())
-            r.add_suffix(resume)
-        return r
-    if source.offer and pending and not source.download_error:
-        r = row(source.title(), _("{size} to download, from {host}").format(
-            size=size_text(source.offer["size"]), host=urllib.parse.urlsplit(IMAGE_INDEX).netloc))
-        r.add_prefix(Gtk.Image(icon_name="folder-download-symbolic"))
-        if change:
-            other = Gtk.Button(label=_("Other file…"), valign=Gtk.Align.CENTER)
-            other.connect("clicked", lambda _b: source.choose_file())
-            r.add_suffix(other)
+        resume = Gtk.Button(label=_("Resume"), valign=Gtk.Align.CENTER, css_classes=["suggested-action"])
+        resume.connect("clicked", lambda _b: source.start_download())
+        r.add_suffix(resume)
         return r
     if source.offer:
         r = row(source.title(), _("The download did not finish: {error}").format(error=source.download_error)
@@ -9726,12 +9752,18 @@ class Window(Adw.ApplicationWindow):
 
         header = Adw.HeaderBar()
         menu = Gio.Menu()
+        # What matters only for a phone that had Plinius already, or without a phone: in the menu, so that the
+        # start page asks for nothing but the phone
+        menu.append(_("Earlier phones and backups…"), "win.earlier")
+        menu.append(_("Back to Volla OS or Ubuntu Touch…"), "win.return")
         menu.append(_("Inspect image file…"), "win.inspect")
         menu.append(_("Search again"), "win.rescan")
         menu.append(_("Check the tools"), "win.tools")
         menu.append(_("About {name}").format(name=APP_NAME), "win.about")
         header.pack_end(Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu))
-        for name, callback in (("inspect", self.on_inspect), ("rescan", lambda *_a: self.scanner.rescan()),
+        for name, callback in (("earlier", lambda *_a: self.push(EarlierPage(self))),
+                               ("return", lambda *_a: self.push(ReturnPage(self))),
+                               ("inspect", self.on_inspect), ("rescan", lambda *_a: self.scanner.rescan()),
                                ("tools", self.on_check_tools),
                                ("about", self.on_about)):
             action = Gio.SimpleAction(name=name)
@@ -9743,8 +9775,6 @@ class Window(Adw.ApplicationWindow):
         self.nav.add(Adw.NavigationPage(title=APP_NAME, tag="main", child=toolbar))
         self.refresh_backups()
         self.scanner.start()
-        self.images.listeners["main"] = self
-        self.image_changed()
         self.images.look()
 
     def toast(self, text):
@@ -9771,19 +9801,13 @@ class Window(Adw.ApplicationWindow):
 
     def build_devices(self):
         self.device_stack = Gtk.Stack()
-        # Step 1: connect, always the start page, also once phones are known. The phone page that follows
-        # is step 2 (see InstallPage). What changes with the phones is drawn by update_phone_list
+        # Step 1: connect, always the start page, also once phones are known. It shows nothing but the way to
+        # connect the phone: the image comes in step 2, earlier phones and the way back are in the menu. The
+        # phone page that follows is step 2 (see InstallPage). What changes with the phones is drawn by
+        # update_phone_list
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=24)
         self.connected_holder = Adw.Bin()
         box.append(self.connected_holder)
-        self.image_holder = Adw.Bin()
-        box.append(self.image_holder)
-        self.known_holder = Adw.Bin()
-        box.append(self.known_holder)
-        # For a phone that has Plinius already, also without a connection
-        back = Adw.PreferencesGroup()
-        back.add(return_row(self))
-        box.append(back)
         status = Adw.StatusPage(icon_name="phone-symbolic", title=_("Connect the phone"), vexpand=True,
                                 description=GLib.markup_escape_text(_(
                                     "Connect the Volla Phone Plinius to this computer with a USB-C cable. The app "
@@ -9803,15 +9827,6 @@ class Window(Adw.ApplicationWindow):
         box.append(self.device_stack)
         self.check_tools_now()
         return box
-
-    def image_changed(self):
-        """The image on the start page: which one, nothing is downloaded yet."""
-        group = Adw.PreferencesGroup()
-        group.add(image_row(self.images, self, pending=True))
-        self.image_holder.set_child(group)
-
-    def image_progress(self):
-        show_image_progress(self.images, self)
 
     def check_tools_now(self, *_args):
         """Whether the programs the app needs are there and run; nothing else works without them."""
@@ -9908,8 +9923,7 @@ class Window(Adw.ApplicationWindow):
         return r
 
     def update_phone_list(self):
-        """The connected phones, or how to connect one; below, folded, the known ones that are not
-        connected, for their backups. Returns the connected ones and whether any known one is listed."""
+        """The connected phones, or how to connect one. Returns the connected ones."""
         devices = self.scanner.visible()
         if devices:
             group = Adw.PreferencesGroup(title=_("Found"))
@@ -9918,27 +9932,10 @@ class Window(Adw.ApplicationWindow):
             self.connected_holder.set_child(group)
         else:
             self.connected_holder.set_child(self.waiting_box())
-        connected = {d.serial for d in devices if d.serial}
-        known = [(serial, name) for serial, name in self.known_phones() if serial not in connected]
-        if known:
-            group = Adw.PreferencesGroup()
-            earlier = Adw.ExpanderRow(title=_("Earlier phones and backups"), subtitle=_(
-                "Their backups, also without a connection"))
-            earlier.add_prefix(Gtk.Image(icon_name="drive-harddisk-symbolic"))
-            for serial, name in known:
-                r = row(name, " · ".join((MODES["offline"], serial)), activatable=True)
-                r.add_suffix(Gtk.Image(icon_name="go-next-symbolic"))
-                r.connect("activated", lambda _r, s=serial, n=name: self.push(
-                    PhonePage(self, offline_device(s, n, self.config))))
-                earlier.add_row(r)
-            group.add(earlier)
-            self.known_holder.set_child(group)
-        else:
-            self.known_holder.set_child(None)
-        return devices, bool(known)
+        return devices
 
     def on_devices_changed(self):
-        devices, known = self.update_phone_list()
+        devices = self.update_phone_list()
         self.update_usb_banner()
         if not self.tools_ok:
             return False

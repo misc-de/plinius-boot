@@ -20,13 +20,12 @@ per step; what is not needed right away is folded away. The download starts only
 come while the phone is checked: the bar shows its progress under its step, and ticks it when it is done
 before the check.
 
-1. **Connect:** the start page asks for the cable; how to turn on the developer options, "OEM unlocking"
-   and "USB debugging" is folded under it. It names the newest image from
-   `https://dl.pocketarch.eu/images/latest.json` (name, https link on the same server, size, SHA-256), but
-   downloads nothing yet. A phone that turns up opens step 2 by itself. The start page stays this step also
-   once the app knows phones: connected ones are listed with what to do (a phone in the USB network whose
-   system needs a login says so, with the button), the known ones that are not connected are folded under
-   "Earlier phones and backups".
+1. **Connect:** the start page asks for the cable and nothing else; how to turn on the developer options,
+   "OEM unlocking" and "USB debugging" is folded under it. Meanwhile the app looks up the newest image from
+   `https://dl.pocketarch.eu/images/latest.json` (name, https link on the same server, size, SHA-256), shown
+   from step 2 on. A phone that turns up opens step 2 by itself. Connected phones are listed with what to do
+   (a phone in the USB network whose system needs a login says so, with the button). The phones known from
+   earlier that are not connected are under **Earlier phones and backups…** in the menu.
 2. **Check:** what is known about the phone so far, then one click. The app goes on by itself while the
    phone restarts: into the bootloader, unlocking it if it is still locked (this erases the phone's data and
    waits for a click on **Unlock and erase…** in the app; the phone then asks once more: Volume down moves
@@ -102,8 +101,8 @@ confirm; installing into free space; the whole way through in one go.
 
 ## Back to Volla OS or Ubuntu Touch
 
-**Back to Volla OS or Ubuntu Touch** is on the start page, also without a phone, on the page of the first step
-of the installation, and in its menu. It asks where Plinius is now, with nothing chosen, unless this app put
+**Back to Volla OS or Ubuntu Touch** is in the menu of the start page, also without a phone, on the page of the
+first step of the installation, and in its menu. It asks where Plinius is now, with nothing chosen, unless this app put
 Plinius inside the phone it was opened for or a connected one:
 
 - **On the memory card:** nothing has to go back, the system inside the phone was never touched. The page says
@@ -137,7 +136,7 @@ the work step by step, in all its languages:
 
 1. **Tools:** at every start it runs adb, fastboot, ssh, ssh-keygen and ip. What is missing or broken is
    listed with the command that provides it on Arch, Debian and Fedora and their relatives.
-2. **Phone:** the start page lists the connected phone and the phones known from earlier backups. A phone that
+2. **Phone:** the start page lists the connected phone, its menu the phones known from earlier backups. A phone that
    is connected opens its page by itself. It has three tabs, **Systems**, **Boot menu** and **Backups**.
    Systems checks that this is a Plinius with an unlocked bootloader, and if not, it says how to unlock it;
    below are the ways to change systems and to the rescue system.

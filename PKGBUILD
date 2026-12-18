@@ -1,7 +1,7 @@
 # Maintainer: misc-de <misc-de@users.noreply.github.com>
 
 pkgname=pocketarch-installer
-pkgver=0.44
+pkgver=0.45
 pkgrel=1
 pkgdesc="Back up and flash Volla and FuriLabs phones, with a rescue system (runs on the PC)"
 arch=(any)
