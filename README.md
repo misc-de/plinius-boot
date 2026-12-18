@@ -101,8 +101,8 @@ confirm; installing into free space; the whole way through in one go.
 
 ## Back to Volla OS or Ubuntu Touch
 
-**Back to Volla OS or Ubuntu Touch** is in the menu of the start page, also without a phone, on the page of the
-first step of the installation, and in its menu. It asks where Plinius is now, with nothing chosen, unless this app put
+**Back to Volla OS or Ubuntu Touch** is on the page of the first step of the installation, and in its menu, so
+with a phone connected. It asks where Plinius is now, with nothing chosen, unless this app put
 Plinius inside the phone it was opened for or a connected one:
 
 - **On the memory card:** nothing has to go back, the system inside the phone was never touched. The page says

@@ -197,7 +197,7 @@ if zstd is None:
 APP_ID = "eu.pocketarch.Installer"
 # A proper name, not translated
 APP_NAME = "PocketArch Installer"
-VERSION = "0.45"
+VERSION = "0.46"
 HERE = os.path.dirname(os.path.realpath(__file__))
 # Data lies next to the bin folder: /usr/share for the package, ~/.local/share after install.sh,
 # /app/share in the Flatpak
@@ -8438,7 +8438,7 @@ class ChangePage(FollowingPage):
 # --- The way back to the system before Plinius -------------------------------------------------------------
 
 def return_row(win, device=None):
-    """The way into ReturnPage, for the start page and the installation."""
+    """The way into ReturnPage, from the installation."""
     r = row(_("Back to Volla OS or Ubuntu Touch"), _("How a phone with Plinius gets its system from before back"),
             activatable=True)
     r.add_prefix(Gtk.Image(icon_name="edit-undo-symbolic"))
@@ -9752,17 +9752,15 @@ class Window(Adw.ApplicationWindow):
 
         header = Adw.HeaderBar()
         menu = Gio.Menu()
-        # What matters only for a phone that had Plinius already, or without a phone: in the menu, so that the
-        # start page asks for nothing but the phone
+        # The backups of phones that are not connected: in the menu, so that the start page asks for nothing but
+        # the phone. The way back to Volla OS needs a phone and is on its page (see InstallPage)
         menu.append(_("Earlier phones and backups…"), "win.earlier")
-        menu.append(_("Back to Volla OS or Ubuntu Touch…"), "win.return")
         menu.append(_("Inspect image file…"), "win.inspect")
         menu.append(_("Search again"), "win.rescan")
         menu.append(_("Check the tools"), "win.tools")
         menu.append(_("About {name}").format(name=APP_NAME), "win.about")
         header.pack_end(Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu))
         for name, callback in (("earlier", lambda *_a: self.push(EarlierPage(self))),
-                               ("return", lambda *_a: self.push(ReturnPage(self))),
                                ("inspect", self.on_inspect), ("rescan", lambda *_a: self.scanner.rescan()),
                                ("tools", self.on_check_tools),
                                ("about", self.on_about)):

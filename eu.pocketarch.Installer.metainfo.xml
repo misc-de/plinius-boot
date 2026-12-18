@@ -28,6 +28,11 @@
   <url type="homepage">https://github.com/misc-de/pocketarch-installer</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.46" date="2026-12-18">
+      <description>
+        <p>The way back to Volla OS or Ubuntu Touch is no longer in the menu of the start page. It needs a connected phone and is on the page of the installation.</p>
+      </description>
+    </release>
     <release version="0.45" date="2026-12-18">
       <description>
         <p>The start page asks only for the phone: how to connect it and that the app is waiting. The image to download comes with the next step. Earlier phones with their backups, and the way back to Volla OS or Ubuntu Touch, are in the menu.</p>

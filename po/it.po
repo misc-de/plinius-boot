@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pocketarch-installer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 09:33+0100\n"
+"POT-Creation-Date: 2026-12-18 10:09+0100\n"
 "PO-Revision-Date: 2026-10-28 11:05+0100\n"
 "Last-Translator: pocketarch-installer\n"
 "Language-Team: none\n"
@@ -285,7 +285,7 @@ msgid "Bootloader"
 msgstr "Bootloader"
 
 #: pocketarch-installer:1738 pocketarch-installer:2753
-#: pocketarch-installer:9876
+#: pocketarch-installer:9874
 msgid "Unknown phone"
 msgstr "Telefono sconosciuto"
 
@@ -1586,7 +1586,7 @@ msgstr "Dettagli"
 #: pocketarch-installer:8279 pocketarch-installer:8335
 #: pocketarch-installer:8357 pocketarch-installer:8373
 #: pocketarch-installer:8684 pocketarch-installer:9318
-#: pocketarch-installer:9622 pocketarch-installer:10019
+#: pocketarch-installer:9622 pocketarch-installer:10017
 msgid "Cancel"
 msgstr "Annulla"
 
@@ -1706,8 +1706,8 @@ msgstr "Lo sblocco non è stato completato"
 #: pocketarch-installer:7161 pocketarch-installer:8083
 #: pocketarch-installer:8229 pocketarch-installer:8261
 #: pocketarch-installer:8323 pocketarch-installer:8952
-#: pocketarch-installer:9720 pocketarch-installer:9975
-#: pocketarch-installer:10078
+#: pocketarch-installer:9720 pocketarch-installer:9973
+#: pocketarch-installer:10076
 msgid "Close"
 msgstr "Chiudi"
 
@@ -2901,7 +2901,7 @@ msgid "Whether the bootloader is unlocked is not known yet"
 msgstr "Non si sa ancora se il bootloader è sbloccato"
 
 #: pocketarch-installer:7812 pocketarch-installer:9122
-#: pocketarch-installer:9916
+#: pocketarch-installer:9914
 msgid "Log in…"
 msgstr "Accedi…"
 
@@ -3001,7 +3001,7 @@ msgid "Change systems"
 msgstr "Cambia sistema"
 
 #: pocketarch-installer:7977 pocketarch-installer:8056
-#: pocketarch-installer:8600 pocketarch-installer:9972
+#: pocketarch-installer:8600 pocketarch-installer:9970
 msgid "Start the rescue system"
 msgstr "Avvia il sistema di emergenza"
 
@@ -3432,7 +3432,9 @@ msgstr "Nessun telefono precedente"
 #: pocketarch-installer:8472
 msgid ""
 "Phones this app was connected to, and phones it has backups of, appear here."
-msgstr "Qui compaiono i telefoni già collegati a questa app e quelli di cui ha dei backup."
+msgstr ""
+"Qui compaiono i telefoni già collegati a questa app e quelli di cui ha dei "
+"backup."
 
 #: pocketarch-installer:8475
 msgid "Their backups, also without a connection"
@@ -3535,7 +3537,7 @@ msgstr ""
 msgid "Continue with {phone}"
 msgstr "Continua con {phone}"
 
-#: pocketarch-installer:8571 pocketarch-installer:9893
+#: pocketarch-installer:8571 pocketarch-installer:9891
 msgid "Waiting for the phone…"
 msgstr "In attesa del telefono…"
 
@@ -3866,7 +3868,7 @@ msgstr "{done} di {total}"
 msgid "Install Plinius"
 msgstr "Installa Plinius"
 
-#: pocketarch-installer:9043 pocketarch-installer:9758
+#: pocketarch-installer:9043
 msgid "Back to Volla OS or Ubuntu Touch…"
 msgstr "Tornare a Volla OS o Ubuntu Touch…"
 
@@ -4304,28 +4306,28 @@ msgstr "Plinius non è stato installato"
 msgid "Earlier phones and backups…"
 msgstr "Telefoni precedenti e backup…"
 
-#: pocketarch-installer:9759
+#: pocketarch-installer:9758
 msgid "Inspect image file…"
 msgstr "Esamina file immagine…"
 
-#: pocketarch-installer:9760
+#: pocketarch-installer:9759
 msgid "Search again"
 msgstr "Cerca di nuovo"
 
-#: pocketarch-installer:9761
+#: pocketarch-installer:9760
 msgid "Check the tools"
 msgstr "Controlla gli strumenti"
 
-#: pocketarch-installer:9762
+#: pocketarch-installer:9761
 #, python-brace-format
 msgid "About {name}"
 msgstr "Informazioni su {name}"
 
-#: pocketarch-installer:9811
+#: pocketarch-installer:9809
 msgid "Connect the phone"
 msgstr "Collega il telefono"
 
-#: pocketarch-installer:9813
+#: pocketarch-installer:9811
 msgid ""
 "Connect the Volla Phone Plinius to this computer with a USB-C cable. The app "
 "finds it by itself."
@@ -4333,19 +4335,19 @@ msgstr ""
 "Collega il Volla Phone Plinius a questo computer con un cavo USB-C. L’app lo "
 "trova da sola."
 
-#: pocketarch-installer:9843
+#: pocketarch-installer:9841
 msgid "The app needs a few programs"
 msgstr "L’app ha bisogno di alcuni programmi"
 
-#: pocketarch-installer:9844
+#: pocketarch-installer:9842
 msgid "Please provide what is missing here, then check again."
 msgstr "Installa qui ciò che manca, poi controlla di nuovo."
 
-#: pocketarch-installer:9850
+#: pocketarch-installer:9848
 msgid "How to provide them"
 msgstr "Come installarli"
 
-#: pocketarch-installer:9852
+#: pocketarch-installer:9850
 msgid ""
 "The Flatpak brings these programs along, so it seems to be damaged. Please "
 "install it again."
@@ -4353,15 +4355,15 @@ msgstr ""
 "Il Flatpak include questi programmi, quindi sembra danneggiato. Installalo "
 "di nuovo."
 
-#: pocketarch-installer:9855
+#: pocketarch-installer:9853
 msgid "Run this in a terminal:"
 msgstr "Esegui questo in un terminale:"
 
-#: pocketarch-installer:9856
+#: pocketarch-installer:9854
 msgid "Command"
 msgstr "Comando"
 
-#: pocketarch-installer:9858
+#: pocketarch-installer:9856
 msgid ""
 "Install them with your system's package manager, or use the Flatpak of this "
 "app, which brings them along."
@@ -4369,39 +4371,39 @@ msgstr ""
 "Installali con il gestore di pacchetti del tuo sistema oppure usa il Flatpak "
 "di questa app, che li include."
 
-#: pocketarch-installer:9860
+#: pocketarch-installer:9858
 msgid "Check again"
 msgstr "Controlla di nuovo"
 
-#: pocketarch-installer:9884
+#: pocketarch-installer:9882
 msgid "Is USB debugging on?"
 msgstr "Il debug USB è attivo?"
 
-#: pocketarch-installer:9884
+#: pocketarch-installer:9882
 msgid "How to turn it on"
 msgstr "Come attivarlo"
 
-#: pocketarch-installer:9901 pocketarch-installer:9903
+#: pocketarch-installer:9899 pocketarch-installer:9901
 msgid "A phone in the USB network"
 msgstr "Un telefono nella rete USB"
 
-#: pocketarch-installer:9904
+#: pocketarch-installer:9902
 msgid "Log in with the user name and password of its system to continue."
 msgstr "Accedi con nome utente e password del suo sistema per continuare."
 
-#: pocketarch-installer:9908
+#: pocketarch-installer:9906
 msgid "locked"
 msgstr "bloccato"
 
-#: pocketarch-installer:9912
+#: pocketarch-installer:9910
 msgid "Start the bootloader…"
 msgstr "Avvia il bootloader…"
 
-#: pocketarch-installer:9929
+#: pocketarch-installer:9927
 msgid "Found"
 msgstr "Trovato"
 
-#: pocketarch-installer:9952
+#: pocketarch-installer:9950
 #, python-brace-format
 msgid ""
 "A phone is connected, but this user may not open it over USB. Install the "
@@ -4410,7 +4412,7 @@ msgstr ""
 "Un telefono è collegato, ma questo utente non può aprirlo via USB. Installa "
 "il pacchetto {package}, poi ricollegalo."
 
-#: pocketarch-installer:9954
+#: pocketarch-installer:9952
 msgid ""
 "A phone is connected, but this user may not open it over USB. It needs udev "
 "rules for Android devices."
@@ -4418,7 +4420,7 @@ msgstr ""
 "Un telefono è collegato, ma questo utente non può aprirlo via USB. Servono "
 "regole udev per i dispositivi Android."
 
-#: pocketarch-installer:9973
+#: pocketarch-installer:9971
 msgid ""
 "The system on the phone lets in SSH keys only, so the app cannot log in with "
 "a password. In the bootloader the app starts its rescue system and can then "
@@ -4428,27 +4430,27 @@ msgstr ""
 "accedere con una password. Nel bootloader l’app avvia il suo sistema di "
 "ripristino e può poi installare e ripristinare."
 
-#: pocketarch-installer:9981
+#: pocketarch-installer:9979
 msgid "User name"
 msgstr "Nome utente"
 
-#: pocketarch-installer:9983
+#: pocketarch-installer:9981
 msgid "Password"
 msgstr "Password"
 
-#: pocketarch-installer:9992
+#: pocketarch-installer:9990
 msgid "This user name is not valid."
 msgstr "Questo nome utente non è valido."
 
-#: pocketarch-installer:10005
+#: pocketarch-installer:10003
 msgid "Login failed. Check the user name and password."
 msgstr "Accesso non riuscito. Controlla il nome utente e la password."
 
-#: pocketarch-installer:10016
+#: pocketarch-installer:10014
 msgid "Log in to the phone"
 msgstr "Accedi al telefono"
 
-#: pocketarch-installer:10017
+#: pocketarch-installer:10015
 msgid ""
 "Use the user name and password of the system on the phone. The password is "
 "only kept while this app is running."
@@ -4456,37 +4458,37 @@ msgstr ""
 "Usa il nome utente e la password del sistema sul telefono. La password viene "
 "conservata solo finché questa app è in esecuzione."
 
-#: pocketarch-installer:10019
+#: pocketarch-installer:10017
 msgid "Log in"
 msgstr "Accedi"
 
-#: pocketarch-installer:10043
+#: pocketarch-installer:10041
 msgid "Storage location for backups"
 msgstr "Posizione di salvataggio dei backup"
 
-#: pocketarch-installer:10062
+#: pocketarch-installer:10060
 msgid "Inspect image file"
 msgstr "Esamina file immagine"
 
-#: pocketarch-installer:10074
+#: pocketarch-installer:10072
 #, python-brace-format
 msgid "Content: {kind}"
 msgstr "Contenuto: {kind}"
 
-#: pocketarch-installer:10075
+#: pocketarch-installer:10073
 #, python-brace-format
 msgid "File size: {size}"
 msgstr "Dimensione del file: {size}"
 
-#: pocketarch-installer:10077
+#: pocketarch-installer:10075
 msgid "The file is compressed with zstd."
 msgstr "Il file è compresso con zstd."
 
-#: pocketarch-installer:10086
+#: pocketarch-installer:10084
 msgid "All tools work."
 msgstr "Tutti gli strumenti funzionano."
 
-#: pocketarch-installer:10092
+#: pocketarch-installer:10090
 msgid "Back up and flash Volla and FuriLabs phones."
 msgstr "Backup e flash dei telefoni Volla e FuriLabs."
 
