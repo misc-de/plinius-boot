@@ -29,8 +29,8 @@ before the check.
    `https://dl.pocketarch.eu/images/latest.json` (name, https link on the same server, size, SHA-256), shown
    from step 2 on. A phone that turns up opens step 2 by itself. Connected phones are listed with what to do
    (a phone in the USB network whose system needs a login says so, with the button; a phone with PocketArch
-   comes with the steps to its bootloader, where the app starts its rescue system). The phones known from earlier that are not connected are under **Earlier phones and backups…** in
-   the menu.
+   comes with the steps to its bootloader, where the app starts its rescue system). The phones known from
+   earlier that are not connected are under **Earlier phones and backups…** in the menu.
 2. **Check:** what is known about the phone so far (model, bootloader; the memory card is read only later),
    then one click, **Continue to the installation** once both are known. The app goes on by itself while the
    phone restarts: into the bootloader, unlocking it if it is still locked (this erases the phone's data and
