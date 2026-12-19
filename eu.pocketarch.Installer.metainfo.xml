@@ -28,6 +28,11 @@
   <url type="homepage">https://github.com/misc-de/pocketarch-installer</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.54" date="2026-12-19">
+      <description>
+        <p>Starts the rescue system on the Motorola Edge 50 Ultra: it goes into init_boot, and the original, also one patched by Magisk, goes back from the rescue system itself. Asks Motorola's bootloader for the partition sizes it does not list, so that backups can be restored there.</p>
+      </description>
+    </release>
     <release version="0.53" date="2026-12-19">
       <description>
         <p>Knows the Motorola Edge 50 Ultra: unlocking with Motorola's code, restoring through fastbootd and writing Motorola firmware. Backups from Android show partitions larger than 2 GiB with their real size.</p>

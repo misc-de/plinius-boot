@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pocketarch-installer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 19:35+0100\n"
+"POT-Creation-Date: 2026-12-19 20:18+0100\n"
 "PO-Revision-Date: 2026-10-28 11:10+0100\n"
 "Last-Translator: pocketarch-installer\n"
 "Language-Team: none\n"
@@ -38,11 +38,11 @@ msgstr "Цепочка загрузки и прошивки"
 msgid "Bootloader, kernel, modem and other firmware."
 msgstr "Загрузчик, ядро, модем и другие прошивки."
 
-#: pocketarch-installer:301 pocketarch-installer:683 pocketarch-installer:6656
-#: pocketarch-installer:7377 pocketarch-installer:7714
-#: pocketarch-installer:7763 pocketarch-installer:8392
-#: pocketarch-installer:8425 pocketarch-installer:8429
-#: pocketarch-installer:8455
+#: pocketarch-installer:301 pocketarch-installer:688 pocketarch-installer:6741
+#: pocketarch-installer:7471 pocketarch-installer:7816
+#: pocketarch-installer:7865 pocketarch-installer:8494
+#: pocketarch-installer:8527 pocketarch-installer:8531
+#: pocketarch-installer:8557
 msgid "System"
 msgstr "Система"
 
@@ -50,7 +50,7 @@ msgstr "Система"
 msgid "The Android system and vendor partitions."
 msgstr "Разделы системы Android и производителя (vendor)."
 
-#: pocketarch-installer:302 pocketarch-installer:7714 pocketarch-installer:8392
+#: pocketarch-installer:302 pocketarch-installer:7816 pocketarch-installer:8494
 msgid "User data"
 msgstr "Данные пользователя"
 
@@ -59,9 +59,9 @@ msgid "Your files, apps and settings. Very large and often encrypted."
 msgstr ""
 "Ваши файлы, приложения и настройки. Очень большой объём, часто зашифрованы."
 
-#: pocketarch-installer:303 pocketarch-installer:7722 pocketarch-installer:7724
-#: pocketarch-installer:8258 pocketarch-installer:8430
-#: pocketarch-installer:8482 pocketarch-installer:8520
+#: pocketarch-installer:303 pocketarch-installer:7824 pocketarch-installer:7826
+#: pocketarch-installer:8360 pocketarch-installer:8532
+#: pocketarch-installer:8584 pocketarch-installer:8622
 msgid "Memory card"
 msgstr "Карта памяти"
 
@@ -191,101 +191,102 @@ msgstr "Режим загрузки MediaTek"
 msgid "Not connected"
 msgstr "Не подключён"
 
-#: pocketarch-installer:669 pocketarch-installer:7707
+#: pocketarch-installer:674 pocketarch-installer:7809
 #, python-brace-format
 msgid "build {number}"
 msgstr "сборка {number}"
 
-#: pocketarch-installer:673 pocketarch-installer:7708
+#: pocketarch-installer:678 pocketarch-installer:7810
 #, python-brace-format
 msgid "security patch {date}"
 msgstr "патч безопасности {date}"
 
-#: pocketarch-installer:680
+#: pocketarch-installer:685
 #, python-brace-format
 msgid "Partition {name}"
 msgstr "Раздел {name}"
 
-#: pocketarch-installer:682
+#: pocketarch-installer:687
 #, python-brace-format
 msgid "Slot {slot} (active)"
 msgstr "Слот {slot} (активный)"
 
-#: pocketarch-installer:682
+#: pocketarch-installer:687
 #, python-brace-format
 msgid "Slot {slot}"
 msgstr "Слот {slot}"
 
-#: pocketarch-installer:726
+#: pocketarch-installer:731
 msgid "Not a regular file"
 msgstr "Не обычный файл"
 
-#: pocketarch-installer:953 pocketarch-installer:6899 pocketarch-installer:6909
-#: pocketarch-installer:6911 pocketarch-installer:6928
-#: pocketarch-installer:6945 pocketarch-installer:7004
-#: pocketarch-installer:7169 pocketarch-installer:8692
+#: pocketarch-installer:958 pocketarch-installer:6984 pocketarch-installer:6994
+#: pocketarch-installer:6996 pocketarch-installer:7013
+#: pocketarch-installer:7030 pocketarch-installer:7036
+#: pocketarch-installer:7095 pocketarch-installer:7263
+#: pocketarch-installer:8794
 msgid "Rescue system"
 msgstr "Аварийная система"
 
-#: pocketarch-installer:970
+#: pocketarch-installer:975
 msgid "Talks to Android on the phone"
 msgstr "Связывается с Android на телефоне"
 
-#: pocketarch-installer:971
+#: pocketarch-installer:976
 msgid "Talks to the phone's bootloader"
 msgstr "Связывается с загрузчиком телефона"
 
-#: pocketarch-installer:972
+#: pocketarch-installer:977
 msgid "Talks to Linux and the rescue system on the phone"
 msgstr "Связывается с Linux и аварийной системой на телефоне"
 
-#: pocketarch-installer:973
+#: pocketarch-installer:978
 msgid "Creates the key for the rescue system"
 msgstr "Создаёт ключ для аварийной системы"
 
-#: pocketarch-installer:974
+#: pocketarch-installer:979
 msgid "Finds the phone's USB network"
 msgstr "Находит сеть USB телефона"
 
-#: pocketarch-installer:996
+#: pocketarch-installer:1001
 msgid "Not installed."
 msgstr "Не установлено."
 
-#: pocketarch-installer:998
+#: pocketarch-installer:1003
 msgid "Cannot be run."
 msgstr "Не удаётся запустить."
 
-#: pocketarch-installer:1000
+#: pocketarch-installer:1005
 msgid "Does not answer."
 msgstr "Не отвечает."
 
-#: pocketarch-installer:1002
+#: pocketarch-installer:1007
 #, python-brace-format
 msgid "Does not work: {error}"
 msgstr "Не работает: {error}"
 
-#: pocketarch-installer:1391 pocketarch-installer:4510
-#: pocketarch-installer:4527 pocketarch-installer:4633
-#: pocketarch-installer:4731 pocketarch-installer:4735
-#: pocketarch-installer:4837 pocketarch-installer:4839
-#: pocketarch-installer:4849 pocketarch-installer:5563
-#: pocketarch-installer:6558
+#: pocketarch-installer:1396 pocketarch-installer:4587
+#: pocketarch-installer:4604 pocketarch-installer:4710
+#: pocketarch-installer:4815 pocketarch-installer:4819
+#: pocketarch-installer:4922 pocketarch-installer:4924
+#: pocketarch-installer:4934 pocketarch-installer:5648
+#: pocketarch-installer:6643
 msgid "Reading the partition table"
 msgstr "Чтение таблицы разделов"
 
-#: pocketarch-installer:1444
+#: pocketarch-installer:1449
 msgid "Could not read the partition list."
 msgstr "Не удалось прочитать список разделов."
 
-#: pocketarch-installer:1558 pocketarch-installer:7287
+#: pocketarch-installer:1563 pocketarch-installer:7381
 msgid "The phone was disconnected."
 msgstr "Телефон отключён."
 
-#: pocketarch-installer:1750 pocketarch-installer:10117
+#: pocketarch-installer:1774 pocketarch-installer:10219
 msgid "Bootloader"
 msgstr "Загрузчик"
 
-#: pocketarch-installer:1792
+#: pocketarch-installer:1816
 msgid ""
 "The phone did not come back in fastbootd. Start the bootloader again and try "
 "once more."
@@ -293,29 +294,29 @@ msgstr ""
 "Телефон не вернулся в fastbootd. Снова запустите загрузчик и попробуйте ещё "
 "раз."
 
-#: pocketarch-installer:1832 pocketarch-installer:3140
-#: pocketarch-installer:10820
+#: pocketarch-installer:1856 pocketarch-installer:3215
+#: pocketarch-installer:10922
 msgid "Unknown phone"
 msgstr "Неизвестный телефон"
 
-#: pocketarch-installer:1903
+#: pocketarch-installer:1927
 msgid ""
 "No administrator access. Log in with your password so the app can use sudo."
 msgstr ""
 "Нет прав администратора. Войдите со своим паролем, чтобы приложение могло "
 "использовать sudo."
 
-#: pocketarch-installer:1913
+#: pocketarch-installer:1937
 msgid "Unlock the phone and allow USB debugging in the prompt shown there."
 msgstr ""
 "Разблокируйте телефон и разрешите отладку по USB в появившемся на нём "
 "запросе."
 
-#: pocketarch-installer:1915
+#: pocketarch-installer:1939
 msgid "The phone is not ready yet."
 msgstr "Телефон ещё не готов."
 
-#: pocketarch-installer:1919
+#: pocketarch-installer:1943
 msgid ""
 "Android does not allow reading the partitions without root. Restart the "
 "phone into the bootloader and start the rescue system there, or start a "
@@ -325,13 +326,13 @@ msgstr ""
 "загрузчик и запустите там аварийную систему или запустите на телефоне "
 "систему Linux."
 
-#: pocketarch-installer:1928
+#: pocketarch-installer:1952
 msgid "In fastboot mode backups can only be restored, not created."
 msgstr ""
 "В режиме fastboot резервные копии можно только восстанавливать, но не "
 "создавать."
 
-#: pocketarch-installer:1931
+#: pocketarch-installer:1955
 msgid ""
 "The bootloader is locked. Unlock it to start the rescue system or restore "
 "backups."
@@ -339,13 +340,13 @@ msgstr ""
 "Загрузчик заблокирован. Разблокируйте его, чтобы запустить аварийную систему "
 "или восстановить резервные копии."
 
-#: pocketarch-installer:1933
+#: pocketarch-installer:1957
 msgid ""
 "The bootloader does not report whether it is unlocked. Restoring is not "
 "possible."
 msgstr "Загрузчик не сообщает, разблокирован ли он. Восстановление невозможно."
 
-#: pocketarch-installer:2034
+#: pocketarch-installer:2058
 msgid ""
 "Start the bootloader on the phone; the app then starts the rescue system "
 "there."
@@ -353,11 +354,11 @@ msgstr ""
 "Запусти загрузчик на телефоне; приложение запустит там систему "
 "восстановления."
 
-#: pocketarch-installer:2037
+#: pocketarch-installer:2061
 msgid "Log in to read the partitions."
 msgstr "Войдите, чтобы прочитать разделы."
 
-#: pocketarch-installer:2061
+#: pocketarch-installer:2085
 msgid ""
 "The phone is in MediaTek download mode. This app cannot use this mode. "
 "Disconnect the cable and hold the power button to restart the phone."
@@ -366,35 +367,35 @@ msgstr ""
 "работать в этом режиме. Отсоедините кабель и удерживайте кнопку питания, "
 "чтобы перезапустить телефон."
 
-#: pocketarch-installer:2191 pocketarch-installer:2195
+#: pocketarch-installer:2215 pocketarch-installer:2219
 msgid "The rescue system is not built yet (rescue/mkrescue.sh)."
 msgstr "Аварийная система ещё не собрана (rescue/mkrescue.sh)."
 
-#: pocketarch-installer:2213
+#: pocketarch-installer:2237
 msgid "This is not an Android boot image."
 msgstr "Это не загрузочный образ Android."
 
-#: pocketarch-installer:2245
+#: pocketarch-installer:2269
 msgid "This boot image contains no kernel."
 msgstr "Этот загрузочный образ не содержит ядра."
 
-#: pocketarch-installer:2263
+#: pocketarch-installer:2287
 #, python-brace-format
 msgid "The boot image in the backup cannot be read ({error})."
 msgstr "Не удаётся прочитать загрузочный образ из резервной копии ({error})."
 
-#: pocketarch-installer:2265
+#: pocketarch-installer:2289
 msgid "The boot image in the backup is damaged (checksum does not match)."
 msgstr ""
 "Загрузочный образ в резервной копии повреждён (контрольная сумма не "
 "совпадает)."
 
-#: pocketarch-installer:2282
+#: pocketarch-installer:2306
 #, python-brace-format
 msgid "{name} from the backup of {date}"
 msgstr "{name} из резервной копии от {date}"
 
-#: pocketarch-installer:2288
+#: pocketarch-installer:2312
 msgid ""
 "This phone's bootloader starts a system from memory only with the start "
 "files of its own init_boot partition, so the rescue system cannot run from "
@@ -405,12 +406,12 @@ msgstr ""
 "работать из памяти. Вместо этого делайте резервную копию из Android с "
 "правами root."
 
-#: pocketarch-installer:2311
+#: pocketarch-installer:2335
 #, python-brace-format
 msgid "fastboot could not start the rescue system: {error}"
 msgstr "fastboot не смог запустить аварийную систему: {error}"
 
-#: pocketarch-installer:2319 pocketarch-installer:10255
+#: pocketarch-installer:2343 pocketarch-installer:10357
 msgid ""
 "Confirm on the phone: select unlocking with Volume down and confirm with "
 "Power."
@@ -418,17 +419,17 @@ msgstr ""
 "Подтвердите на телефоне: выберите разблокировку кнопкой уменьшения громкости "
 "и подтвердите кнопкой питания."
 
-#: pocketarch-installer:2323
+#: pocketarch-installer:2347
 #, python-brace-format
 msgid "The bootloader was not unlocked: {error}"
 msgstr "Загрузчик не разблокирован: {error}"
 
-#: pocketarch-installer:2325 pocketarch-installer:2431
-#: pocketarch-installer:10924
+#: pocketarch-installer:2349 pocketarch-installer:2455
+#: pocketarch-installer:11026
 msgid "Waiting for the bootloader…"
 msgstr "Ожидание загрузчика…"
 
-#: pocketarch-installer:2329 pocketarch-installer:2435
+#: pocketarch-installer:2353 pocketarch-installer:2459
 msgid ""
 "The phone does not report itself as unlocked. If the question on the phone "
 "was declined, start again. Otherwise restart the phone into the bootloader "
@@ -438,12 +439,12 @@ msgstr ""
 "отклонён, начните заново. Иначе перезагрузите телефон в загрузчик и "
 "проверьте его здесь ещё раз."
 
-#: pocketarch-installer:2334 pocketarch-installer:5039
-#: pocketarch-installer:5231
+#: pocketarch-installer:2358 pocketarch-installer:5124
+#: pocketarch-installer:5316
 msgid "Formatting the data partition…"
 msgstr "Форматирование раздела данных…"
 
-#: pocketarch-installer:2337
+#: pocketarch-installer:2361
 #, python-brace-format
 msgid ""
 "The bootloader is unlocked, but the data partition could not be formatted: "
@@ -455,7 +456,7 @@ msgstr ""
 "Выполните «fastboot -w» в загрузчике, иначе Volla OS будет постоянно "
 "перезагружаться."
 
-#: pocketarch-installer:2348
+#: pocketarch-installer:2372
 msgid ""
 "The PC lost the USB connection to the phone meanwhile. Use another cable, "
 "ideally the one that came with the phone, and a port directly on the "
@@ -467,16 +468,16 @@ msgstr ""
 "компьютере (у настольного ПК сзади), а не хаб или переднюю панель. Затем "
 "начните заново."
 
-#: pocketarch-installer:2408
+#: pocketarch-installer:2432
 #, python-brace-format
 msgid "The bootloader did not give out its unlock data: {error}"
 msgstr "Загрузчик не выдал свои данные для разблокировки: {error}"
 
-#: pocketarch-installer:2426
+#: pocketarch-installer:2450
 msgid "This is not a code from Motorola. Copy it from the mail as it is."
 msgstr "Это не код от Motorola. Скопируйте его из письма без изменений."
 
-#: pocketarch-installer:2427
+#: pocketarch-installer:2451
 msgid ""
 "Confirm on the phone: select “UNLOCK THE BOOTLOADER” with the volume keys "
 "and confirm with Power."
@@ -484,27 +485,27 @@ msgstr ""
 "Подтвердите на телефоне: выберите «UNLOCK THE BOOTLOADER» кнопками громкости "
 "и подтвердите кнопкой питания."
 
-#: pocketarch-installer:2430
+#: pocketarch-installer:2454
 #, python-brace-format
 msgid "The bootloader did not take the code: {error}"
 msgstr "Загрузчик не принял код: {error}"
 
-#: pocketarch-installer:2477
+#: pocketarch-installer:2501
 #, python-brace-format
 msgid "This folder holds no Motorola firmware ({file}): {error}"
 msgstr "В этой папке нет прошивки Motorola ({file}): {error}"
 
-#: pocketarch-installer:2485
+#: pocketarch-installer:2509
 #, python-brace-format
 msgid "{file} does not name the phone and the Android version."
 msgstr "{file} не указывает телефон и версию Android."
 
-#: pocketarch-installer:2500
+#: pocketarch-installer:2524
 #, python-brace-format
 msgid "{file} is missing in this folder."
 msgstr "В этой папке нет {file}."
 
-#: pocketarch-installer:2503
+#: pocketarch-installer:2527
 #, python-brace-format
 msgid ""
 "{file} holds a step this app does not run ({step}). Nothing was written."
@@ -512,25 +513,25 @@ msgstr ""
 "{file} содержит шаг, который это приложение не выполняет ({step}). Ничего не "
 "записано."
 
-#: pocketarch-installer:2506
+#: pocketarch-installer:2530
 #, python-brace-format
 msgid "{file} writes nothing."
 msgstr "{file} ничего не записывает."
 
-#: pocketarch-installer:2523
+#: pocketarch-installer:2547
 #, python-brace-format
 msgid "This firmware is for {model}, the phone is {product}."
 msgstr "Эта прошивка для {model}, а телефон — {product}."
 
-#: pocketarch-installer:2526 pocketarch-installer:2902
+#: pocketarch-installer:2550 pocketarch-installer:2926
 msgid "The bootloader is locked."
 msgstr "Загрузчик заблокирован."
 
-#: pocketarch-installer:2528
+#: pocketarch-installer:2552
 msgid "The phone is in fastbootd. Restart it into the bootloader first."
 msgstr "Телефон в режиме fastbootd. Сначала перезагрузите его в загрузчик."
 
-#: pocketarch-installer:2531
+#: pocketarch-installer:2555
 msgid ""
 "The bootloader does not say which Android the phone has, so the app cannot "
 "rule out going back to an older one."
@@ -538,7 +539,7 @@ msgstr ""
 "Загрузчик не сообщает, какой Android на телефоне, поэтому приложение не "
 "может исключить откат на более старый."
 
-#: pocketarch-installer:2534
+#: pocketarch-installer:2558
 #, python-brace-format
 msgid ""
 "This is Android {package}, the phone has Android {phone}. Going back is not "
@@ -547,12 +548,12 @@ msgstr ""
 "Это Android {package}, а на телефоне Android {phone}. Откат невозможен: "
 "цепочка загрузки телефона отвергает более старую прошивку."
 
-#: pocketarch-installer:2544
+#: pocketarch-installer:2568
 #, python-brace-format
 msgid "Checking {name}"
 msgstr "Проверка {name}"
 
-#: pocketarch-installer:2550
+#: pocketarch-installer:2574
 #, python-brace-format
 msgid ""
 "{file} does not match flashfile.xml (MD5). Download the firmware again. "
@@ -561,31 +562,31 @@ msgstr ""
 "{file} не совпадает с flashfile.xml (MD5). Скачайте прошивку заново. Ничего "
 "не записано."
 
-#: pocketarch-installer:2560
+#: pocketarch-installer:2584
 msgid "Asking the bootloader…"
 msgstr "Опрос загрузчика…"
 
-#: pocketarch-installer:2564
+#: pocketarch-installer:2588
 msgid "Nothing was written."
 msgstr "Ничего не записано."
 
-#: pocketarch-installer:2570 pocketarch-installer:3589
-#: pocketarch-installer:5028
+#: pocketarch-installer:2594 pocketarch-installer:3666
+#: pocketarch-installer:5113
 #, python-brace-format
 msgid "Writing {name} ({i} of {n})"
 msgstr "Запись {name} ({i} из {n})"
 
-#: pocketarch-installer:2570
+#: pocketarch-installer:2594
 #, python-brace-format
 msgid "Erasing {name} ({i} of {n})"
 msgstr "Стирание {name} ({i} из {n})"
 
-#: pocketarch-installer:2571
+#: pocketarch-installer:2595
 #, python-brace-format
 msgid "Preparing the bootloader ({i} of {n})"
 msgstr "Подготовка загрузчика ({i} из {n})"
 
-#: pocketarch-installer:2585
+#: pocketarch-installer:2609
 #, python-brace-format
 msgid ""
 "The bootloader refuses {name}: this firmware is older than what the phone "
@@ -594,18 +595,18 @@ msgstr ""
 "Загрузчик отвергает {name}: эта прошивка старше той, что на телефоне, или не "
 "предназначена для него. Не принуждайте; телефон запускается как есть."
 
-#: pocketarch-installer:2588
+#: pocketarch-installer:2612
 msgid ""
 "The phone dropped off USB; waiting for it to come back, then everything once "
 "more from the start."
 msgstr ""
 "Телефон пропал с USB; ожидание его возвращения, затем всё ещё раз с начала."
 
-#: pocketarch-installer:2590 pocketarch-installer:10837
+#: pocketarch-installer:2614 pocketarch-installer:10939
 msgid "Waiting for the phone…"
 msgstr "Ожидание телефона…"
 
-#: pocketarch-installer:2594
+#: pocketarch-installer:2618
 msgid ""
 "The phone did not come back. Start the bootloader again (Volume down and "
 "Power) and write the firmware once more."
@@ -613,57 +614,57 @@ msgstr ""
 "Телефон не вернулся. Снова запустите загрузчик (кнопки уменьшения громкости "
 "и питания) и запишите прошивку ещё раз."
 
-#: pocketarch-installer:2599
+#: pocketarch-installer:2623
 #, python-brace-format
 msgid "fastboot stopped at “{step}”: {error}"
 msgstr "fastboot остановился на «{step}»: {error}"
 
-#: pocketarch-installer:2603 pocketarch-installer:2995
-#: pocketarch-installer:5040 pocketarch-installer:6217
+#: pocketarch-installer:2627 pocketarch-installer:3048
+#: pocketarch-installer:5125 pocketarch-installer:6302
 msgid "Starting the phone…"
 msgstr "Запуск телефона…"
 
-#: pocketarch-installer:2660 pocketarch-installer:2663
+#: pocketarch-installer:2684 pocketarch-installer:2687
 msgid "This is not an update package (zip)."
 msgstr "Это не пакет обновления (zip)."
 
-#: pocketarch-installer:2672 pocketarch-installer:2685
-#: pocketarch-installer:2692 pocketarch-installer:2695
+#: pocketarch-installer:2696 pocketarch-installer:2709
+#: pocketarch-installer:2716 pocketarch-installer:2719
 msgid "The update package has no usable payload.bin."
 msgstr "В пакете обновления нет пригодного payload.bin."
 
-#: pocketarch-installer:2707 pocketarch-installer:2721
+#: pocketarch-installer:2731 pocketarch-installer:2745
 #, python-brace-format
 msgid "{name} in the update package is too large."
 msgstr "{name} в пакете обновления слишком велик."
 
-#: pocketarch-installer:2724 pocketarch-installer:2740
-#: pocketarch-installer:2744
+#: pocketarch-installer:2748 pocketarch-installer:2764
+#: pocketarch-installer:2768
 msgid "The update package is damaged (checksum does not match)."
 msgstr "Пакет обновления повреждён (контрольная сумма не совпадает)."
 
-#: pocketarch-installer:2733
+#: pocketarch-installer:2757
 #, python-brace-format
 msgid ""
 "This is an incremental update package; only full packages contain {name}."
 msgstr ""
 "Это инкрементный пакет обновления; {name} есть только в полных пакетах."
 
-#: pocketarch-installer:2746
+#: pocketarch-installer:2770
 #, python-brace-format
 msgid "The update package contains no {name}."
 msgstr "В пакете обновления нет {name}."
 
-#: pocketarch-installer:2840 pocketarch-installer:2912
+#: pocketarch-installer:2864 pocketarch-installer:2937
 msgid "Asking the update server…"
 msgstr "Запрос к серверу обновлений…"
 
-#: pocketarch-installer:2844 pocketarch-installer:2915
+#: pocketarch-installer:2868 pocketarch-installer:2940
 #, python-brace-format
 msgid "Downloading {name} from {package}…"
 msgstr "Загрузка {name} из {package}…"
 
-#: pocketarch-installer:2863
+#: pocketarch-installer:2887
 #, python-brace-format
 msgid ""
 "{file} is not the original {name} of this phone: its checksum does not match "
@@ -672,16 +673,16 @@ msgstr ""
 "{file} — не исходный {name} этого телефона: контрольная сумма не совпадает с "
 "ожидаемой телефоном."
 
-#: pocketarch-installer:2888
+#: pocketarch-installer:2912
 msgid "This is not an init_boot image."
 msgstr "Это не образ init_boot."
 
-#: pocketarch-installer:2906
+#: pocketarch-installer:2931
 #, python-brace-format
 msgid "This phone has no partition {name}."
 msgstr "На этом телефоне нет раздела {name}."
 
-#: pocketarch-installer:2919
+#: pocketarch-installer:2944
 #, python-brace-format
 msgid ""
 "No {name} of this phone is known and the update server cannot be reached. "
@@ -690,30 +691,42 @@ msgstr ""
 "Ни один {name} этого телефона не известен, а сервер обновлений недоступен. "
 "Без него приложение не сможет потом вернуть оригинал."
 
-#: pocketarch-installer:2923
+#: pocketarch-installer:2948
 #, python-brace-format
 msgid "The rescue system does not fit into {name}."
 msgstr "Аварийная система не помещается в {name}."
 
-#: pocketarch-installer:2932
+#: pocketarch-installer:2960
 #, python-brace-format
 msgid "Writing the rescue system to {name}…"
 msgstr "Запись аварийной системы в {name}…"
 
-#: pocketarch-installer:2936 pocketarch-installer:2990
+#: pocketarch-installer:2963 pocketarch-installer:3043
 #, python-brace-format
 msgid "fastboot could not write {name}: {error}"
 msgstr "fastboot не смог записать {name}: {error}"
 
-#: pocketarch-installer:2948
+#: pocketarch-installer:2974 pocketarch-installer:3589
+msgid "Restarting into fastbootd…"
+msgstr "Перезагрузка в fastbootd…"
+
+#: pocketarch-installer:2977 pocketarch-installer:3592
+#, python-brace-format
+msgid ""
+"fastbootd shows {name} differently from the bootloader. Nothing was written "
+"to it."
+msgstr ""
+"fastbootd показывает {name} иначе, чем загрузчик. Туда ничего не записано."
+
+#: pocketarch-installer:2992
 msgid "The app does not know which partition holds the rescue system."
 msgstr "Приложение не знает, в каком разделе находится аварийная система."
 
-#: pocketarch-installer:2951
+#: pocketarch-installer:2995
 msgid "The original does not match the checksum the phone expects."
 msgstr "Оригинал не совпадает с контрольной суммой, которую ожидает телефон."
 
-#: pocketarch-installer:2954
+#: pocketarch-installer:2998
 msgid ""
 "The image to write back is this app's rescue system, not the original. "
 "Nothing was written."
@@ -721,17 +734,27 @@ msgstr ""
 "Записываемый образ — это аварийная система этого приложения, а не оригинал. "
 "Ничего не записано."
 
-#: pocketarch-installer:2964
+#: pocketarch-installer:3003
+msgid ""
+"This phone's bootloader cannot write the original back. Start the phone: it "
+"starts the rescue system, and the app writes the original back from there. "
+"Nothing was written."
+msgstr ""
+"Загрузчик этого телефона не может вернуть оригинал. Включите телефон: "
+"запустится аварийная система, и приложение вернёт оригинал оттуда. Ничего не "
+"записано."
+
+#: pocketarch-installer:3012
 #, python-brace-format
 msgid "The boot menu stays as it is: {error}"
 msgstr "Меню загрузки остаётся как есть: {error}"
 
-#: pocketarch-installer:2965 pocketarch-installer:5037
-#: pocketarch-installer:6217
+#: pocketarch-installer:3015 pocketarch-installer:5122
+#: pocketarch-installer:6302
 msgid "Restarting into the bootloader…"
 msgstr "Перезагрузка в загрузчик…"
 
-#: pocketarch-installer:2970
+#: pocketarch-installer:3020
 msgid ""
 "The phone did not appear in the bootloader. Start it there by hand (Power "
 "and Volume down) and write the original back from the phone's page."
@@ -739,7 +762,7 @@ msgstr ""
 "Телефон не появился в загрузчике. Запустите его туда вручную (питание и "
 "уменьшение громкости) и верните оригинал со страницы телефона."
 
-#: pocketarch-installer:2978
+#: pocketarch-installer:3029
 #, python-brace-format
 msgid ""
 "The phone in the bootloader is not in the expected state (slot {slot}, "
@@ -748,17 +771,32 @@ msgstr ""
 "Телефон в загрузчике не в ожидаемом состоянии (слот {slot}, раздел {name}). "
 "Ничего не записано."
 
-#: pocketarch-installer:2985 pocketarch-installer:5037
+#: pocketarch-installer:3037 pocketarch-installer:3056
+#: pocketarch-installer:3068 pocketarch-installer:5122
 #, python-brace-format
 msgid "Writing the original {name}…"
 msgstr "Запись исходного {name}…"
 
-#: pocketarch-installer:3222
+#: pocketarch-installer:3065
+#, python-brace-format
+msgid "The original {name} could not be written: {error}"
+msgstr "Не удалось записать оригинал {name}: {error}"
+
+#: pocketarch-installer:3070
+#, python-brace-format
+msgid ""
+"The original {name} reads back differently. The rescue system stays; try "
+"once more."
+msgstr ""
+"Оригинал {name} при обратном чтении отличается. Аварийная система остаётся; "
+"попробуйте ещё раз."
+
+#: pocketarch-installer:3297
 msgid "Backup only. Restoring this area is not supported."
 msgstr ""
 "Только резервное копирование. Восстановление этой области не поддерживается."
 
-#: pocketarch-installer:3224
+#: pocketarch-installer:3299
 msgid ""
 "Holds the rescue system, not the original. Restoring it would keep the phone "
 "from starting."
@@ -766,19 +804,19 @@ msgstr ""
 "Содержит аварийную систему, а не оригинал. Его восстановление не даст "
 "телефону запуститься."
 
-#: pocketarch-installer:3226
+#: pocketarch-installer:3301
 msgid "Not present on this phone."
 msgstr "Отсутствует на этом телефоне."
 
-#: pocketarch-installer:3228
+#: pocketarch-installer:3303
 msgid "The partition has a different size on this phone."
 msgstr "На этом телефоне раздел имеет другой размер."
 
-#: pocketarch-installer:3230
+#: pocketarch-installer:3305
 msgid "In use by the running system. Restore it in fastboot mode."
 msgstr "Используется работающей системой. Восстановите его в режиме fastboot."
 
-#: pocketarch-installer:3233
+#: pocketarch-installer:3308
 msgid ""
 "Belongs to another phone. Restoring it would copy that phone's IMEI and MAC "
 "addresses."
@@ -786,7 +824,7 @@ msgstr ""
 "Принадлежит другому телефону. Восстановление скопировало бы IMEI и MAC-"
 "адреса того телефона."
 
-#: pocketarch-installer:3250
+#: pocketarch-installer:3325
 #, python-brace-format
 msgid ""
 "A different phone is connected now (serial number {serial}). Nothing was "
@@ -795,56 +833,56 @@ msgstr ""
 "Сейчас подключён другой телефон (серийный номер {serial}). Ничего не "
 "изменено."
 
-#: pocketarch-installer:3418
+#: pocketarch-installer:3493
 #, python-brace-format
 msgid "Saving {name} ({i} of {n})"
 msgstr "Сохранение {name} ({i} из {n})"
 
-#: pocketarch-installer:3422 pocketarch-installer:3442
-#: pocketarch-installer:3445 pocketarch-installer:3449
+#: pocketarch-installer:3497 pocketarch-installer:3517
+#: pocketarch-installer:3520 pocketarch-installer:3524
 #, python-brace-format
 msgid "Reading {name} failed: {error}"
 msgstr "Не удалось прочитать {name}: {error}"
 
-#: pocketarch-installer:3423
+#: pocketarch-installer:3498
 msgid "the partition name is invalid or appears twice"
 msgstr "имя раздела недопустимо или встречается дважды"
 
-#: pocketarch-installer:3443
+#: pocketarch-installer:3518
 msgid "the phone sent more data than the partition holds"
 msgstr "телефон прислал больше данных, чем вмещает раздел"
 
-#: pocketarch-installer:3446 pocketarch-installer:4148
-#: pocketarch-installer:4168 pocketarch-installer:4767
+#: pocketarch-installer:3521 pocketarch-installer:4225
+#: pocketarch-installer:4245 pocketarch-installer:4852
 msgid "the data is incomplete"
 msgstr "данные неполные"
 
-#: pocketarch-installer:3450
+#: pocketarch-installer:3525
 msgid "the checksum on the phone does not match"
 msgstr "контрольная сумма на телефоне не совпадает"
 
-#: pocketarch-installer:3460
+#: pocketarch-installer:3535
 #, python-brace-format
 msgid "{name}: {size}, saved as {file}"
 msgstr "{name}: {size}, сохранено как {file}"
 
-#: pocketarch-installer:3470 pocketarch-installer:3551
-#: pocketarch-installer:5027
+#: pocketarch-installer:3545 pocketarch-installer:3628
+#: pocketarch-installer:5112
 #, python-brace-format
 msgid "Checking {name} ({i} of {n})"
 msgstr "Проверка {name} ({i} из {n})"
 
-#: pocketarch-installer:3485
+#: pocketarch-installer:3560
 #, python-brace-format
 msgid "{name}: checksum does not match"
 msgstr "{name}: контрольная сумма не совпадает"
 
-#: pocketarch-installer:3488
+#: pocketarch-installer:3563
 #, python-brace-format
 msgid "{name}: OK"
 msgstr "{name}: OK"
 
-#: pocketarch-installer:3513
+#: pocketarch-installer:3588
 #, python-brace-format
 msgid ""
 "The bootloader refuses {name}; restarting into fastbootd to write it from "
@@ -852,35 +890,23 @@ msgid ""
 msgstr ""
 "Загрузчик отвергает {name}; перезагрузка в fastbootd, чтобы записать оттуда."
 
-#: pocketarch-installer:3514
-msgid "Restarting into fastbootd…"
-msgstr "Перезагрузка в fastbootd…"
-
-#: pocketarch-installer:3517
-#, python-brace-format
-msgid ""
-"fastbootd shows {name} differently from the bootloader. Nothing was written "
-"to it."
-msgstr ""
-"fastbootd показывает {name} иначе, чем загрузчик. Туда ничего не записано."
-
-#: pocketarch-installer:3519 pocketarch-installer:4857
-#: pocketarch-installer:4880
+#: pocketarch-installer:3594 pocketarch-installer:4942
+#: pocketarch-installer:4965
 #, python-brace-format
 msgid "Writing {name}"
 msgstr "Запись {name}"
 
-#: pocketarch-installer:3523
+#: pocketarch-installer:3598
 #, python-brace-format
 msgid "fastboot could not write {name}."
 msgstr "fastboot не смог записать {name}."
 
-#: pocketarch-installer:3534 pocketarch-installer:7190
-#: pocketarch-installer:7465 pocketarch-installer:7466
+#: pocketarch-installer:3609 pocketarch-installer:7284
+#: pocketarch-installer:7559 pocketarch-installer:7560
 msgid "Reading the partition list…"
 msgstr "Чтение списка разделов…"
 
-#: pocketarch-installer:3538 pocketarch-installer:7450
+#: pocketarch-installer:3615 pocketarch-installer:7544
 #, python-brace-format
 msgid ""
 "This backup belongs to a {backup}, but the connected phone is a {device}."
@@ -888,12 +914,12 @@ msgstr ""
 "Эта резервная копия относится к устройству {backup}, а подключённый телефон "
 "— {device}."
 
-#: pocketarch-installer:3543
+#: pocketarch-installer:3620
 #, python-brace-format
 msgid "{name}: {problem} Nothing was written."
 msgstr "{name}: {problem} Ничего не записано."
 
-#: pocketarch-installer:3561
+#: pocketarch-installer:3638
 #, python-brace-format
 msgid ""
 "The backup of {name} is damaged (the file is too large). Nothing was written "
@@ -902,12 +928,12 @@ msgstr ""
 "Резервная копия {name} повреждена (файл слишком большой). В этот раздел "
 "ничего не записано."
 
-#: pocketarch-installer:3564
+#: pocketarch-installer:3641
 #, python-brace-format
 msgid "Not enough free space in {dir} for a temporary copy of {name}."
 msgstr "Недостаточно свободного места в {dir} для временной копии {name}."
 
-#: pocketarch-installer:3581
+#: pocketarch-installer:3658
 #, python-brace-format
 msgid ""
 "The backup of {name} cannot be read ({error}). Nothing was written to this "
@@ -916,7 +942,7 @@ msgstr ""
 "Не удаётся прочитать резервную копию {name} ({error}). В этот раздел ничего "
 "не записано."
 
-#: pocketarch-installer:3586
+#: pocketarch-installer:3663
 #, python-brace-format
 msgid ""
 "The backup of {name} is damaged (checksum does not match). Nothing was "
@@ -925,35 +951,35 @@ msgstr ""
 "Резервная копия {name} повреждена (контрольная сумма не совпадает). В этот "
 "раздел ничего не записано."
 
-#: pocketarch-installer:3604 pocketarch-installer:4143
-#: pocketarch-installer:4762
+#: pocketarch-installer:3681 pocketarch-installer:4220
+#: pocketarch-installer:4847
 msgid "Waiting for the phone to finish writing"
 msgstr "Ожидание, пока телефон закончит запись"
 
-#: pocketarch-installer:3608 pocketarch-installer:4766
+#: pocketarch-installer:3685 pocketarch-installer:4851
 #, python-brace-format
 msgid "Writing {name} failed: {error}"
 msgstr "Не удалось записать {name}: {error}"
 
-#: pocketarch-installer:3610 pocketarch-installer:4768
-#: pocketarch-installer:5029
+#: pocketarch-installer:3687 pocketarch-installer:4853
+#: pocketarch-installer:5114
 #, python-brace-format
 msgid "Verifying {name} on the phone"
 msgstr "Сверка {name} на телефоне"
 
-#: pocketarch-installer:3612
+#: pocketarch-installer:3689
 #, python-brace-format
 msgid ""
 "{name} was written, but the content on the phone does not match the backup."
 msgstr ""
 "{name} записан, но содержимое на телефоне не совпадает с резервной копией."
 
-#: pocketarch-installer:3614
+#: pocketarch-installer:3691
 #, python-brace-format
 msgid "{name}: written and verified"
 msgstr "{name}: записан и проверен"
 
-#: pocketarch-installer:3856 pocketarch-installer:3864
+#: pocketarch-installer:3933 pocketarch-installer:3941
 #, python-brace-format
 msgid ""
 "This image needs {need}, but partition {number} holds {size}. Nothing was "
@@ -962,7 +988,7 @@ msgstr ""
 "Этому образу нужно {need}, но размер раздела {number} — {size}. Ничего не "
 "изменено."
 
-#: pocketarch-installer:3867
+#: pocketarch-installer:3944
 #, python-brace-format
 msgid ""
 "This image has blocks of {size} bytes, and the phone's own storage needs "
@@ -971,42 +997,42 @@ msgstr ""
 "В этом образе блоки по {size} байт, а памяти телефона нужны блоки по {need}. "
 "Там он не запустится. Ничего не изменено."
 
-#: pocketarch-installer:3883
+#: pocketarch-installer:3960
 #, python-brace-format
 msgid "This image lacks {name}, so it cannot start on this phone."
 msgstr "В этом образе нет {name}, поэтому он не запустится на этом телефоне."
 
-#: pocketarch-installer:3887
+#: pocketarch-installer:3964
 msgid "This image has no os-release, so it is not a Linux system."
 msgstr "В этом образе нет os-release, значит, это не система Linux."
 
-#: pocketarch-installer:3896
+#: pocketarch-installer:3973
 msgid "This image is incomplete."
 msgstr "Этот образ неполный."
 
-#: pocketarch-installer:3898
+#: pocketarch-installer:3975
 #, python-brace-format
 msgid "This is not a usable ext4 image ({error})."
 msgstr "Это непригодный образ ext4 ({error})."
 
-#: pocketarch-installer:3912
+#: pocketarch-installer:3989
 #, python-brace-format
 msgid "Not enough free space in {dir} to unpack it."
 msgstr "Недостаточно свободного места в {dir}, чтобы распаковать его."
 
-#: pocketarch-installer:3925
+#: pocketarch-installer:4002
 #, python-brace-format
 msgid "This image does not bring {name}, so it can only go on the memory card."
 msgstr ""
 "В этом образе нет {name}, поэтому его можно установить только на карту "
 "памяти."
 
-#: pocketarch-installer:3929
+#: pocketarch-installer:4006
 #, python-brace-format
 msgid "{name} in this image is not a boot image."
 msgstr "{name} в этом образе не является загрузочным образом."
 
-#: pocketarch-installer:3932
+#: pocketarch-installer:4009
 #, python-brace-format
 msgid ""
 "{name} in this image still names a system partition, so the system on the "
@@ -1015,24 +1041,24 @@ msgstr ""
 "{name} в этом образе всё ещё указывает системный раздел, поэтому система в "
 "разделе данных никогда не запустится."
 
-#: pocketarch-installer:3954 pocketarch-installer:4516
-#: pocketarch-installer:4565 pocketarch-installer:4645
-#: pocketarch-installer:5185 pocketarch-installer:5352
-#: pocketarch-installer:5417 pocketarch-installer:5515
-#: pocketarch-installer:5519 pocketarch-installer:5784
-#: pocketarch-installer:5877 pocketarch-installer:5920
+#: pocketarch-installer:4031 pocketarch-installer:4593
+#: pocketarch-installer:4642 pocketarch-installer:4722
+#: pocketarch-installer:5270 pocketarch-installer:5437
+#: pocketarch-installer:5502 pocketarch-installer:5600
+#: pocketarch-installer:5604 pocketarch-installer:5869
+#: pocketarch-installer:5962 pocketarch-installer:6005
 msgid "The name of a partition is not valid."
 msgstr "Недопустимое имя раздела."
 
-#: pocketarch-installer:3992 pocketarch-installer:4494
-#: pocketarch-installer:7743 pocketarch-installer:7775
-#: pocketarch-installer:7779 pocketarch-installer:7823
-#: pocketarch-installer:8222 pocketarch-installer:8922
-#: pocketarch-installer:10539
+#: pocketarch-installer:4069 pocketarch-installer:4571
+#: pocketarch-installer:7845 pocketarch-installer:7877
+#: pocketarch-installer:7881 pocketarch-installer:7925
+#: pocketarch-installer:8324 pocketarch-installer:9024
+#: pocketarch-installer:10641
 msgid "Unnamed system"
 msgstr "Система без названия"
 
-#: pocketarch-installer:4002
+#: pocketarch-installer:4079
 #, python-brace-format
 msgid ""
 "{title} keeps its /home on partition {number}. Overwriting or emptying it "
@@ -1041,40 +1067,40 @@ msgstr ""
 "Система {title} хранит свой /home в разделе {number}. Если перезаписать или "
 "очистить этот раздел, личные файлы системы {title} будут удалены."
 
-#: pocketarch-installer:4018
+#: pocketarch-installer:4095
 #, python-brace-format
 msgid "{what} failed: {error}"
 msgstr "{what}: не удалось. {error}"
 
-#: pocketarch-installer:4026 pocketarch-installer:4445
-#: pocketarch-installer:4689 pocketarch-installer:5014
+#: pocketarch-installer:4103 pocketarch-installer:4522
+#: pocketarch-installer:4766 pocketarch-installer:5099
 msgid "This only works in the rescue system. Nothing was changed."
 msgstr "Это работает только в аварийной системе. Ничего не изменено."
 
-#: pocketarch-installer:4032
+#: pocketarch-installer:4109
 msgid "The memory card has changed since it was read. Nothing was changed."
 msgstr "Карта памяти изменилась после чтения. Ничего не изменено."
 
-#: pocketarch-installer:4038
+#: pocketarch-installer:4115
 msgid "Reading the file system"
 msgstr "Чтение файловой системы"
 
-#: pocketarch-installer:4043
+#: pocketarch-installer:4120
 #, python-brace-format
 msgid "Partition {number} holds no readable file system."
 msgstr "В разделе {number} нет читаемой файловой системы."
 
-#: pocketarch-installer:4052
+#: pocketarch-installer:4129
 #, python-brace-format
 msgid "The file system on partition {number} has errors (e2fsck {code})."
 msgstr "В файловой системе раздела {number} есть ошибки (e2fsck {code})."
 
-#: pocketarch-installer:4059 pocketarch-installer:4799
-#: pocketarch-installer:4804
+#: pocketarch-installer:4136 pocketarch-installer:4884
+#: pocketarch-installer:4889
 msgid "Resizing the file system"
 msgstr "Изменение размера файловой системы"
 
-#: pocketarch-installer:4077
+#: pocketarch-installer:4154
 #, python-brace-format
 msgid ""
 "Partition {source} has blocks of {size} bytes, and the phone's own storage "
@@ -1083,7 +1109,7 @@ msgstr ""
 "В разделе {source} блоки по {size} байт, а памяти телефона нужны блоки по "
 "{need}."
 
-#: pocketarch-installer:4082
+#: pocketarch-installer:4159
 #, python-brace-format
 msgid ""
 "Partition {source} holds {used}, which does not fit into partition {target} "
@@ -1092,7 +1118,7 @@ msgstr ""
 "В разделе {source} занято {used}, это не поместится в раздел {target} "
 "({size})."
 
-#: pocketarch-installer:4086
+#: pocketarch-installer:4163
 #, python-brace-format
 msgid ""
 "Partition {source} cannot be made smaller, and it does not fit into "
@@ -1100,43 +1126,43 @@ msgid ""
 msgstr ""
 "Раздел {source} нельзя уменьшить, и он не помещается в раздел {target}."
 
-#: pocketarch-installer:4115 pocketarch-installer:5951
+#: pocketarch-installer:4192 pocketarch-installer:6036
 msgid "The memory card has no partition with boot entries."
 msgstr "На карте памяти нет раздела с пунктами загрузки."
 
-#: pocketarch-installer:4120 pocketarch-installer:4127
-#: pocketarch-installer:5994
+#: pocketarch-installer:4197 pocketarch-installer:4204
+#: pocketarch-installer:6079
 msgid "The name of a boot entry is not valid."
 msgstr "Недопустимое имя пункта загрузки."
 
-#: pocketarch-installer:4129 pocketarch-installer:5980
-#: pocketarch-installer:6113 pocketarch-installer:6210
+#: pocketarch-installer:4206 pocketarch-installer:6065
+#: pocketarch-installer:6198 pocketarch-installer:6295
 msgid "Writing the boot entries"
 msgstr "Запись пунктов загрузки"
 
-#: pocketarch-installer:4147
+#: pocketarch-installer:4224
 #, python-brace-format
 msgid "Writing partition {number} failed: {error}"
 msgstr "Не удалось записать раздел {number}: {error}"
 
-#: pocketarch-installer:4149
+#: pocketarch-installer:4226
 #, python-brace-format
 msgid "Verifying partition {number} on the phone"
 msgstr "Сверка раздела {number} на телефоне"
 
-#: pocketarch-installer:4151
+#: pocketarch-installer:4228
 #, python-brace-format
 msgid ""
 "Partition {number} was written, but what is on the phone does not match."
 msgstr ""
 "Раздел {number} записан, но то, что находится на телефоне, не совпадает."
 
-#: pocketarch-installer:4167
+#: pocketarch-installer:4244
 #, python-brace-format
 msgid "Reading partition {number} failed: {error}"
 msgstr "Не удалось прочитать раздел {number}: {error}"
 
-#: pocketarch-installer:4205
+#: pocketarch-installer:4282
 #, python-brace-format
 msgid ""
 "Partition {source} does not fit into partition {target}, even at its "
@@ -1145,22 +1171,22 @@ msgstr ""
 "Раздел {source} не помещается в раздел {target}, даже если уменьшить его до "
 "минимума."
 
-#: pocketarch-installer:4263
+#: pocketarch-installer:4340
 #, python-brace-format
 msgid "Saving partition {number}"
 msgstr "Сохранение раздела {number}"
 
-#: pocketarch-installer:4276
+#: pocketarch-installer:4353
 #, python-brace-format
 msgid "The copy of partition {number} on this PC is damaged."
 msgstr "Копия раздела {number} на этом PC повреждена."
 
-#: pocketarch-installer:4294
+#: pocketarch-installer:4371
 #, python-brace-format
 msgid "The copy of partition {number} does not fit."
 msgstr "Копия раздела {number} не помещается."
 
-#: pocketarch-installer:4301
+#: pocketarch-installer:4378
 #, python-brace-format
 msgid ""
 "The copy of partition {number} on this PC is damaged. Nothing was written "
@@ -1168,12 +1194,12 @@ msgid ""
 msgstr ""
 "Копия раздела {number} на этом PC повреждена. Из неё ничего не записано."
 
-#: pocketarch-installer:4303
+#: pocketarch-installer:4380
 #, python-brace-format
 msgid "Writing partition {number}"
 msgstr "Запись раздела {number}"
 
-#: pocketarch-installer:4323
+#: pocketarch-installer:4400
 #, python-brace-format
 msgid ""
 "Copies of these systems may need {need} on this PC, but only {free} are free "
@@ -1182,86 +1208,86 @@ msgstr ""
 "Копиям этих систем может потребоваться {need} на этом PC, но в {dir} "
 "свободно только {free}. Ничего не изменено."
 
-#: pocketarch-installer:4352
+#: pocketarch-installer:4429
 #, python-brace-format
 msgid "The old system is saved in {dir}."
 msgstr "Старая система сохранена в {dir}."
 
-#: pocketarch-installer:4355
+#: pocketarch-installer:4432
 #, python-brace-format
 msgid "Writing the image to partition {number}"
 msgstr "Запись образа в раздел {number}"
 
-#: pocketarch-installer:4356 pocketarch-installer:6142
-#: pocketarch-installer:6157 pocketarch-installer:6197
-#: pocketarch-installer:6201
+#: pocketarch-installer:4433 pocketarch-installer:6227
+#: pocketarch-installer:6242 pocketarch-installer:6282
+#: pocketarch-installer:6286
 msgid "Fitting the file system to the partition"
 msgstr "Подгонка файловой системы под раздел"
 
-#: pocketarch-installer:4359 pocketarch-installer:4781
-#: pocketarch-installer:4812 pocketarch-installer:5584
-#: pocketarch-installer:6182 pocketarch-installer:6209
+#: pocketarch-installer:4436 pocketarch-installer:4866
+#: pocketarch-installer:4897 pocketarch-installer:5669
+#: pocketarch-installer:6267 pocketarch-installer:6294
 msgid "Copying the drivers of Volla OS"
 msgstr "Копирование драйверов Volla OS"
 
-#: pocketarch-installer:4362 pocketarch-installer:4626
-#: pocketarch-installer:5908
+#: pocketarch-installer:4439 pocketarch-installer:4703
+#: pocketarch-installer:5993
 #, python-brace-format
 msgid "Emptying partition {number}"
 msgstr "Очистка раздела {number}"
 
-#: pocketarch-installer:4365 pocketarch-installer:4628
-#: pocketarch-installer:5186 pocketarch-installer:5909
-#: pocketarch-installer:6131 pocketarch-installer:6132
-#: pocketarch-installer:6134 pocketarch-installer:6160
-#: pocketarch-installer:6161 pocketarch-installer:6196
-#: pocketarch-installer:6203
+#: pocketarch-installer:4442 pocketarch-installer:4705
+#: pocketarch-installer:5271 pocketarch-installer:5994
+#: pocketarch-installer:6216 pocketarch-installer:6217
+#: pocketarch-installer:6219 pocketarch-installer:6245
+#: pocketarch-installer:6246 pocketarch-installer:6281
+#: pocketarch-installer:6288
 msgid "Emptying the data partition"
 msgstr "Очистка раздела данных"
 
-#: pocketarch-installer:4390 pocketarch-installer:4433
-#: pocketarch-installer:4568 pocketarch-installer:5118
+#: pocketarch-installer:4467 pocketarch-installer:4510
+#: pocketarch-installer:4645 pocketarch-installer:5203
 msgid "Nothing was changed."
 msgstr "Ничего не изменено."
 
-#: pocketarch-installer:4406
+#: pocketarch-installer:4483
 #, python-brace-format
 msgid "Copying partition {source} to {target}"
 msgstr "Копирование раздела {source} в {target}"
 
-#: pocketarch-installer:4453
+#: pocketarch-installer:4530
 msgid "The memory card has changed since this swap began. Nothing was changed."
 msgstr "Карта памяти изменилась после начала этого обмена. Ничего не изменено."
 
-#: pocketarch-installer:4489 pocketarch-installer:5105
+#: pocketarch-installer:4566 pocketarch-installer:5190
 msgid ""
 "A new system needs a kernel from an existing system on the memory card, and "
 "there is none."
 msgstr ""
 "Новой системе нужно ядро одной из систем на карте памяти, а их там нет."
 
-#: pocketarch-installer:4531
+#: pocketarch-installer:4608
 #, python-brace-format
 msgid "Partition {number} cannot be read from the partition table."
 msgstr "Не удаётся прочитать раздел {number} из таблицы разделов."
 
-#: pocketarch-installer:4549
+#: pocketarch-installer:4626
 #, python-brace-format
 msgid "Partition {number} holds nothing that can be made smaller."
 msgstr "В разделе {number} нет ничего, что можно уменьшить."
 
-#: pocketarch-installer:4551
+#: pocketarch-installer:4628
 msgid "That is not smaller than it is now."
 msgstr "Это не меньше текущего размера."
 
-#: pocketarch-installer:4553
+#: pocketarch-installer:4630
 #, python-brace-format
 msgid "Partition {number} holds {used}, so it cannot become that small."
 msgstr ""
 "В разделе {number} занято {used}, поэтому он не может стать таким маленьким."
 
-#: pocketarch-installer:4572 pocketarch-installer:5788
-#: pocketarch-installer:5879
+#: pocketarch-installer:4649 pocketarch-installer:5873
+#: pocketarch-installer:5964
 msgid ""
 "The partition table of the memory card looks different than expected. "
 "Nothing was changed."
@@ -1269,28 +1295,28 @@ msgstr ""
 "Таблица разделов карты памяти выглядит не так, как ожидалось. Ничего не "
 "изменено."
 
-#: pocketarch-installer:4576 pocketarch-installer:7753
-#: pocketarch-installer:8376 pocketarch-installer:8457
+#: pocketarch-installer:4653 pocketarch-installer:7855
+#: pocketarch-installer:8478 pocketarch-installer:8559
 #, python-brace-format
 msgid "Partition {number}"
 msgstr "Раздел {number}"
 
-#: pocketarch-installer:4583
+#: pocketarch-installer:4660
 msgid "Making the file system smaller"
 msgstr "Уменьшение файловой системы"
 
-#: pocketarch-installer:4589 pocketarch-installer:4593
-#: pocketarch-installer:4622 pocketarch-installer:4623
-#: pocketarch-installer:5148 pocketarch-installer:5171
-#: pocketarch-installer:5208 pocketarch-installer:5218
-#: pocketarch-installer:5789 pocketarch-installer:5797
-#: pocketarch-installer:5804 pocketarch-installer:5886
-#: pocketarch-installer:6194
+#: pocketarch-installer:4666 pocketarch-installer:4670
+#: pocketarch-installer:4699 pocketarch-installer:4700
+#: pocketarch-installer:5233 pocketarch-installer:5256
+#: pocketarch-installer:5293 pocketarch-installer:5303
+#: pocketarch-installer:5874 pocketarch-installer:5882
+#: pocketarch-installer:5889 pocketarch-installer:5971
+#: pocketarch-installer:6279
 msgid "Changing the partition table"
 msgstr "Изменение таблицы разделов"
 
-#: pocketarch-installer:4600 pocketarch-installer:5800
-#: pocketarch-installer:5889
+#: pocketarch-installer:4677 pocketarch-installer:5885
+#: pocketarch-installer:5974
 msgid ""
 "The partition table does not show what was written. Restart the rescue "
 "system and check."
@@ -1298,28 +1324,28 @@ msgstr ""
 "Таблица разделов не показывает то, что было записано. Перезапустите "
 "аварийную систему и проверьте."
 
-#: pocketarch-installer:4615
+#: pocketarch-installer:4692
 msgid ""
 "There is not that much free space on the memory card. Nothing was changed."
 msgstr "На карте памяти нет столько свободного места. Ничего не изменено."
 
-#: pocketarch-installer:4619
+#: pocketarch-installer:4696
 msgid "The partition table of the memory card is full."
 msgstr "Таблица разделов карты памяти заполнена."
 
-#: pocketarch-installer:4683
+#: pocketarch-installer:4760
 #, python-brace-format
 msgid "Back up {names} first: that is the way back. Nothing was changed."
 msgstr ""
 "Сначала создайте резервную копию {names}: это путь назад. Ничего не изменено."
 
-#: pocketarch-installer:4691 pocketarch-installer:5016
-#: pocketarch-installer:5098
+#: pocketarch-installer:4768 pocketarch-installer:5101
+#: pocketarch-installer:5183
 msgid "This is only made for the Volla Phone Plinius."
 msgstr "Это предназначено только для Volla Phone Plinius."
 
-#: pocketarch-installer:4694 pocketarch-installer:4928
-#: pocketarch-installer:4992 pocketarch-installer:5018
+#: pocketarch-installer:4771 pocketarch-installer:5013
+#: pocketarch-installer:5077 pocketarch-installer:5103
 msgid ""
 "The app must know which partition holds the rescue system. Start the rescue "
 "system from the bootloader with this app."
@@ -1327,61 +1353,61 @@ msgstr ""
 "Приложение должно знать, в каком разделе находится система восстановления. "
 "Запустите её из загрузчика с помощью этого приложения."
 
-#: pocketarch-installer:4697
+#: pocketarch-installer:4774
 #, python-brace-format
 msgid "This image needs {need}, more than the size you chose for the system."
 msgstr "Этому образу нужно {need}, это больше выбранного размера системы."
 
-#: pocketarch-installer:4770
+#: pocketarch-installer:4855
 msgid "Verifying"
 msgstr "Проверка"
 
-#: pocketarch-installer:4772
+#: pocketarch-installer:4857
 #, python-brace-format
 msgid "{name} was written, but what is on the phone does not match."
 msgstr "{name} записан, но содержимое на телефоне не совпадает."
 
-#: pocketarch-installer:4778 pocketarch-installer:4794
+#: pocketarch-installer:4863 pocketarch-installer:4879
 msgid "Writing the Android image"
 msgstr "Запись образа Android"
 
-#: pocketarch-installer:4778 pocketarch-installer:4794
+#: pocketarch-installer:4863 pocketarch-installer:4879
 msgid "Checking the Android image"
 msgstr "Проверка образа Android"
 
-#: pocketarch-installer:4779 pocketarch-installer:4797
-#: pocketarch-installer:4815 pocketarch-installer:4817
-#: pocketarch-installer:6137 pocketarch-installer:6170
-#: pocketarch-installer:6175
+#: pocketarch-installer:4864 pocketarch-installer:4882
+#: pocketarch-installer:4900 pocketarch-installer:4902
+#: pocketarch-installer:6222 pocketarch-installer:6255
+#: pocketarch-installer:6260
 msgid "Writing the system"
 msgstr "Запись системы"
 
-#: pocketarch-installer:4779 pocketarch-installer:4797
+#: pocketarch-installer:4864 pocketarch-installer:4882
 msgid "Checking the system"
 msgstr "Проверка системы"
 
-#: pocketarch-installer:4780 pocketarch-installer:4806
-#: pocketarch-installer:5365 pocketarch-installer:6163
-#: pocketarch-installer:6205
+#: pocketarch-installer:4865 pocketarch-installer:4891
+#: pocketarch-installer:5450 pocketarch-installer:6248
+#: pocketarch-installer:6290
 msgid "Setting the PIN"
 msgstr "Установка PIN-кода"
 
-#: pocketarch-installer:4780 pocketarch-installer:4809
-#: pocketarch-installer:5437 pocketarch-installer:6173
-#: pocketarch-installer:6179 pocketarch-installer:6207
+#: pocketarch-installer:4865 pocketarch-installer:4894
+#: pocketarch-installer:5522 pocketarch-installer:6258
+#: pocketarch-installer:6264 pocketarch-installer:6292
 msgid "Setting the language"
 msgstr "Установка языка"
 
-#: pocketarch-installer:4801
+#: pocketarch-installer:4886
 msgid "Checking the file system"
 msgstr "Проверка файловой системы"
 
-#: pocketarch-installer:4803
+#: pocketarch-installer:4888
 #, python-brace-format
 msgid "The file system of the system has errors (e2fsck {code})."
 msgstr "В файловой системе системы есть ошибки (e2fsck {code})."
 
-#: pocketarch-installer:4841
+#: pocketarch-installer:4926
 #, python-brace-format
 msgid ""
 "The phone's data partition holds {size}, too little for this system. Nothing "
@@ -1390,44 +1416,44 @@ msgstr ""
 "Раздел данных телефона вмещает {size}, этого мало для этой системы. Ничего "
 "не изменено."
 
-#: pocketarch-installer:4851
+#: pocketarch-installer:4936
 #, python-brace-format
 msgid "{name} does not fit into its partition. Nothing was changed."
 msgstr "{name} не помещается в свой раздел. Ничего не изменено."
 
-#: pocketarch-installer:4855
+#: pocketarch-installer:4940
 msgid "Fitting the file system to the size you chose"
 msgstr "Подгонка файловой системы под выбранный размер"
 
-#: pocketarch-installer:4856 pocketarch-installer:4862
-#: pocketarch-installer:4863
+#: pocketarch-installer:4941 pocketarch-installer:4947
+#: pocketarch-installer:4948
 msgid "Formatting the phone's data partition"
 msgstr "Форматирование раздела данных телефона"
 
-#: pocketarch-installer:4860 pocketarch-installer:4874
+#: pocketarch-installer:4945 pocketarch-installer:4959
 msgid "Choosing PocketArch in the boot menu"
 msgstr "Выбор PocketArch в меню загрузки"
 
-#: pocketarch-installer:4865
+#: pocketarch-installer:4950
 msgid "Mounting the phone's data partition"
 msgstr "Подключение раздела данных телефона"
 
-#: pocketarch-installer:4931 pocketarch-installer:4995
+#: pocketarch-installer:5016 pocketarch-installer:5080
 msgid "This backup was not made of this phone on this computer."
 msgstr ""
 "Эта резервная копия сделана не с этого телефона или не на этом компьютере."
 
-#: pocketarch-installer:4935 pocketarch-installer:5001
+#: pocketarch-installer:5020 pocketarch-installer:5086
 #, python-brace-format
 msgid "This backup does not hold {names}."
 msgstr "В этой резервной копии нет {names}."
 
-#: pocketarch-installer:4940 pocketarch-installer:6623
+#: pocketarch-installer:5025 pocketarch-installer:6708
 #, python-brace-format
 msgid "The phone's {vbmeta} holds no checksum for {name}."
 msgstr "{vbmeta} телефона не содержит контрольной суммы для {name}."
 
-#: pocketarch-installer:4943 pocketarch-installer:4947
+#: pocketarch-installer:5028 pocketarch-installer:5032
 #, python-brace-format
 msgid ""
 "The {name} in this backup is not the one of Volla OS that the phone expects."
@@ -1435,20 +1461,20 @@ msgstr ""
 "{name} в этой резервной копии — не тот раздел Volla OS, который ожидает "
 "телефон."
 
-#: pocketarch-installer:4997
+#: pocketarch-installer:5082
 msgid "This backup is not one of Ubuntu Touch inside the phone."
 msgstr "Это не резервная копия Ubuntu Touch в самом телефоне."
 
-#: pocketarch-installer:5004 pocketarch-installer:5007
+#: pocketarch-installer:5089 pocketarch-installer:5092
 #, python-brace-format
 msgid "The {name} in this backup is the rescue system, not the original."
 msgstr "{name} в этой резервной копии — аварийная система, а не оригинал."
 
-#: pocketarch-installer:5096
+#: pocketarch-installer:5181
 msgid "The partition userdata was not found on this phone."
 msgstr "Раздел userdata на этом телефоне не найден."
 
-#: pocketarch-installer:5100
+#: pocketarch-installer:5185
 msgid ""
 "The app must know the original of the rescue partition, so that it can "
 "format userdata afterwards. Start the rescue system from the bootloader with "
@@ -1458,33 +1484,33 @@ msgstr ""
 "отформатировать userdata. Запустите аварийную систему из загрузчика с "
 "помощью этого приложения."
 
-#: pocketarch-installer:5103
+#: pocketarch-installer:5188
 msgid "The partition table of the phone is full."
 msgstr "Таблица разделов телефона заполнена."
 
-#: pocketarch-installer:5107
+#: pocketarch-installer:5192
 #, python-brace-format
 msgid "That leaves less than {size} for Volla OS."
 msgstr "Тогда для Volla OS останется меньше {size}."
 
-#: pocketarch-installer:5126 pocketarch-installer:5151
-#: pocketarch-installer:5198
+#: pocketarch-installer:5211 pocketarch-installer:5236
+#: pocketarch-installer:5283
 msgid ""
 "The partition table of the phone looks different than expected. Nothing was "
 "changed."
 msgstr ""
 "Таблица разделов телефона выглядит не так, как ожидалось. Ничего не изменено."
 
-#: pocketarch-installer:5129 pocketarch-installer:5131
-#: pocketarch-installer:5132
+#: pocketarch-installer:5214 pocketarch-installer:5216
+#: pocketarch-installer:5217
 msgid "Saving the partition table"
 msgstr "Сохранение таблицы разделов"
 
-#: pocketarch-installer:5137 pocketarch-installer:5146
+#: pocketarch-installer:5222 pocketarch-installer:5231
 msgid "The partition table could not be saved. Nothing was changed."
 msgstr "Не удалось сохранить таблицу разделов. Ничего не изменено."
 
-#: pocketarch-installer:5180
+#: pocketarch-installer:5265
 msgid ""
 "The partition table does not show what was written. Put it back under Copies "
 "on this PC."
@@ -1492,25 +1518,25 @@ msgstr ""
 "Таблица разделов не показывает то, что было записано. Верните её в списке "
 "«Копии на этом PC»."
 
-#: pocketarch-installer:5181
+#: pocketarch-installer:5266
 msgid "Emptying the new partitions"
 msgstr "Очистка новых разделов"
 
-#: pocketarch-installer:5203
+#: pocketarch-installer:5288
 msgid ""
 "The copy of the partition table on this PC is damaged. Nothing was changed."
 msgstr "Копия таблицы разделов на этом PC повреждена. Ничего не изменено."
 
-#: pocketarch-installer:5204
+#: pocketarch-installer:5289
 msgid "Changing the boot entries"
 msgstr "Изменение пунктов загрузки"
 
-#: pocketarch-installer:5214 pocketarch-installer:5216
+#: pocketarch-installer:5299 pocketarch-installer:5301
 msgid ""
 "The partition table could not be sent to the phone. Nothing was changed."
 msgstr "Не удалось отправить таблицу разделов на телефон. Ничего не изменено."
 
-#: pocketarch-installer:5234
+#: pocketarch-installer:5319
 #, python-brace-format
 msgid ""
 "The data partition could not be formatted: {error}\n"
@@ -1520,33 +1546,33 @@ msgstr ""
 "Выполните «fastboot -w» в загрузчике, иначе Volla OS будет постоянно "
 "перезагружаться."
 
-#: pocketarch-installer:5248
+#: pocketarch-installer:5333
 msgid ""
 "The memory card has changed since this copy was made. Nothing was changed."
 msgstr "Карта памяти изменилась после создания этой копии. Ничего не изменено."
 
-#: pocketarch-installer:5340
+#: pocketarch-installer:5425
 msgid "The PIN needs 4 to 12 digits."
 msgstr "PIN-код должен состоять из 4–12 цифр."
 
-#: pocketarch-installer:5342
+#: pocketarch-installer:5427
 msgid "The two PINs are not the same."
 msgstr "PIN-коды не совпадают."
 
-#: pocketarch-installer:5350
+#: pocketarch-installer:5435
 msgid "The PIN could not be prepared."
 msgstr "Не удалось подготовить PIN-код."
 
-#: pocketarch-installer:5415
+#: pocketarch-installer:5500
 msgid "That language is not offered."
 msgstr "Этот язык не предлагается."
 
-#: pocketarch-installer:5543
+#: pocketarch-installer:5628
 #, python-brace-format
 msgid "{path} could not be read."
 msgstr "Не удалось прочитать {path}."
 
-#: pocketarch-installer:5568
+#: pocketarch-installer:5653
 msgid ""
 "The partitions of Volla OS (super) could not be read, so vendor and "
 "vendor_dlkm were not copied. PocketArch takes them from Volla OS's "
@@ -1555,7 +1581,7 @@ msgstr ""
 "Не удалось прочитать разделы Volla OS (super), поэтому vendor и vendor_dlkm "
 "не скопированы. PocketArch берёт их из разделов Volla OS при запуске."
 
-#: pocketarch-installer:5579
+#: pocketarch-installer:5664
 #, python-brace-format
 msgid ""
 "{name} was not found among the partitions of Volla OS on this phone. Some of "
@@ -1564,7 +1590,7 @@ msgstr ""
 "{name} не найден среди разделов Volla OS на этом телефоне. Часть "
 "оборудования может не работать."
 
-#: pocketarch-installer:5586
+#: pocketarch-installer:5671
 #, python-brace-format
 msgid ""
 "vendor and vendor_dlkm could not be copied ({error}). PocketArch takes them "
@@ -1573,7 +1599,7 @@ msgstr ""
 "Не удалось скопировать vendor и vendor_dlkm ({error}). PocketArch берёт их "
 "из разделов Volla OS при запуске."
 
-#: pocketarch-installer:5593
+#: pocketarch-installer:5678
 msgid ""
 "Volla OS on this phone has not finished an update, so its drivers may be "
 "copied as they were before it. If some of the hardware does not work: bring "
@@ -1585,7 +1611,7 @@ msgstr ""
 "восстановите Volla OS из резервной копии, запустите её один раз до "
 "завершения обновления и установите PocketArch снова."
 
-#: pocketarch-installer:5597
+#: pocketarch-installer:5682
 msgid ""
 "Volla OS has not finished an update, but its drivers are the ones PocketArch "
 "was tested with."
@@ -1593,7 +1619,7 @@ msgstr ""
 "Volla OS не завершила обновление, но её драйверы — те, с которыми "
 "тестировался PocketArch."
 
-#: pocketarch-installer:5599
+#: pocketarch-installer:5684
 #, python-brace-format
 msgid ""
 "{name} of Volla OS on this phone is not the one PocketArch was tested with. "
@@ -1606,34 +1632,34 @@ msgstr ""
 "восстановите Volla OS из резервной копии, обновите её до последней версии и "
 "установите PocketArch снова."
 
-#: pocketarch-installer:5616 pocketarch-installer:5624
+#: pocketarch-installer:5701 pocketarch-installer:5709
 msgid "The download server sent something unexpected."
 msgstr "Сервер загрузки прислал что-то неожиданное."
 
-#: pocketarch-installer:5643
+#: pocketarch-installer:5728
 msgid "Checking the image that was downloaded earlier"
 msgstr "Проверка ранее загруженного образа"
 
-#: pocketarch-installer:5652
+#: pocketarch-installer:5737
 msgid "Checking what was downloaded so far"
 msgstr "Проверка уже загруженной части"
 
-#: pocketarch-installer:5661 pocketarch-installer:9826
+#: pocketarch-installer:5746 pocketarch-installer:9928
 msgid "Downloading PocketArch"
 msgstr "Загрузка PocketArch"
 
-#: pocketarch-installer:5667
+#: pocketarch-installer:5752
 msgid "The download is larger than the server said. Nothing was kept."
 msgstr "Загрузка больше, чем указал сервер. Ничего не сохранено."
 
-#: pocketarch-installer:5669
+#: pocketarch-installer:5754
 msgid ""
 "The download stopped before the end. Try again: it goes on where it stopped."
 msgstr ""
 "Загрузка прервалась до конца. Попробуйте ещё раз: она продолжится с места "
 "остановки."
 
-#: pocketarch-installer:5672
+#: pocketarch-installer:5757
 msgid ""
 "The downloaded image is damaged: its checksum does not match. It was "
 "deleted, try again."
@@ -1641,23 +1667,23 @@ msgstr ""
 "Загруженный образ повреждён: контрольная сумма не совпадает. Он удалён, "
 "попробуйте снова."
 
-#: pocketarch-installer:5725
+#: pocketarch-installer:5810
 #, python-brace-format
 msgid ""
 "This image does not bring {name}, so it cannot start from the memory card."
 msgstr ""
 "В этом образе нет {name}, поэтому он не может запускаться с карты памяти."
 
-#: pocketarch-installer:5822
+#: pocketarch-installer:5907
 #, python-brace-format
 msgid "{n} GB"
 msgstr "{n} ГБ"
 
-#: pocketarch-installer:5865
+#: pocketarch-installer:5950
 msgid "It holds no partitions."
 msgstr "На ней нет разделов."
 
-#: pocketarch-installer:5866
+#: pocketarch-installer:5951
 #, python-brace-format
 msgid "It holds {n} partition."
 msgid_plural "It holds {n} partitions."
@@ -1665,80 +1691,80 @@ msgstr[0] "На ней {n} раздел."
 msgstr[1] "На ней {n} раздела."
 msgstr[2] "На ней {n} разделов."
 
-#: pocketarch-installer:5868
+#: pocketarch-installer:5953
 #, python-brace-format
 msgid "Systems on it: {names}."
 msgstr "Системы на ней: {names}."
 
-#: pocketarch-installer:5883 pocketarch-installer:5890
-#: pocketarch-installer:5907 pocketarch-installer:6192
+#: pocketarch-installer:5968 pocketarch-installer:5975
+#: pocketarch-installer:5992 pocketarch-installer:6277
 msgid "Setting up the memory card"
 msgstr "Подготовка карты памяти"
 
-#: pocketarch-installer:5932
+#: pocketarch-installer:6017
 msgid "Reading the boot entries failed."
 msgstr "Не удалось прочитать пункты загрузки."
 
-#: pocketarch-installer:5934
+#: pocketarch-installer:6019
 msgid "Reading the boot entries"
 msgstr "Чтение пунктов загрузки"
 
-#: pocketarch-installer:5968
+#: pocketarch-installer:6053
 msgid "The new boot entry is not on the memory card."
 msgstr "Нового пункта загрузки нет на карте памяти."
 
-#: pocketarch-installer:5998 pocketarch-installer:6005
-#: pocketarch-installer:6210
+#: pocketarch-installer:6083 pocketarch-installer:6090
+#: pocketarch-installer:6295
 msgid "Copying the kernel"
 msgstr "Копирование ядра"
 
-#: pocketarch-installer:6074
+#: pocketarch-installer:6159
 msgid "The memory card was set up, but it does not show what was written."
 msgstr "Карта памяти подготовлена, но не показывает то, что было записано."
 
-#: pocketarch-installer:6083
+#: pocketarch-installer:6168
 msgid "The new place is not on the memory card."
 msgstr "Нового места нет на карте памяти."
 
-#: pocketarch-installer:6092 pocketarch-installer:9078
-#: pocketarch-installer:9140 pocketarch-installer:10666
+#: pocketarch-installer:6177 pocketarch-installer:9180
+#: pocketarch-installer:9242 pocketarch-installer:10768
 msgid "That is not possible"
 msgstr "Это невозможно"
 
-#: pocketarch-installer:6155 pocketarch-installer:6199
+#: pocketarch-installer:6240 pocketarch-installer:6284
 msgid "Writing PocketArch to the memory card"
 msgstr "PocketArch записывается на карту памяти"
 
-#: pocketarch-installer:6156 pocketarch-installer:6200
+#: pocketarch-installer:6241 pocketarch-installer:6285
 msgid "Checking PocketArch on the memory card"
 msgstr "Проверка PocketArch на карте памяти"
 
-#: pocketarch-installer:6284
+#: pocketarch-installer:6369
 msgid "Connect the phone to this computer with a USB-C cable."
 msgstr "Подключите телефон к этому компьютеру кабелем USB-C."
 
-#: pocketarch-installer:6285
+#: pocketarch-installer:6370
 msgid "Turn the phone off completely."
 msgstr "Полностью выключите телефон."
 
-#: pocketarch-installer:6286
+#: pocketarch-installer:6371
 msgid ""
 "Press and hold Volume down and Power at the same time until a menu appears."
 msgstr ""
 "Одновременно нажмите и удерживайте кнопку уменьшения громкости и кнопку "
 "питания, пока не появится меню."
 
-#: pocketarch-installer:6287
+#: pocketarch-installer:6372
 msgid "Select “fastboot” with Volume down and confirm with Power."
 msgstr ""
 "Выберите «fastboot» кнопкой уменьшения громкости и подтвердите кнопкой "
 "питания."
 
-#: pocketarch-installer:6288
+#: pocketarch-installer:6373
 msgid "The phone appears here by itself after a few seconds."
 msgstr "Через несколько секунд телефон сам появится здесь."
 
-#: pocketarch-installer:6330 pocketarch-installer:8764
+#: pocketarch-installer:6415 pocketarch-installer:8866
 #, python-brace-format
 msgid "{n} partition"
 msgid_plural "{n} partitions"
@@ -1746,40 +1772,40 @@ msgstr[0] "{n} раздел"
 msgstr[1] "{n} раздела"
 msgstr[2] "{n} разделов"
 
-#: pocketarch-installer:6349
+#: pocketarch-installer:6434
 msgid "All"
 msgstr "Все"
 
-#: pocketarch-installer:6435
+#: pocketarch-installer:6520
 msgid "Details"
 msgstr "Подробности"
 
-#: pocketarch-installer:6437 pocketarch-installer:6734
-#: pocketarch-installer:6811 pocketarch-installer:6847
-#: pocketarch-installer:6991 pocketarch-installer:7089
-#: pocketarch-installer:7146 pocketarch-installer:7300
-#: pocketarch-installer:7314 pocketarch-installer:7543
-#: pocketarch-installer:7564 pocketarch-installer:7899
-#: pocketarch-installer:7929 pocketarch-installer:7952
-#: pocketarch-installer:8983 pocketarch-installer:9005
-#: pocketarch-installer:9096 pocketarch-installer:9152
-#: pocketarch-installer:9174 pocketarch-installer:9190
-#: pocketarch-installer:9390 pocketarch-installer:9531
-#: pocketarch-installer:10032 pocketarch-installer:10262
-#: pocketarch-installer:10568 pocketarch-installer:10970
+#: pocketarch-installer:6522 pocketarch-installer:6819
+#: pocketarch-installer:6896 pocketarch-installer:6932
+#: pocketarch-installer:7082 pocketarch-installer:7180
+#: pocketarch-installer:7240 pocketarch-installer:7394
+#: pocketarch-installer:7408 pocketarch-installer:7645
+#: pocketarch-installer:7666 pocketarch-installer:8001
+#: pocketarch-installer:8031 pocketarch-installer:8054
+#: pocketarch-installer:9085 pocketarch-installer:9107
+#: pocketarch-installer:9198 pocketarch-installer:9254
+#: pocketarch-installer:9276 pocketarch-installer:9292
+#: pocketarch-installer:9492 pocketarch-installer:9633
+#: pocketarch-installer:10134 pocketarch-installer:10364
+#: pocketarch-installer:10670 pocketarch-installer:11072
 msgid "Cancel"
 msgstr "Отмена"
 
-#: pocketarch-installer:6450
+#: pocketarch-installer:6535
 msgid "Cancelling…"
 msgstr "Отмена…"
 
-#: pocketarch-installer:6485
+#: pocketarch-installer:6570
 #, python-brace-format
 msgid "{rate}/s, about {left} left"
 msgstr "{rate}/с, осталось около {left}"
 
-#: pocketarch-installer:6486
+#: pocketarch-installer:6571
 #, python-brace-format
 msgid "{n} minute"
 msgid_plural "{n} minutes"
@@ -1787,7 +1813,7 @@ msgstr[0] "{n} минуты"
 msgstr[1] "{n} минут"
 msgstr[2] "{n} минут"
 
-#: pocketarch-installer:6625
+#: pocketarch-installer:6710
 #, python-brace-format
 msgid ""
 "Inside the phone is {system}, not Volla OS, and the app never saw its "
@@ -1800,11 +1826,11 @@ msgstr ""
 "остаётся. Запишите правильный {name} из файла в разделе «Дополнительно», "
 "«Аварийная система»."
 
-#: pocketarch-installer:6628 pocketarch-installer:8111
+#: pocketarch-installer:6713 pocketarch-installer:8213
 msgid "the current system"
 msgstr "текущая система"
 
-#: pocketarch-installer:6633
+#: pocketarch-installer:6718
 #, python-brace-format
 msgid ""
 "Start the rescue system once more, so that the app can read which {name} the "
@@ -1813,47 +1839,47 @@ msgstr ""
 "Запустите аварийную систему ещё раз, чтобы приложение могло прочитать, какой "
 "{name} ожидает телефон."
 
-#: pocketarch-installer:6650 pocketarch-installer:8643
-#: pocketarch-installer:8701
+#: pocketarch-installer:6735 pocketarch-installer:8745
+#: pocketarch-installer:8803
 msgid "Rescue system and bootloader"
 msgstr "Система восстановления и загрузчик"
 
-#: pocketarch-installer:6654 pocketarch-installer:7378
-#: pocketarch-installer:7400
+#: pocketarch-installer:6739 pocketarch-installer:7472
+#: pocketarch-installer:7494
 msgid "Phone"
 msgstr "Телефон"
 
-#: pocketarch-installer:6656
+#: pocketarch-installer:6741
 msgid "Model"
 msgstr "Модель"
 
-#: pocketarch-installer:6657 pocketarch-installer:7378
+#: pocketarch-installer:6742 pocketarch-installer:7472
 msgid "Serial number"
 msgstr "Серийный номер"
 
-#: pocketarch-installer:6657
+#: pocketarch-installer:6742
 msgid "Chip"
 msgstr "Чип"
 
-#: pocketarch-installer:6658
+#: pocketarch-installer:6743
 msgid "Active slot"
 msgstr "Активный слот"
 
-#: pocketarch-installer:6658
+#: pocketarch-installer:6743
 msgid "Connection"
 msgstr "Подключение"
 
-#: pocketarch-installer:6680 pocketarch-installer:7146
-#: pocketarch-installer:8654
+#: pocketarch-installer:6765 pocketarch-installer:7240
+#: pocketarch-installer:8756
 msgid "Restart"
 msgstr "Перезагрузить"
 
-#: pocketarch-installer:6682 pocketarch-installer:6739
-#: pocketarch-installer:8657 pocketarch-installer:10233
+#: pocketarch-installer:6767 pocketarch-installer:6824
+#: pocketarch-installer:8759 pocketarch-installer:10335
 msgid "Unlock the bootloader"
 msgstr "Разблокировка загрузчика"
 
-#: pocketarch-installer:6683
+#: pocketarch-installer:6768
 msgid ""
 "The rescue system and restoring need an unlocked bootloader. Unlocking "
 "erases all personal data on the phone: apps, photos, messages and accounts. "
@@ -1865,51 +1891,51 @@ msgstr ""
 "сообщения и учётные записи. Данные устройства, например IMEI, сохраняются. "
 "Сначала скопируйте с телефона всё, что вам ещё нужно."
 
-#: pocketarch-installer:6689
+#: pocketarch-installer:6774
 msgid "OEM unlocking is turned on: continue with step 5."
 msgstr "Заводская разблокировка включена: переходите к шагу 5."
 
-#: pocketarch-installer:6690
+#: pocketarch-installer:6775
 msgid "OEM unlocking is not turned on yet: start with step 1."
 msgstr "Заводская разблокировка ещё не включена: начните с шага 1."
 
-#: pocketarch-installer:6696 pocketarch-installer:6760
+#: pocketarch-installer:6781 pocketarch-installer:6845
 msgid "Unlock bootloader…"
 msgstr "Разблокировать загрузчик…"
 
-#: pocketarch-installer:6720 pocketarch-installer:6796
+#: pocketarch-installer:6805 pocketarch-installer:6881
 msgid "Unlocking did not finish"
 msgstr "Разблокировка не завершена"
 
-#: pocketarch-installer:6720 pocketarch-installer:6725
-#: pocketarch-installer:6796 pocketarch-installer:6801
-#: pocketarch-installer:6840 pocketarch-installer:6978
-#: pocketarch-installer:7076 pocketarch-installer:7125
-#: pocketarch-installer:7854 pocketarch-installer:7868
-#: pocketarch-installer:8900 pocketarch-installer:9046
-#: pocketarch-installer:9078 pocketarch-installer:9140
-#: pocketarch-installer:9799 pocketarch-installer:10666
-#: pocketarch-installer:11029
+#: pocketarch-installer:6805 pocketarch-installer:6810
+#: pocketarch-installer:6881 pocketarch-installer:6886
+#: pocketarch-installer:6925 pocketarch-installer:7069
+#: pocketarch-installer:7167 pocketarch-installer:7216
+#: pocketarch-installer:7956 pocketarch-installer:7970
+#: pocketarch-installer:9002 pocketarch-installer:9148
+#: pocketarch-installer:9180 pocketarch-installer:9242
+#: pocketarch-installer:9901 pocketarch-installer:10768
+#: pocketarch-installer:11131
 msgid "Close"
 msgstr "Закрыть"
 
-#: pocketarch-installer:6723 pocketarch-installer:6799
-#: pocketarch-installer:10117
+#: pocketarch-installer:6808 pocketarch-installer:6884
+#: pocketarch-installer:10219
 msgid "Bootloader unlocked"
 msgstr "Загрузчик разблокирован"
 
-#: pocketarch-installer:6724
+#: pocketarch-installer:6809
 msgid ""
 "The data partition has been formatted. The rescue system can be started now."
 msgstr ""
 "Раздел данных отформатирован. Теперь можно запустить систему восстановления."
 
-#: pocketarch-installer:6731 pocketarch-installer:6807
-#: pocketarch-installer:10259
+#: pocketarch-installer:6816 pocketarch-installer:6892
+#: pocketarch-installer:10361
 msgid "Unlock the bootloader?"
 msgstr "Разблокировать загрузчик?"
 
-#: pocketarch-installer:6732 pocketarch-installer:10260
+#: pocketarch-installer:6817 pocketarch-installer:10362
 msgid ""
 "This erases all personal data on the phone: apps, photos, messages and "
 "accounts. It cannot be undone. The phone then asks once more; select "
@@ -1919,12 +1945,12 @@ msgstr ""
 "учётные записи. Отменить это нельзя. Затем телефон спросит ещё раз; выберите "
 "там разблокировку кнопкой уменьшения громкости и подтвердите кнопкой питания."
 
-#: pocketarch-installer:6734 pocketarch-installer:6811
-#: pocketarch-installer:10262
+#: pocketarch-installer:6819 pocketarch-installer:6896
+#: pocketarch-installer:10364
 msgid "Unlock and erase"
 msgstr "Разблокировать и удалить"
 
-#: pocketarch-installer:6740
+#: pocketarch-installer:6825
 msgid ""
 "The rescue system and restoring need an unlocked bootloader. Motorola gives "
 "out the code for it on its website. Unlocking erases all personal data on "
@@ -1936,27 +1962,27 @@ msgstr ""
 "данные на телефоне: приложения, фото, сообщения и учётные записи. Сначала "
 "скопируйте с телефона всё, что вам ещё нужно."
 
-#: pocketarch-installer:6743
+#: pocketarch-installer:6828
 msgid "Unlock data"
 msgstr "Данные для разблокировки"
 
-#: pocketarch-installer:6744
+#: pocketarch-installer:6829
 msgid "Reading…"
 msgstr "Чтение…"
 
-#: pocketarch-installer:6746
+#: pocketarch-installer:6831
 msgid "Copy"
 msgstr "Копировать"
 
-#: pocketarch-installer:6752
+#: pocketarch-installer:6837
 msgid "Open Motorola's website"
 msgstr "Открыть сайт Motorola"
 
-#: pocketarch-installer:6755
+#: pocketarch-installer:6840
 msgid "Code from Motorola's mail"
 msgstr "Код из письма Motorola"
 
-#: pocketarch-installer:6800
+#: pocketarch-installer:6885
 msgid ""
 "The phone has erased its data. The rescue system can be started now. If "
 "Android stays at “Phone is starting…” after its first start, restart it once."
@@ -1965,7 +1991,7 @@ msgstr ""
 "после первого запуска Android останавливается на сообщении о запуске "
 "телефона, перезагрузите его один раз."
 
-#: pocketarch-installer:6808
+#: pocketarch-installer:6893
 msgid ""
 "This erases all personal data on the phone: apps, photos, messages and "
 "accounts. It cannot be undone. The phone then asks once more; select “UNLOCK "
@@ -1975,11 +2001,11 @@ msgstr ""
 "учётные записи. Отменить это нельзя. Затем телефон спросит ещё раз; выберите "
 "там «UNLOCK THE BOOTLOADER» кнопками громкости и подтвердите кнопкой питания."
 
-#: pocketarch-installer:6816
+#: pocketarch-installer:6901
 msgid "Motorola firmware"
 msgstr "Прошивка Motorola"
 
-#: pocketarch-installer:6817
+#: pocketarch-installer:6902
 msgid ""
 "Writes a firmware package from Motorola the way the factory does, for "
 "example to bring Android back. Choose the unpacked package: the folder with "
@@ -1989,19 +2015,19 @@ msgstr ""
 "вернуть Android. Выберите распакованный пакет: папку с flashfile.xml. "
 "Android старше, чем на телефоне, отклоняется."
 
-#: pocketarch-installer:6820
+#: pocketarch-installer:6905
 msgid "Choose firmware folder…"
 msgstr "Выбрать папку прошивки…"
 
-#: pocketarch-installer:6826
+#: pocketarch-installer:6911
 msgid "Unpacked Motorola firmware"
 msgstr "Распакованная прошивка Motorola"
 
-#: pocketarch-installer:6840
+#: pocketarch-installer:6925
 msgid "This firmware cannot be written"
 msgstr "Эту прошивку нельзя записать"
 
-#: pocketarch-installer:6842
+#: pocketarch-installer:6927
 #, python-brace-format
 msgid ""
 "Android {android}, {version}, {size}. The phone must stay connected until it "
@@ -2011,7 +2037,7 @@ msgstr ""
 "подключённым, пока не перезагрузится сам; первый запуск занимает несколько "
 "минут."
 
-#: pocketarch-installer:6846
+#: pocketarch-installer:6931
 msgid ""
 "This erases all personal data on the phone: apps, photos, messages and "
 "accounts."
@@ -2019,23 +2045,23 @@ msgstr ""
 "Это удалит все личные данные на телефоне: приложения, фото, сообщения и "
 "учётные записи."
 
-#: pocketarch-installer:6847
+#: pocketarch-installer:6932
 msgid "Write this firmware?"
 msgstr "Записать эту прошивку?"
 
-#: pocketarch-installer:6847
+#: pocketarch-installer:6932
 msgid "Write firmware"
 msgstr "Записать прошивку"
 
-#: pocketarch-installer:6853
+#: pocketarch-installer:6938
 msgid "Writing firmware"
 msgstr "Запись прошивки"
 
-#: pocketarch-installer:6870
+#: pocketarch-installer:6955
 msgid "Firmware written"
 msgstr "Прошивка записана"
 
-#: pocketarch-installer:6871
+#: pocketarch-installer:6956
 msgid ""
 "The phone is starting. The first start takes a few minutes. If Android stays "
 "at “Phone is starting…” after the screen is unlocked, restart the phone once."
@@ -2044,18 +2070,18 @@ msgstr ""
 "разблокировки экрана Android останавливается на сообщении о запуске "
 "телефона, перезагрузите его один раз."
 
-#: pocketarch-installer:6873 pocketarch-installer:7350
-#: pocketarch-installer:9225 pocketarch-installer:9566
-#: pocketarch-installer:10066 pocketarch-installer:10371
-#: pocketarch-installer:10637
+#: pocketarch-installer:6958 pocketarch-installer:7444
+#: pocketarch-installer:9327 pocketarch-installer:9668
+#: pocketarch-installer:10168 pocketarch-installer:10473
+#: pocketarch-installer:10739
 msgid "Done"
 msgstr "Готово"
 
-#: pocketarch-installer:6875
+#: pocketarch-installer:6960
 msgid "Writing cancelled"
 msgstr "Запись отменена"
 
-#: pocketarch-installer:6876
+#: pocketarch-installer:6961
 msgid ""
 "The firmware is written only in part, so the phone may not start. Write it "
 "again from the bootloader."
@@ -2063,22 +2089,22 @@ msgstr ""
 "Прошивка записана лишь частично, поэтому телефон может не запуститься. "
 "Запишите её снова из загрузчика."
 
-#: pocketarch-installer:6877 pocketarch-installer:6879
-#: pocketarch-installer:7353 pocketarch-installer:7358
-#: pocketarch-installer:7512 pocketarch-installer:7593
-#: pocketarch-installer:9229 pocketarch-installer:9232
-#: pocketarch-installer:9432 pocketarch-installer:9435
-#: pocketarch-installer:9570 pocketarch-installer:9575
-#: pocketarch-installer:10072 pocketarch-installer:10076
-#: pocketarch-installer:10646 pocketarch-installer:10650
+#: pocketarch-installer:6962 pocketarch-installer:6964
+#: pocketarch-installer:7447 pocketarch-installer:7452
+#: pocketarch-installer:7614 pocketarch-installer:7695
+#: pocketarch-installer:9331 pocketarch-installer:9334
+#: pocketarch-installer:9534 pocketarch-installer:9537
+#: pocketarch-installer:9672 pocketarch-installer:9677
+#: pocketarch-installer:10174 pocketarch-installer:10178
+#: pocketarch-installer:10748 pocketarch-installer:10752
 msgid "Back"
 msgstr "Назад"
 
-#: pocketarch-installer:6879
+#: pocketarch-installer:6964
 msgid "The firmware was not written completely"
 msgstr "Прошивка записана не полностью"
 
-#: pocketarch-installer:6900
+#: pocketarch-installer:6985
 msgid ""
 "Runs only in memory. No partition is in use, so all of them can be backed up "
 "and restored. Restart the phone to leave the rescue system."
@@ -2087,18 +2113,18 @@ msgstr ""
 "можно скопировать и восстановить. Перезагрузите телефон, чтобы выйти из "
 "аварийной системы."
 
-#: pocketarch-installer:6902 pocketarch-installer:7596
-#: pocketarch-installer:9250
+#: pocketarch-installer:6987 pocketarch-installer:7698
+#: pocketarch-installer:9352
 msgid "Restart phone"
 msgstr "Перезагрузить телефон"
 
-#: pocketarch-installer:6905 pocketarch-installer:6931
-#: pocketarch-installer:7018 pocketarch-installer:8667
-#: pocketarch-installer:8678 pocketarch-installer:8834
+#: pocketarch-installer:6990 pocketarch-installer:7016
+#: pocketarch-installer:7109 pocketarch-installer:8769
+#: pocketarch-installer:8780 pocketarch-installer:8936
 msgid "Restart into bootloader"
 msgstr "Перезагрузить в загрузчик"
 
-#: pocketarch-installer:6912
+#: pocketarch-installer:6997
 msgid ""
 "Starts a small system only in memory; nothing is written to the phone. "
 "Afterwards all partitions can be backed up and restored. The kernel comes "
@@ -2110,21 +2136,21 @@ msgstr ""
 "берётся из загрузочного образа этого телефона, например из более ранней "
 "резервной копии или из boot.img Ubuntu Touch."
 
-#: pocketarch-installer:6915 pocketarch-installer:8441
+#: pocketarch-installer:7000 pocketarch-installer:8543
 msgid "Kernel"
 msgstr "Ядро"
 
-#: pocketarch-installer:6916 pocketarch-installer:7008
-#: pocketarch-installer:8884
+#: pocketarch-installer:7001 pocketarch-installer:7099
+#: pocketarch-installer:8986
 msgid "Choose file…"
 msgstr "Выбрать файл…"
 
-#: pocketarch-installer:6920 pocketarch-installer:6954
-#: pocketarch-installer:6991 pocketarch-installer:8878
+#: pocketarch-installer:7005 pocketarch-installer:7045
+#: pocketarch-installer:7082 pocketarch-installer:8980
 msgid "Start rescue system"
 msgstr "Запустить аварийную систему"
 
-#: pocketarch-installer:6929
+#: pocketarch-installer:7014
 msgid ""
 "For a complete backup without a running system, restart into the bootloader "
 "and start the rescue system there."
@@ -2132,13 +2158,13 @@ msgstr ""
 "Для полной резервной копии без работающей системы перезагрузите телефон в "
 "загрузчик и запустите там аварийную систему."
 
-#: pocketarch-installer:6942
+#: pocketarch-installer:7027
 msgid "Or start the rescue system once more, for example for another backup."
 msgstr ""
 "Или запустите аварийную систему ещё раз, например для ещё одной резервной "
 "копии."
 
-#: pocketarch-installer:6946 pocketarch-installer:8866
+#: pocketarch-installer:7031 pocketarch-installer:8968
 #, python-brace-format
 msgid ""
 "This phone's bootloader cannot start a system from memory. The rescue system "
@@ -2152,21 +2178,36 @@ msgstr ""
 "выбранного файла и только если он совпадает с контрольной суммой, которую "
 "ожидает телефон."
 
-#: pocketarch-installer:6978 pocketarch-installer:7125
-#: pocketarch-installer:8900
+#: pocketarch-installer:7037
+#, python-brace-format
+msgid ""
+"This phone's bootloader cannot start a system from memory. The rescue system "
+"is therefore written to {name} until you are done, and the app writes the "
+"original back afterwards: the one it read from the running system before it "
+"restarted into the bootloader, or a file you choose, and only if it matches "
+"the checksum the phone expects."
+msgstr ""
+"Загрузчик этого телефона не умеет запускать систему из памяти. Поэтому "
+"аварийная система записывается в {name}, пока вы не закончите, а затем "
+"приложение возвращает оригинал: тот, что оно прочитало из работающей системы "
+"перед перезапуском в загрузчик, или выбранный файл, и только если он "
+"совпадает с контрольной суммой, которую ожидает телефон."
+
+#: pocketarch-installer:7069 pocketarch-installer:7216
+#: pocketarch-installer:9002
 msgid "The rescue system could not be started"
 msgstr "Не удалось запустить аварийную систему"
 
-#: pocketarch-installer:6981 pocketarch-installer:7128
+#: pocketarch-installer:7072 pocketarch-installer:7219
 msgid "The rescue system is starting. The phone appears in a moment."
 msgstr "Система восстановления запускается. Телефон сейчас появится."
 
-#: pocketarch-installer:6988
+#: pocketarch-installer:7079
 #, python-brace-format
 msgid "Write the rescue system to {name}?"
 msgstr "Записать аварийную систему в {name}?"
 
-#: pocketarch-installer:6989
+#: pocketarch-installer:7080
 msgid ""
 "Until the original is written back, the phone starts only the rescue system. "
 "The app does that from the phone's page when you are done."
@@ -2174,7 +2215,7 @@ msgstr ""
 "Пока оригинал не возвращён, телефон запускает только аварийную систему. "
 "Приложение сделает это со страницы телефона, когда вы закончите."
 
-#: pocketarch-installer:6999
+#: pocketarch-installer:7090
 #, python-brace-format
 msgid ""
 "The rescue system is in {name}, so the phone does not start its own system "
@@ -2185,7 +2226,7 @@ msgstr ""
 "систему, пока не будет возвращён оригинал. Сначала сделайте резервную копию; "
 "для {name} в неё тоже попадёт оригинал."
 
-#: pocketarch-installer:7002
+#: pocketarch-installer:7093
 #, python-brace-format
 msgid ""
 "The rescue system is still in {name}, so the phone does not start its own "
@@ -2194,22 +2235,22 @@ msgstr ""
 "Аварийная система всё ещё в {name}, поэтому телефон не запустит свою "
 "систему, пока не будет возвращён оригинал."
 
-#: pocketarch-installer:7005 pocketarch-installer:7172
+#: pocketarch-installer:7096 pocketarch-installer:7266
 #, python-brace-format
 msgid "Original {name}"
 msgstr "Исходный {name}"
 
-#: pocketarch-installer:7005 pocketarch-installer:7172
-#: pocketarch-installer:8599
+#: pocketarch-installer:7096 pocketarch-installer:7266
+#: pocketarch-installer:8701
 msgid "Searching…"
 msgstr "Поиск…"
 
-#: pocketarch-installer:7012 pocketarch-installer:8695
-#: pocketarch-installer:9247
+#: pocketarch-installer:7103 pocketarch-installer:8797
+#: pocketarch-installer:9349
 msgid "Write original back and restart"
 msgstr "Вернуть оригинал и перезагрузить"
 
-#: pocketarch-installer:7031
+#: pocketarch-installer:7122
 msgid ""
 "Not found on the update server. Choose the init_boot.img or the full update "
 "package of the installed system."
@@ -2217,32 +2258,32 @@ msgstr ""
 "Не найдено на сервере обновлений. Выберите init_boot.img или полный пакет "
 "обновления установленной системы."
 
-#: pocketarch-installer:7035 pocketarch-installer:7220
+#: pocketarch-installer:7126 pocketarch-installer:7314
 #, python-brace-format
 msgid "{source}, checksum matches"
 msgstr "{source}, контрольная сумма совпадает"
 
-#: pocketarch-installer:7040
+#: pocketarch-installer:7131
 msgid "Original image or update package"
 msgstr "Исходный образ или пакет обновления"
 
-#: pocketarch-installer:7048
+#: pocketarch-installer:7139
 msgid "Checking…"
 msgstr "Проверка…"
 
-#: pocketarch-installer:7076
+#: pocketarch-installer:7167
 msgid "The original was not written back"
 msgstr "Оригинал не был возвращён"
 
-#: pocketarch-installer:7079
+#: pocketarch-installer:7170
 msgid "The original is back; the phone is starting its own system."
 msgstr "Оригинал возвращён; телефон запускает свою систему."
 
-#: pocketarch-installer:7086
+#: pocketarch-installer:7177
 msgid "Write the original back?"
 msgstr "Вернуть оригинал?"
 
-#: pocketarch-installer:7087
+#: pocketarch-installer:7178
 #, python-brace-format
 msgid ""
 "The phone restarts into the bootloader, gets the original {name} and then "
@@ -2251,52 +2292,52 @@ msgstr ""
 "Телефон перезагрузится в загрузчик, получит исходный {name} и затем запустит "
 "свою систему. Аварийной системы после этого не будет."
 
-#: pocketarch-installer:7089
+#: pocketarch-installer:7180
 msgid "Write back and restart"
 msgstr "Вернуть и перезагрузить"
 
-#: pocketarch-installer:7095 pocketarch-installer:8883
+#: pocketarch-installer:7186 pocketarch-installer:8985
 msgid ""
 "No boot image found in the backups of this phone. Choose a boot image file."
 msgstr ""
 "В резервных копиях этого телефона не найден загрузочный образ. Выберите файл "
 "загрузочного образа."
 
-#: pocketarch-installer:7100
+#: pocketarch-installer:7191
 msgid "Boot image with kernel"
 msgstr "Загрузочный образ с ядром"
 
-#: pocketarch-installer:7112
+#: pocketarch-installer:7203
 msgid "This file is not a boot image with a kernel."
 msgstr "Этот файл не является загрузочным образом с ядром."
 
-#: pocketarch-installer:7135
+#: pocketarch-installer:7226
 msgid "Restart into bootloader?"
 msgstr "Перезагрузить в загрузчик?"
 
-#: pocketarch-installer:7135
+#: pocketarch-installer:7226
 msgid "Restart phone?"
 msgstr "Перезагрузить телефон?"
 
-#: pocketarch-installer:7136
+#: pocketarch-installer:7227
 msgid "The phone restarts into the bootloader (fastboot mode)."
 msgstr "Телефон перезагрузится в загрузчик (режим fastboot)."
 
-#: pocketarch-installer:7137
+#: pocketarch-installer:7228
 msgid "The phone restarts into its normal system."
 msgstr "Телефон перезагрузится в обычную систему."
 
-#: pocketarch-installer:7144 pocketarch-installer:7588
-#: pocketarch-installer:8719 pocketarch-installer:8853
-#: pocketarch-installer:10660
+#: pocketarch-installer:7238 pocketarch-installer:7690
+#: pocketarch-installer:8821 pocketarch-installer:8955
+#: pocketarch-installer:10762
 msgid "The phone is restarting"
 msgstr "Телефон перезагружается"
 
-#: pocketarch-installer:7157 pocketarch-installer:7200
+#: pocketarch-installer:7251 pocketarch-installer:7294
 msgid "Create backup"
 msgstr "Создать резервную копию"
 
-#: pocketarch-installer:7170
+#: pocketarch-installer:7264
 #, python-brace-format
 msgid ""
 "The rescue system is in {name}. The backup gets the original of {name} as "
@@ -2305,49 +2346,49 @@ msgstr ""
 "Система восстановления находится в {name}. Резервная копия получит и "
 "оригинал {name}, если он найдётся."
 
-#: pocketarch-installer:7182 pocketarch-installer:8725
+#: pocketarch-installer:7276 pocketarch-installer:8827
 msgid "Storage location"
 msgstr "Место хранения"
 
-#: pocketarch-installer:7184 pocketarch-installer:8727
+#: pocketarch-installer:7278 pocketarch-installer:8829
 msgid "Change…"
 msgstr "Изменить…"
 
-#: pocketarch-installer:7189 pocketarch-installer:8454
+#: pocketarch-installer:7283 pocketarch-installer:8556
 msgid "Partitions"
 msgstr "Разделы"
 
-#: pocketarch-installer:7190 pocketarch-installer:10139
+#: pocketarch-installer:7284 pocketarch-installer:10241
 msgid "One moment…"
 msgstr "Минутку…"
 
-#: pocketarch-installer:7217
+#: pocketarch-installer:7311
 msgid "Not found on the update server; the backup is made without it."
 msgstr "Не найден на сервере обновлений; резервная копия создаётся без него."
 
-#: pocketarch-installer:7227 pocketarch-installer:7458
+#: pocketarch-installer:7321 pocketarch-installer:7552
 #, python-brace-format
 msgid "Could not read the partition list: {error}"
 msgstr "Не удалось прочитать список разделов: {error}"
 
-#: pocketarch-installer:7232
+#: pocketarch-installer:7326
 msgid "What is backed up"
 msgstr "Что сохраняется"
 
-#: pocketarch-installer:7233
+#: pocketarch-installer:7327
 msgid "Everything PocketArch overwrites"
 msgstr "Всё, что перезапишет PocketArch"
 
-#: pocketarch-installer:7233
+#: pocketarch-installer:7327
 #, python-brace-format
 msgid "{size}; packed, the backup is mostly much smaller."
 msgstr "{size}; в сжатом виде копия обычно намного меньше."
 
-#: pocketarch-installer:7248
+#: pocketarch-installer:7342
 msgid "backup only"
 msgstr "только резервное копирование"
 
-#: pocketarch-installer:7266 pocketarch-installer:7495
+#: pocketarch-installer:7360 pocketarch-installer:7597
 #, python-brace-format
 msgid "{n} partition selected, {size}"
 msgid_plural "{n} partitions selected, {size}"
@@ -2355,21 +2396,21 @@ msgstr[0] "Выбран {n} раздел, {size}"
 msgstr[1] "Выбрано {n} раздела, {size}"
 msgstr[2] "Выбрано {n} разделов, {size}"
 
-#: pocketarch-installer:7271
+#: pocketarch-installer:7365
 #, python-brace-format
 msgid "Waiting for the original of {name}…"
 msgstr "Ожидание оригинала {name}…"
 
-#: pocketarch-installer:7273
+#: pocketarch-installer:7367
 #, python-brace-format
 msgid "{size} to back up"
 msgstr "{size} для сохранения"
 
-#: pocketarch-installer:7277
+#: pocketarch-installer:7371
 msgid "Getting the last part from the update server…"
 msgstr "Получение последней части с сервера обновлений…"
 
-#: pocketarch-installer:7279
+#: pocketarch-installer:7373
 msgid ""
 "A part is not on the update server, so this backup is no way back. Advanced "
 "in the menu has more ways."
@@ -2377,11 +2418,11 @@ msgstr ""
 "Части нет на сервере обновлений, поэтому эта копия не позволит вернуться. В "
 "разделе «Дополнительно» в меню есть другие способы."
 
-#: pocketarch-installer:7296
+#: pocketarch-installer:7390
 msgid "Some partitions are in use"
 msgstr "Некоторые разделы используются"
 
-#: pocketarch-installer:7297
+#: pocketarch-installer:7391
 #, python-brace-format
 msgid ""
 "{names} are mounted by the running system and can change while they are "
@@ -2392,15 +2433,15 @@ msgstr ""
 "Их резервная копия может оказаться несогласованной. Для согласованной "
 "резервной копии запустите аварийную систему из загрузчика."
 
-#: pocketarch-installer:7300
+#: pocketarch-installer:7394
 msgid "Back up anyway"
 msgstr "Всё равно создать копию"
 
-#: pocketarch-installer:7310
+#: pocketarch-installer:7404
 msgid "Possibly not enough space"
 msgstr "Возможно, недостаточно места"
 
-#: pocketarch-installer:7311
+#: pocketarch-installer:7405
 #, python-brace-format
 msgid ""
 "The selected partitions hold {total}, but only {free} are free in {dir}. "
@@ -2409,36 +2450,36 @@ msgstr ""
 "Выбранные разделы занимают {total}, но в {dir} свободно только {free}. "
 "Резервные копии сжимаются и часто намного меньше. Всё равно продолжить?"
 
-#: pocketarch-installer:7314 pocketarch-installer:10070
-#: pocketarch-installer:10189 pocketarch-installer:10642
+#: pocketarch-installer:7408 pocketarch-installer:10172
+#: pocketarch-installer:10291 pocketarch-installer:10744
 msgid "Continue"
 msgstr "Продолжить"
 
-#: pocketarch-installer:7324
+#: pocketarch-installer:7418
 msgid "Creating backup"
 msgstr "Создание резервной копии"
 
-#: pocketarch-installer:7348
+#: pocketarch-installer:7442
 msgid "Backup created"
 msgstr "Резервная копия создана"
 
-#: pocketarch-installer:7349 pocketarch-installer:7390
+#: pocketarch-installer:7443 pocketarch-installer:7484
 msgid "Show folder"
 msgstr "Показать папку"
 
-#: pocketarch-installer:7352
+#: pocketarch-installer:7446
 msgid "Backup cancelled"
 msgstr "Резервное копирование отменено"
 
-#: pocketarch-installer:7352
+#: pocketarch-installer:7446
 msgid "Nothing was saved."
 msgstr "Ничего не сохранено."
 
-#: pocketarch-installer:7355
+#: pocketarch-installer:7449
 msgid "Backup failed"
 msgstr "Ошибка резервного копирования"
 
-#: pocketarch-installer:7356
+#: pocketarch-installer:7450
 #, python-brace-format
 msgid ""
 "{error}\n"
@@ -2449,127 +2490,127 @@ msgstr ""
 "\n"
 "Уже сохранённые разделы остаются в {dir}."
 
-#: pocketarch-installer:7373
+#: pocketarch-installer:7467
 msgid "Backup"
 msgstr "Резервная копия"
 
-#: pocketarch-installer:7379
+#: pocketarch-installer:7473
 msgid "Created"
 msgstr "Создана"
 
-#: pocketarch-installer:7380
+#: pocketarch-installer:7474
 msgid "Size on disk"
 msgstr "Размер на диске"
 
-#: pocketarch-installer:7380
+#: pocketarch-installer:7474
 msgid "Folder"
 msgstr "Папка"
 
-#: pocketarch-installer:7383
+#: pocketarch-installer:7477
 msgid "Incomplete"
 msgstr "Неполная"
 
-#: pocketarch-installer:7383
+#: pocketarch-installer:7477
 msgid "This backup was interrupted. Only the listed partitions were saved."
 msgstr ""
 "Создание этой резервной копии было прервано. Сохранены только перечисленные "
 "разделы."
 
-#: pocketarch-installer:7389
+#: pocketarch-installer:7483
 msgid "Check backup"
 msgstr "Проверить резервную копию"
 
-#: pocketarch-installer:7392
+#: pocketarch-installer:7486
 msgid "Delete backup"
 msgstr "Удалить резервную копию"
 
-#: pocketarch-installer:7398 pocketarch-installer:7564
+#: pocketarch-installer:7492 pocketarch-installer:7666
 msgid "Restore"
 msgstr "Восстановить"
 
-#: pocketarch-installer:7399
+#: pocketarch-installer:7493
 msgid "Select a connected phone and the partitions to write back."
 msgstr "Выберите подключённый телефон и разделы для обратной записи."
 
-#: pocketarch-installer:7411
+#: pocketarch-installer:7505
 msgid "Restore…"
 msgstr "Восстановить…"
 
-#: pocketarch-installer:7432
+#: pocketarch-installer:7526
 msgid "No phone connected"
 msgstr "Телефон не подключён"
 
-#: pocketarch-installer:7474
+#: pocketarch-installer:7576
 msgid "bootloader, only with confirmation"
 msgstr "загрузчик, только с подтверждением"
 
-#: pocketarch-installer:7476
+#: pocketarch-installer:7578
 msgid "saved while in use"
 msgstr "сохранён во время работы"
 
-#: pocketarch-installer:7478
+#: pocketarch-installer:7580
 msgid "Connect a phone to restore."
 msgstr "Подключите телефон для восстановления."
 
-#: pocketarch-installer:7493
+#: pocketarch-installer:7595
 msgid "Connect the phone with a USB cable to restore this backup."
 msgstr ""
 "Подключите телефон кабелем USB, чтобы восстановить эту резервную копию."
 
-#: pocketarch-installer:7501
+#: pocketarch-installer:7603
 msgid "Checking backup"
 msgstr "Проверка резервной копии"
 
-#: pocketarch-installer:7514
+#: pocketarch-installer:7616
 msgid "Check failed"
 msgstr "Ошибка проверки"
 
-#: pocketarch-installer:7516
+#: pocketarch-installer:7618
 msgid "Check cancelled"
 msgstr "Проверка отменена"
 
-#: pocketarch-installer:7518
+#: pocketarch-installer:7620
 msgid "Backup damaged"
 msgstr "Резервная копия повреждена"
 
-#: pocketarch-installer:7519
+#: pocketarch-installer:7621
 #, python-brace-format
 msgid "These partitions do not match their checksum: {names}"
 msgstr "У этих разделов не совпадает контрольная сумма: {names}"
 
-#: pocketarch-installer:7522
+#: pocketarch-installer:7624
 msgid "Backup is intact"
 msgstr "Резервная копия в порядке"
 
-#: pocketarch-installer:7522
+#: pocketarch-installer:7624
 msgid "All partitions match their checksums."
 msgstr "Контрольные суммы всех разделов совпадают."
 
-#: pocketarch-installer:7533
+#: pocketarch-installer:7635
 msgid "Backup deleted"
 msgstr "Резервная копия удалена"
 
-#: pocketarch-installer:7535
+#: pocketarch-installer:7637
 #, python-brace-format
 msgid "The backup could not be deleted completely: {error}"
 msgstr "Не удалось полностью удалить резервную копию: {error}"
 
-#: pocketarch-installer:7540
+#: pocketarch-installer:7642
 msgid "Delete backup?"
 msgstr "Удалить резервную копию?"
 
-#: pocketarch-installer:7541
+#: pocketarch-installer:7643
 #, python-brace-format
 msgid "The backup from {date} is deleted from {dir}. This cannot be undone."
 msgstr ""
 "Резервная копия от {date} будет удалена из {dir}. Это действие нельзя "
 "отменить."
 
-#: pocketarch-installer:7543
+#: pocketarch-installer:7645
 msgid "Delete"
 msgstr "Удалить"
 
-#: pocketarch-installer:7549
+#: pocketarch-installer:7651
 #, python-brace-format
 msgid ""
 "The current content of these partitions on the {device} is overwritten: "
@@ -2582,7 +2623,7 @@ msgstr ""
 "\n"
 "Это действие нельзя отменить. Не отсоединяйте кабель до завершения."
 
-#: pocketarch-installer:7553
+#: pocketarch-installer:7655
 #, python-brace-format
 msgid ""
 "Note: this backup was made on a different phone (serial number {serial})."
@@ -2590,7 +2631,7 @@ msgstr ""
 "Примечание: эта резервная копия создана на другом телефоне (серийный номер "
 "{serial})."
 
-#: pocketarch-installer:7558
+#: pocketarch-installer:7660
 #, python-brace-format
 msgid ""
 "{names} belong to the bootloader and its security settings. Writing an older "
@@ -2604,11 +2645,11 @@ msgstr ""
 "заблокировать загрузчик. Восстанавливайте их, только если они соответствуют "
 "установленной сейчас системе."
 
-#: pocketarch-installer:7562
+#: pocketarch-installer:7664
 msgid "I understand the risk"
 msgstr "Я понимаю риск"
 
-#: pocketarch-installer:7563
+#: pocketarch-installer:7665
 #, python-brace-format
 msgid "Restore {n} partition?"
 msgid_plural "Restore {n} partitions?"
@@ -2616,23 +2657,23 @@ msgstr[0] "Восстановить {n} раздел?"
 msgstr[1] "Восстановить {n} раздела?"
 msgstr[2] "Восстановить {n} разделов?"
 
-#: pocketarch-installer:7573
+#: pocketarch-installer:7675
 msgid "Restoring backup"
 msgstr "Восстановление резервной копии"
 
-#: pocketarch-installer:7595
+#: pocketarch-installer:7697
 msgid "Backup restored"
 msgstr "Резервная копия восстановлена"
 
-#: pocketarch-installer:7595
+#: pocketarch-installer:7697
 msgid "Restart the phone to use the restored partitions."
 msgstr "Перезагрузите телефон, чтобы использовать восстановленные разделы."
 
-#: pocketarch-installer:7598
+#: pocketarch-installer:7700
 msgid "Restore cancelled"
 msgstr "Восстановление отменено"
 
-#: pocketarch-installer:7599
+#: pocketarch-installer:7701
 msgid ""
 "The partition being written may now be incomplete. Restore it again before "
 "restarting the phone."
@@ -2640,15 +2681,15 @@ msgstr ""
 "Записываемый раздел теперь может быть неполным. Восстановите его ещё раз "
 "перед перезагрузкой телефона."
 
-#: pocketarch-installer:7602
+#: pocketarch-installer:7704
 msgid "Restore failed"
 msgstr "Ошибка восстановления"
 
-#: pocketarch-installer:7619 pocketarch-installer:8842
+#: pocketarch-installer:7721 pocketarch-installer:8944
 msgid "Back up first"
 msgstr "Сначала создайте резервную копию"
 
-#: pocketarch-installer:7620
+#: pocketarch-installer:7722
 msgid ""
 "A backup made in this run of the rescue system counts: of these partitions "
 "alone, or of the whole phone."
@@ -2656,43 +2697,43 @@ msgstr ""
 "Засчитывается резервная копия, сделанная в этом запуске аварийной системы: "
 "только этих разделов или всего телефона."
 
-#: pocketarch-installer:7621
+#: pocketarch-installer:7723
 msgid "A backup made in this run of the rescue system holds them."
 msgstr ""
 "Они есть в резервной копии, сделанной в этом запуске аварийной системы."
 
-#: pocketarch-installer:7624
+#: pocketarch-installer:7726
 msgid "Erased when the bootloader was unlocked: nothing to back up"
 msgstr "Стёрт при разблокировке загрузчика: сохранять нечего"
 
-#: pocketarch-installer:7626
+#: pocketarch-installer:7728
 msgid "Backed up"
 msgstr "Сохранён"
 
-#: pocketarch-installer:7628
+#: pocketarch-installer:7730
 msgid ""
 "Not backed up yet. It counts with the original only, not with the rescue "
 "system."
 msgstr ""
 "Ещё не сохранён. Засчитывается только с оригиналом, не с аварийной системой."
 
-#: pocketarch-installer:7630 pocketarch-installer:10516
+#: pocketarch-installer:7732 pocketarch-installer:10618
 msgid "Not backed up yet"
 msgstr "Ещё не сохранён"
 
-#: pocketarch-installer:7636
+#: pocketarch-installer:7738
 msgid "Back up these partitions…"
 msgstr "Сохранить эти разделы…"
 
-#: pocketarch-installer:7639
+#: pocketarch-installer:7741
 msgid "Back up the whole phone…"
 msgstr "Сохранить весь телефон…"
 
-#: pocketarch-installer:7672 pocketarch-installer:7673
+#: pocketarch-installer:7774 pocketarch-installer:7775
 msgid "Restart the phone into its normal system (Volla OS or Android)."
 msgstr "Перезагрузите телефон в обычную систему (Volla OS или Android)."
 
-#: pocketarch-installer:7674
+#: pocketarch-installer:7776
 msgid ""
 "Open Settings → About phone and tap “Build number” seven times until the "
 "developer options are turned on."
@@ -2700,13 +2741,13 @@ msgstr ""
 "Откройте Настройки → О телефоне и нажмите семь раз на «Номер сборки», пока "
 "не включатся параметры разработчика."
 
-#: pocketarch-installer:7676 pocketarch-installer:10188
+#: pocketarch-installer:7778 pocketarch-installer:10290
 msgid "Open Settings → System → Developer options and turn on “OEM unlocking”."
 msgstr ""
 "Откройте Настройки → Система → Для разработчиков и включите «Заводская "
 "разблокировка»."
 
-#: pocketarch-installer:7677
+#: pocketarch-installer:7779
 msgid ""
 "Start the bootloader again: turn the phone off, hold Volume down and Power "
 "until a menu appears, select “fastboot” with Volume down and confirm with "
@@ -2716,7 +2757,7 @@ msgstr ""
 "громкости и кнопку питания, пока не появится меню, выберите «fastboot» "
 "кнопкой уменьшения громкости и подтвердите кнопкой питания."
 
-#: pocketarch-installer:7679
+#: pocketarch-installer:7781
 msgid ""
 "Click “Unlock bootloader” below, then on the phone select unlocking with "
 "Volume down and confirm with Power."
@@ -2724,7 +2765,7 @@ msgstr ""
 "Нажмите ниже «Разблокировать загрузчик», затем на телефоне выберите "
 "разблокировку кнопкой уменьшения громкости и подтвердите кнопкой питания."
 
-#: pocketarch-installer:7681
+#: pocketarch-installer:7783
 msgid ""
 "The app then formats the data partition. Without this step Volla OS keeps "
 "restarting."
@@ -2732,7 +2773,7 @@ msgstr ""
 "Затем приложение отформатирует раздел данных. Без этого шага Volla OS будет "
 "постоянно перезагружаться."
 
-#: pocketarch-installer:7688
+#: pocketarch-installer:7790
 msgid ""
 "In Android, open Settings → About phone and tap “Build number” seven times "
 "until the developer options are turned on."
@@ -2740,7 +2781,7 @@ msgstr ""
 "В Android откройте Настройки → О телефоне и нажмите семь раз на «Номер "
 "сборки», пока не включатся параметры разработчика."
 
-#: pocketarch-installer:7690
+#: pocketarch-installer:7792
 msgid ""
 "Connect the phone to the internet, then open Settings → System → Developer "
 "options and turn on “OEM unlocking”."
@@ -2748,7 +2789,7 @@ msgstr ""
 "Подключите телефон к интернету, затем откройте Настройки → Система → Для "
 "разработчиков и включите «Заводская разблокировка»."
 
-#: pocketarch-installer:7692
+#: pocketarch-installer:7794
 msgid ""
 "Start the bootloader: turn the phone off, then hold Volume down and Power "
 "until it appears."
@@ -2756,7 +2797,7 @@ msgstr ""
 "Запустите загрузчик: выключите телефон, затем удерживайте кнопку уменьшения "
 "громкости и кнопку питания, пока он не появится."
 
-#: pocketarch-installer:7693
+#: pocketarch-installer:7795
 msgid ""
 "Open Motorola's website below and sign in. If it asks for it, register the "
 "phone with its IMEI (Settings → About phone)."
@@ -2764,7 +2805,7 @@ msgstr ""
 "Откройте ниже сайт Motorola и войдите. Если сайт попросит, зарегистрируйте "
 "телефон по его IMEI (Настройки → О телефоне)."
 
-#: pocketarch-installer:7695
+#: pocketarch-installer:7797
 msgid ""
 "Paste the unlock data into the field under “Make sure your device is "
 "unlockable”, click “Can my device be unlocked?”, agree and request the "
@@ -2776,7 +2817,7 @@ msgstr ""
 "ключ разблокировки. Если кнопка ничего не делает, откройте страницу в Google "
 "Chrome или Chromium."
 
-#: pocketarch-installer:7698
+#: pocketarch-installer:7800
 msgid ""
 "Motorola sends the code by mail. Enter it below and click “Unlock "
 "bootloader”."
@@ -2784,86 +2825,86 @@ msgstr ""
 "Motorola присылает код по почте. Введите его ниже и нажмите «Разблокировать "
 "загрузчик»."
 
-#: pocketarch-installer:7704
+#: pocketarch-installer:7806
 msgid "On the phone"
 msgstr "На телефоне"
 
-#: pocketarch-installer:7713
+#: pocketarch-installer:7815
 msgid "Android or Volla OS"
 msgstr "Android или Volla OS"
 
-#: pocketarch-installer:7713 pocketarch-installer:8425
+#: pocketarch-installer:7815 pocketarch-installer:8527
 msgid "The version shows once the rescue system runs."
 msgstr "Версия появится, когда запустится аварийная система."
 
-#: pocketarch-installer:7722
+#: pocketarch-installer:7824
 msgid "No memory card found."
 msgstr "Карта памяти не найдена."
 
-#: pocketarch-installer:7724 pocketarch-installer:8357
-#: pocketarch-installer:8520
+#: pocketarch-installer:7826 pocketarch-installer:8459
+#: pocketarch-installer:8622
 #, python-brace-format
 msgid "{size}, of which {free} are free"
 msgstr "{size}, из них свободно {free}"
 
-#: pocketarch-installer:7739
+#: pocketarch-installer:7841
 #, python-brace-format
 msgid "System: partition {number}, {size}"
 msgstr "Система: раздел {number}, {size}"
 
-#: pocketarch-installer:7741
+#: pocketarch-installer:7843
 #, python-brace-format
 msgid "Data: partition {number}, {size}"
 msgstr "Данные: раздел {number}, {size}"
 
-#: pocketarch-installer:7746 pocketarch-installer:8294
-#: pocketarch-installer:8443 pocketarch-installer:8513
+#: pocketarch-installer:7848 pocketarch-installer:8396
+#: pocketarch-installer:8545 pocketarch-installer:8615
 msgid "running now"
 msgstr "работает сейчас"
 
-#: pocketarch-installer:7755 pocketarch-installer:8255
-#: pocketarch-installer:8429
+#: pocketarch-installer:7857 pocketarch-installer:8357
+#: pocketarch-installer:8531
 msgid "no system found"
 msgstr "система не найдена"
 
-#: pocketarch-installer:7763 pocketarch-installer:8455
+#: pocketarch-installer:7865 pocketarch-installer:8557
 msgid "Data"
 msgstr "Данные"
 
-#: pocketarch-installer:7765 pocketarch-installer:8287
-#: pocketarch-installer:8949
+#: pocketarch-installer:7867 pocketarch-installer:8389
+#: pocketarch-installer:9051
 #, python-brace-format
 msgid "{used} of {size} in use"
 msgstr "занято {used} из {size}"
 
-#: pocketarch-installer:7767
+#: pocketarch-installer:7869
 #, python-brace-format
 msgid "{label}: partition {number}, {size}"
 msgstr "{label}: раздел {number}, {size}"
 
-#: pocketarch-installer:7787
+#: pocketarch-installer:7889
 #, python-brace-format
 msgid "{others} starts with the kernel of this system. It stays in place."
 msgstr ""
 "С ядром этой системы запускается: {others}. Ядро остаётся на своём месте."
 
-#: pocketarch-installer:7791
+#: pocketarch-installer:7893
 msgid "Install a system here"
 msgstr "Установить систему сюда"
 
-#: pocketarch-installer:7792
+#: pocketarch-installer:7894
 msgid "Replaces the system on this place with an image file. The kernel stays."
 msgstr "Заменяет систему на этом месте файлом образа. Ядро остаётся."
 
-#: pocketarch-installer:7793 pocketarch-installer:9028
+#: pocketarch-installer:7895 pocketarch-installer:9130
 msgid "Choose image…"
 msgstr "Выбрать образ…"
 
-#: pocketarch-installer:7802
+#: pocketarch-installer:7904
 msgid "Move this system"
 msgstr "Переместить эту систему"
 
-#: pocketarch-installer:7803
+#: pocketarch-installer:7905
 msgid ""
 "Copies it to another place. This place stays as it is until you use it for "
 "something else."
@@ -2871,19 +2912,19 @@ msgstr ""
 "Копирует её на другое место. Это место остаётся без изменений, пока вы не "
 "используете его для чего-то другого."
 
-#: pocketarch-installer:7806
+#: pocketarch-installer:7908
 msgid "Free partitions"
 msgstr "Свободные разделы"
 
-#: pocketarch-installer:7812
+#: pocketarch-installer:7914
 msgid "There is no other place on this memory card."
 msgstr "На этой карте памяти нет другого места."
 
-#: pocketarch-installer:7816
+#: pocketarch-installer:7918
 msgid "Swap places"
 msgstr "Поменять местами"
 
-#: pocketarch-installer:7817
+#: pocketarch-installer:7919
 msgid ""
 "Both systems change places, through copies on this PC. They stay there until "
 "you delete them."
@@ -2891,41 +2932,41 @@ msgstr ""
 "Обе системы меняются местами с помощью копий на этом PC. Копии остаются там, "
 "пока вы их не удалите."
 
-#: pocketarch-installer:7841 pocketarch-installer:9032
+#: pocketarch-installer:7943 pocketarch-installer:9134
 msgid "Image of a system"
 msgstr "Образ системы"
 
-#: pocketarch-installer:7848 pocketarch-installer:9039
+#: pocketarch-installer:7950 pocketarch-installer:9141
 msgid "Checking the image…"
 msgstr "Проверка образа…"
 
-#: pocketarch-installer:7854 pocketarch-installer:7868
-#: pocketarch-installer:9046 pocketarch-installer:9799
+#: pocketarch-installer:7956 pocketarch-installer:7970
+#: pocketarch-installer:9148 pocketarch-installer:9901
 msgid "This image cannot be installed"
 msgstr "Этот образ нельзя установить"
 
-#: pocketarch-installer:7871
+#: pocketarch-installer:7973
 msgid "Name in the boot menu"
 msgstr "Название в меню загрузки"
 
-#: pocketarch-installer:7875
+#: pocketarch-installer:7977
 msgid "Empty the data of the old system"
 msgstr "Очистить данные старой системы"
 
-#: pocketarch-installer:7876
+#: pocketarch-installer:7978
 msgid "Old data rarely fits another system."
 msgstr "Старые данные редко подходят другой системе."
 
-#: pocketarch-installer:7878 pocketarch-installer:7904
-#: pocketarch-installer:8968
+#: pocketarch-installer:7980 pocketarch-installer:8006
+#: pocketarch-installer:9070
 msgid "Keep a copy on this PC"
 msgstr "Сохранить копию на этом PC"
 
-#: pocketarch-installer:7879
+#: pocketarch-installer:7981
 msgid "The way back if the new system does not start."
 msgstr "Путь назад, если новая система не запустится."
 
-#: pocketarch-installer:7881
+#: pocketarch-installer:7983
 #, python-brace-format
 msgid ""
 "{new} goes to partitions {system} and {data}, which get a new entry in the "
@@ -2934,37 +2975,37 @@ msgstr ""
 "Система {new} будет записана в разделы {system} и {data}, для которых "
 "появится новый пункт в меню загрузки."
 
-#: pocketarch-installer:7883
+#: pocketarch-installer:7985
 #, python-brace-format
 msgid "{old} on partition {number} will be overwritten with {new}."
 msgstr "Система {old} в разделе {number} будет перезаписана системой {new}."
 
-#: pocketarch-installer:7893
+#: pocketarch-installer:7995
 msgid "Installing a system"
 msgstr "Установка системы"
 
-#: pocketarch-installer:7895 pocketarch-installer:9091
+#: pocketarch-installer:7997 pocketarch-installer:9193
 msgid "The system is installed"
 msgstr "Система установлена"
 
-#: pocketarch-installer:7896
+#: pocketarch-installer:7998
 msgid "Restart the phone and choose it in the boot menu."
 msgstr "Перезагрузите телефон и выберите её в меню загрузки."
 
-#: pocketarch-installer:7898
+#: pocketarch-installer:8000
 #, python-brace-format
 msgid "Install {name}?"
 msgstr "Установить {name}?"
 
-#: pocketarch-installer:7899 pocketarch-installer:9617
+#: pocketarch-installer:8001 pocketarch-installer:9719
 msgid "Install"
 msgstr "Установить"
 
-#: pocketarch-installer:7905
+#: pocketarch-installer:8007
 msgid "The way back for what is overwritten."
 msgstr "Путь назад для того, что будет перезаписано."
 
-#: pocketarch-installer:7908
+#: pocketarch-installer:8010
 #, python-brace-format
 msgid ""
 "{old} will be overwritten and leaves the boot menu. {new} then starts from "
@@ -2973,12 +3014,12 @@ msgstr ""
 "Система {old} будет перезаписана и исчезнет из меню загрузки. Затем система "
 "{new} будет запускаться оттуда."
 
-#: pocketarch-installer:7911
+#: pocketarch-installer:8013
 #, python-brace-format
 msgid "{new} then starts from partitions {system} and {data}."
 msgstr "Затем система {new} будет запускаться с разделов {system} и {data}."
 
-#: pocketarch-installer:7915
+#: pocketarch-installer:8017
 #, python-brace-format
 msgid ""
 "For copying, the file system on partition {numbers} is made smaller for a "
@@ -2987,15 +3028,15 @@ msgstr ""
 "Для копирования файловая система в разделе {numbers} будет временно "
 "уменьшена. Её содержимое не изменится."
 
-#: pocketarch-installer:7923
+#: pocketarch-installer:8025
 msgid "Moving a system"
 msgstr "Перемещение системы"
 
-#: pocketarch-installer:7925
+#: pocketarch-installer:8027
 msgid "The system is moved"
 msgstr "Система перемещена"
 
-#: pocketarch-installer:7925
+#: pocketarch-installer:8027
 msgid ""
 "Restart the phone and check that it starts. The old partitions stay as they "
 "are until you use them."
@@ -3003,16 +3044,16 @@ msgstr ""
 "Перезагрузите телефон и проверьте, что она запускается. Старые разделы "
 "остаются без изменений, пока вы их не используете."
 
-#: pocketarch-installer:7928
+#: pocketarch-installer:8030
 #, python-brace-format
 msgid "Move {name}?"
 msgstr "Переместить {name}?"
 
-#: pocketarch-installer:7929
+#: pocketarch-installer:8031
 msgid "Move"
 msgstr "Переместить"
 
-#: pocketarch-installer:7934
+#: pocketarch-installer:8036
 #, python-brace-format
 msgid ""
 "{a} and {b} change places. Both are first copied to this PC and checked; "
@@ -3022,15 +3063,15 @@ msgstr ""
 "PC и проверены; только после этого что-либо будет перезаписано. Если процесс "
 "остановится, его можно продолжить с этого момента."
 
-#: pocketarch-installer:7948 pocketarch-installer:9160
+#: pocketarch-installer:8050 pocketarch-installer:9262
 msgid "Swapping systems"
 msgstr "Обмен систем местами"
 
-#: pocketarch-installer:7948 pocketarch-installer:9161
+#: pocketarch-installer:8050 pocketarch-installer:9263
 msgid "The systems have swapped places"
 msgstr "Системы поменялись местами"
 
-#: pocketarch-installer:7949 pocketarch-installer:9162
+#: pocketarch-installer:8051 pocketarch-installer:9264
 msgid ""
 "Restart the phone and check that both start. The copies stay on this PC "
 "until you delete them."
@@ -3038,24 +3079,24 @@ msgstr ""
 "Перезагрузите телефон и проверьте, что обе системы запускаются. Копии "
 "остаются на этом PC, пока вы их не удалите."
 
-#: pocketarch-installer:7951
+#: pocketarch-installer:8053
 #, python-brace-format
 msgid "Swap {a} and {b}?"
 msgstr "Поменять местами {a} и {b}?"
 
-#: pocketarch-installer:7952
+#: pocketarch-installer:8054
 msgid "Swap"
 msgstr "Поменять"
 
-#: pocketarch-installer:8045
+#: pocketarch-installer:8147
 msgid "Setting the boot menu as it was…"
 msgstr "Меню загрузки возвращается к прежнему виду…"
 
-#: pocketarch-installer:8062
+#: pocketarch-installer:8164
 msgid "the rescue system"
 msgstr "аварийную систему"
 
-#: pocketarch-installer:8064
+#: pocketarch-installer:8166
 #, python-brace-format
 msgid ""
 "The boot menu shows for five seconds, then the phone starts {system} by "
@@ -3063,12 +3104,12 @@ msgid ""
 msgstr ""
 "Меню загрузки показывается пять секунд, затем телефон сам запускает {system}."
 
-#: pocketarch-installer:8068 pocketarch-installer:8074
-#: pocketarch-installer:8078
+#: pocketarch-installer:8170 pocketarch-installer:8176
+#: pocketarch-installer:8180
 msgid "Choose in the boot menu"
 msgstr "Выберите в меню загрузки"
 
-#: pocketarch-installer:8069
+#: pocketarch-installer:8171
 #, python-brace-format
 msgid ""
 "In the boot menu, choose “{title}” within five seconds: that entry starts "
@@ -3079,7 +3120,7 @@ msgstr ""
 "запускает систему в самом телефоне, а сейчас это {system}. Если запустится "
 "другая система, перезапустите телефон и выберите снова."
 
-#: pocketarch-installer:8075
+#: pocketarch-installer:8177
 #, python-brace-format
 msgid ""
 "If the phone shows its boot menu, choose “{title}” within five seconds: that "
@@ -3091,7 +3132,7 @@ msgstr ""
 "{system}. Если запустится другая система, перезапустите телефон и выберите "
 "снова."
 
-#: pocketarch-installer:8079
+#: pocketarch-installer:8181
 #, python-brace-format
 msgid ""
 "If the phone shows its boot menu, choose the entry for the system inside the "
@@ -3102,120 +3143,120 @@ msgstr ""
 "системы в самом телефоне, обычно первый: сейчас он запускает {system}. Если "
 "запустится другая система, перезапустите телефон и выберите снова."
 
-#: pocketarch-installer:8111
+#: pocketarch-installer:8213
 msgid "The current system"
 msgstr "Текущая система"
 
-#: pocketarch-installer:8168
+#: pocketarch-installer:8270
 msgid "Waiting for the phone. If nothing happens, check the cable."
 msgstr "Ожидание телефона. Если ничего не происходит, проверьте кабель."
 
-#: pocketarch-installer:8178
+#: pocketarch-installer:8280
 msgid "Reading what is installed…"
 msgstr "Чтение того, что установлено…"
 
-#: pocketarch-installer:8187
+#: pocketarch-installer:8289
 msgid "Could not read what is installed"
 msgstr "Не удалось прочитать, что установлено"
 
-#: pocketarch-installer:8222
+#: pocketarch-installer:8324
 msgid "Volla OS"
 msgstr "Volla OS"
 
-#: pocketarch-installer:8253
+#: pocketarch-installer:8355
 msgid "The phone's own system"
 msgstr "Собственная система телефона"
 
-#: pocketarch-installer:8257
+#: pocketarch-installer:8359
 msgid "Its partitions are not there"
 msgstr "Его разделов нет"
 
-#: pocketarch-installer:8258 pocketarch-installer:8391
-#: pocketarch-installer:8426 pocketarch-installer:8430
+#: pocketarch-installer:8360 pocketarch-installer:8493
+#: pocketarch-installer:8528 pocketarch-installer:8532
 msgid "Phone storage"
 msgstr "Память телефона"
 
-#: pocketarch-installer:8290
+#: pocketarch-installer:8392
 msgid "type Linux /home"
 msgstr "тип Linux /home"
 
-#: pocketarch-installer:8356
+#: pocketarch-installer:8458
 msgid "Partitioning of the memory card"
 msgstr "Разметка карты памяти"
 
-#: pocketarch-installer:8362
+#: pocketarch-installer:8464
 msgid "Free space"
 msgstr "Свободное место"
 
-#: pocketarch-installer:8370
+#: pocketarch-installer:8472
 msgid "Boot menu and kernels"
 msgstr "Меню загрузки и ядра"
 
-#: pocketarch-installer:8372 pocketarch-installer:8401
+#: pocketarch-installer:8474 pocketarch-installer:8503
 #, python-brace-format
 msgid "System of {title}"
 msgstr "Система {title}"
 
-#: pocketarch-installer:8372 pocketarch-installer:8401
+#: pocketarch-installer:8474 pocketarch-installer:8503
 #, python-brace-format
 msgid "Data of {title}"
 msgstr "Данные {title}"
 
-#: pocketarch-installer:8375 pocketarch-installer:8402
+#: pocketarch-installer:8477 pocketarch-installer:8504
 msgid "Not used by any boot entry"
 msgstr "Не используется ни одной записью загрузки"
 
-#: pocketarch-installer:8407
+#: pocketarch-installer:8509
 msgid "The partitions show once the rescue system runs."
 msgstr "Разделы появятся, когда запущена система восстановления."
 
-#: pocketarch-installer:8426 pocketarch-installer:8430
+#: pocketarch-installer:8528 pocketarch-installer:8532
 msgid "Medium"
 msgstr "Носитель"
 
-#: pocketarch-installer:8435
+#: pocketarch-installer:8537
 #, python-brace-format
 msgid "Folder {folder} in the boot menu partition"
 msgstr "Папка {folder} в разделе меню загрузки"
 
-#: pocketarch-installer:8437
+#: pocketarch-installer:8539
 #, python-brace-format
 msgid "the kernel of {title}"
 msgstr "ядро {title}"
 
-#: pocketarch-installer:8440
+#: pocketarch-installer:8542
 #, python-brace-format
 msgid "also starts {titles}"
 msgstr "запускает также {titles}"
 
-#: pocketarch-installer:8443
+#: pocketarch-installer:8545
 msgid "State"
 msgstr "Состояние"
 
-#: pocketarch-installer:8445 pocketarch-installer:8464
+#: pocketarch-installer:8547 pocketarch-installer:8566
 msgid "Boot entry"
 msgstr "Запись загрузки"
 
-#: pocketarch-installer:8461
+#: pocketarch-installer:8563
 msgid "The partitions of this entry are not on the memory card."
 msgstr "Разделов этой записи нет на карте памяти."
 
-#: pocketarch-installer:8464
+#: pocketarch-installer:8566
 msgid "As the bootloader reads it."
 msgstr "Так, как его читает загрузчик."
 
-#: pocketarch-installer:8501
+#: pocketarch-installer:8603
 msgid "The systems the phone offers when it starts, in this order."
 msgstr "Системы, которые телефон предлагает при запуске, в этом порядке."
 
-#: pocketarch-installer:8503
+#: pocketarch-installer:8605
 msgid ""
 "Without a memory card the phone shows no boot menu and starts its own system."
 msgstr ""
 "Без карты памяти телефон не показывает меню загрузки и запускает собственную "
 "систему."
 
-#: pocketarch-installer:8505
+#: pocketarch-installer:8607
 msgid ""
 "The boot menu is on the memory card. It shows once the rescue system runs, "
 "or with an administrator login to Linux on the phone."
@@ -3223,12 +3264,12 @@ msgstr ""
 "Меню загрузки находится на карте памяти. Оно появится, когда запущена "
 "система восстановления, или при входе администратором в Linux на телефоне."
 
-#: pocketarch-installer:8508 pocketarch-installer:8559
-#: pocketarch-installer:8713
+#: pocketarch-installer:8610 pocketarch-installer:8661
+#: pocketarch-installer:8815
 msgid "Boot menu"
 msgstr "Меню загрузки"
 
-#: pocketarch-installer:8529
+#: pocketarch-installer:8631
 msgid ""
 "The complete picture, including the memory card, shows once the rescue "
 "system runs."
@@ -3236,15 +3277,15 @@ msgstr ""
 "Полная картина, включая карту памяти, появится, когда запустится аварийная "
 "система."
 
-#: pocketarch-installer:8557
+#: pocketarch-installer:8659
 msgid "Systems"
 msgstr "Системы"
 
-#: pocketarch-installer:8560
+#: pocketarch-installer:8662
 msgid "Backups"
 msgstr "Резервные копии"
 
-#: pocketarch-installer:8597
+#: pocketarch-installer:8699
 msgid ""
 "Not connected. Connect the phone with a USB cable to see its systems. Its "
 "backups are on the Backups tab."
@@ -3252,11 +3293,11 @@ msgstr ""
 "Не подключён. Подключите телефон кабелем USB, чтобы увидеть его системы. Его "
 "резервные копии — на вкладке «Резервные копии»."
 
-#: pocketarch-installer:8606
+#: pocketarch-installer:8708
 msgid "The tools work"
 msgstr "Инструменты работают"
 
-#: pocketarch-installer:8608
+#: pocketarch-installer:8710
 msgid ""
 "Installing PocketArch is not ready yet; unlocking, backups and Motorola "
 "firmware work already."
@@ -3264,19 +3305,19 @@ msgstr ""
 "Установка PocketArch пока не готова; разблокировка, резервные копии и "
 "прошивка Motorola уже работают."
 
-#: pocketarch-installer:8611
+#: pocketarch-installer:8713
 msgid "This is a Volla Phone Plinius"
 msgstr "Это Volla Phone Plinius"
 
-#: pocketarch-installer:8612 pocketarch-installer:9979
+#: pocketarch-installer:8714 pocketarch-installer:10081
 msgid "This is not a Volla Phone Plinius"
 msgstr "Это не Volla Phone Plinius"
 
-#: pocketarch-installer:8613
+#: pocketarch-installer:8715
 msgid "Not known yet in this mode."
 msgstr "В этом режиме пока неизвестно."
 
-#: pocketarch-installer:8614
+#: pocketarch-installer:8716
 msgid ""
 "Backing up and restoring works, changing systems is only made for the "
 "Plinius."
@@ -3284,25 +3325,25 @@ msgstr ""
 "Резервное копирование и восстановление работают, смена системы предусмотрена "
 "только для Plinius."
 
-#: pocketarch-installer:8617
+#: pocketarch-installer:8719
 msgid "The bootloader is unlocked"
 msgstr "Загрузчик разблокирован"
 
-#: pocketarch-installer:8617 pocketarch-installer:8858
-#: pocketarch-installer:10114
+#: pocketarch-installer:8719 pocketarch-installer:8960
+#: pocketarch-installer:10216
 msgid "The bootloader is locked"
 msgstr "Загрузчик заблокирован"
 
-#: pocketarch-installer:8618
+#: pocketarch-installer:8720
 msgid "Whether the bootloader is unlocked is not known yet"
 msgstr "Пока неизвестно, разблокирован ли загрузчик"
 
-#: pocketarch-installer:8623 pocketarch-installer:9985
-#: pocketarch-installer:10857
+#: pocketarch-installer:8725 pocketarch-installer:10087
+#: pocketarch-installer:10959
 msgid "Log in…"
 msgstr "Войти…"
 
-#: pocketarch-installer:8640
+#: pocketarch-installer:8742
 msgid ""
 "Backing up and restoring works on the Backups tab. Unlocking the bootloader "
 "and Motorola firmware are under “Rescue system and bootloader”."
@@ -3311,11 +3352,11 @@ msgstr ""
 "Разблокировка загрузчика и прошивка Motorola — в разделе «Система "
 "восстановления и загрузчик»."
 
-#: pocketarch-installer:8642
+#: pocketarch-installer:8744
 msgid "Backing up and restoring works on the Backups tab."
 msgstr "Резервное копирование и восстановление — на вкладке «Резервные копии»."
 
-#: pocketarch-installer:8658
+#: pocketarch-installer:8760
 msgid ""
 "Changing systems needs an unlocked bootloader. Unlocking erases all personal "
 "data on the phone: apps, photos, messages and accounts. Device data such as "
@@ -3326,11 +3367,11 @@ msgstr ""
 "Данные устройства, например IMEI, сохраняются. Сначала скопируйте с телефона "
 "всё, что вам ещё нужно."
 
-#: pocketarch-installer:8663
+#: pocketarch-installer:8765
 msgid "Continue to unlocking"
 msgstr "Перейти к разблокировке"
 
-#: pocketarch-installer:8676
+#: pocketarch-installer:8778
 msgid ""
 "The phone's system does not tell whether the bootloader is unlocked. The "
 "bootloader itself does."
@@ -3338,14 +3379,14 @@ msgstr ""
 "Система телефона не сообщает, разблокирован ли загрузчик. Это сообщает сам "
 "загрузчик."
 
-#: pocketarch-installer:8683 pocketarch-installer:8791
-#: pocketarch-installer:8832 pocketarch-installer:8838
-#: pocketarch-installer:9355 pocketarch-installer:9458
-#: pocketarch-installer:10198 pocketarch-installer:10920
+#: pocketarch-installer:8785 pocketarch-installer:8893
+#: pocketarch-installer:8934 pocketarch-installer:8940
+#: pocketarch-installer:9457 pocketarch-installer:9560
+#: pocketarch-installer:10300 pocketarch-installer:11022
 msgid "Start the bootloader"
 msgstr "Запустить загрузчик"
 
-#: pocketarch-installer:8693 pocketarch-installer:9245
+#: pocketarch-installer:8795 pocketarch-installer:9347
 #, python-brace-format
 msgid ""
 "The rescue system is in {name}, so the phone does not start its own system "
@@ -3354,11 +3395,11 @@ msgstr ""
 "Аварийная система находится в {name}, поэтому телефон не запустит свою "
 "систему, пока не будет возвращён оригинал."
 
-#: pocketarch-installer:8699
+#: pocketarch-installer:8801
 msgid "Change or install systems"
 msgstr "Сменить или установить системы"
 
-#: pocketarch-installer:8714
+#: pocketarch-installer:8816
 msgid ""
 "The boot menu shows once the phone is connected and what is installed has "
 "been read."
@@ -3366,15 +3407,15 @@ msgstr ""
 "Меню загрузки появится, когда телефон будет подключён и будет прочитано, что "
 "установлено."
 
-#: pocketarch-installer:8733 pocketarch-installer:8845
+#: pocketarch-installer:8835 pocketarch-installer:8947
 msgid "Create backup…"
 msgstr "Создать резервную копию…"
 
-#: pocketarch-installer:8745
+#: pocketarch-installer:8847
 msgid "Connect the phone to create a backup."
 msgstr "Подключите телефон, чтобы создать резервную копию."
 
-#: pocketarch-installer:8747
+#: pocketarch-installer:8849
 msgid ""
 "The bootloader cannot read partitions. Start the rescue system on the "
 "Systems tab, or the phone's own system."
@@ -3382,7 +3423,7 @@ msgstr ""
 "Загрузчик не может читать разделы. Запустите систему восстановления на "
 "вкладке «Системы» или собственную систему телефона."
 
-#: pocketarch-installer:8750
+#: pocketarch-installer:8852
 msgid ""
 "For a consistent backup of all partitions, start the rescue system on the "
 "Systems tab first."
@@ -3390,33 +3431,33 @@ msgstr ""
 "Для согласованной резервной копии всех разделов сначала запустите систему "
 "восстановления на вкладке «Системы»."
 
-#: pocketarch-installer:8760
+#: pocketarch-installer:8862
 msgid "Backups of this phone"
 msgstr "Резервные копии этого телефона"
 
-#: pocketarch-installer:8768
+#: pocketarch-installer:8870
 msgid "incomplete"
 msgstr "неполная"
 
-#: pocketarch-installer:8775
+#: pocketarch-installer:8877
 msgid "No backups of this phone yet"
 msgstr "Резервных копий этого телефона пока нет"
 
-#: pocketarch-installer:8785
+#: pocketarch-installer:8887
 msgid "Change systems"
 msgstr "Сменить систему"
 
-#: pocketarch-installer:8791 pocketarch-installer:8863
-#: pocketarch-installer:8873 pocketarch-installer:9355
-#: pocketarch-installer:9458
+#: pocketarch-installer:8893 pocketarch-installer:8965
+#: pocketarch-installer:8975 pocketarch-installer:9457
+#: pocketarch-installer:9560
 msgid "Start the rescue system"
 msgstr "Запустить аварийную систему"
 
-#: pocketarch-installer:8791
+#: pocketarch-installer:8893
 msgid "See and change the systems"
 msgstr "Посмотреть и сменить системы"
 
-#: pocketarch-installer:8794
+#: pocketarch-installer:8896
 msgid ""
 "Your systems stay untouched until you decide otherwise. The rescue system "
 "only runs while you need it."
@@ -3424,11 +3465,11 @@ msgstr ""
 "Ваши системы останутся нетронутыми, пока вы не решите иначе. Аварийная "
 "система работает, только пока она вам нужна."
 
-#: pocketarch-installer:8833
+#: pocketarch-installer:8935
 msgid "The phone restarts into its bootloader. Nothing on it changes."
 msgstr "Телефон перезапустится в загрузчик. На нём ничего не изменится."
 
-#: pocketarch-installer:8843
+#: pocketarch-installer:8945
 msgid ""
 "A backup is the way back if something goes wrong. Internal partitions such "
 "as the IMEI data cannot be restored from anywhere else."
@@ -3436,21 +3477,21 @@ msgstr ""
 "Резервная копия — это путь назад, если что-то пойдёт не так. Внутренние "
 "разделы, например данные IMEI, больше неоткуда восстановить."
 
-#: pocketarch-installer:8859
+#: pocketarch-installer:8961
 msgid "Go back one page: it explains how to unlock it."
 msgstr "Вернитесь на страницу назад: там объясняется, как его разблокировать."
 
-#: pocketarch-installer:8871
+#: pocketarch-installer:8973
 msgid "Starts a small system only in memory; nothing is written to the phone."
 msgstr ""
 "Запускает небольшую систему только в оперативной памяти; на телефон ничего "
 "не записывается."
 
-#: pocketarch-installer:8912
+#: pocketarch-installer:9014
 msgid "Change a system"
 msgstr "Изменить систему"
 
-#: pocketarch-installer:8913
+#: pocketarch-installer:9015
 msgid ""
 "Choose a system to install another one on its place, to move it, or to swap "
 "it with another one."
@@ -3458,23 +3499,23 @@ msgstr ""
 "Выберите систему, чтобы установить на её место другую, переместить её или "
 "поменять местами с другой."
 
-#: pocketarch-installer:8915
+#: pocketarch-installer:9017
 msgid "Free place"
 msgstr "Свободное место"
 
-#: pocketarch-installer:8929
+#: pocketarch-installer:9031
 msgid "There is no system on this memory card yet."
 msgstr "На этой карте памяти пока нет системы."
 
-#: pocketarch-installer:8934
+#: pocketarch-installer:9036
 msgid "Copies on this PC"
 msgstr "Копии на этом PC"
 
-#: pocketarch-installer:8941
+#: pocketarch-installer:9043
 msgid "Make room on the memory card"
 msgstr "Освободить место на карте памяти"
 
-#: pocketarch-installer:8942
+#: pocketarch-installer:9044
 #, python-brace-format
 msgid ""
 "{free} are free. A partition that uses little of its space can become "
@@ -3483,46 +3524,46 @@ msgstr ""
 "Свободно: {free}. Раздел, который использует лишь малую часть своего объёма, "
 "можно уменьшить; освободившийся объём вместит новое место."
 
-#: pocketarch-installer:8948
+#: pocketarch-installer:9050
 #, python-brace-format
 msgid "Make partition {number} smaller"
 msgstr "Уменьшить раздел {number}"
 
-#: pocketarch-installer:8954 pocketarch-installer:9004
+#: pocketarch-installer:9056 pocketarch-installer:9106
 msgid "Add a new place"
 msgstr "Добавить новое место"
 
-#: pocketarch-installer:8954
+#: pocketarch-installer:9056
 #, python-brace-format
 msgid "Two partitions for a system and its data, up to {size} together."
 msgstr "Два раздела для системы и её данных, вместе до {size}."
 
-#: pocketarch-installer:8966
+#: pocketarch-installer:9068
 msgid "New size in GiB"
 msgstr "Новый размер в GiB"
 
-#: pocketarch-installer:8969
+#: pocketarch-installer:9071
 msgid "Of what the partition holds, in case this goes wrong."
 msgstr "Того, что находится в разделе, на случай, если что-то пойдёт не так."
 
-#: pocketarch-installer:8977
+#: pocketarch-installer:9079
 msgid "Making room"
 msgstr "Освобождение места"
 
-#: pocketarch-installer:8979
+#: pocketarch-installer:9081
 msgid "There is more room now"
 msgstr "Теперь места больше"
 
-#: pocketarch-installer:8979
+#: pocketarch-installer:9081
 msgid "The system on this partition stays as it was."
 msgstr "Система в этом разделе осталась без изменений."
 
-#: pocketarch-installer:8981
+#: pocketarch-installer:9083
 #, python-brace-format
 msgid "Make partition {number} smaller?"
 msgstr "Уменьшить раздел {number}?"
 
-#: pocketarch-installer:8982
+#: pocketarch-installer:9084
 msgid ""
 "Its contents stay. It takes a while, and it must not be stopped halfway: "
 "keep the phone connected."
@@ -3530,50 +3571,50 @@ msgstr ""
 "Содержимое сохранится. Это займёт некоторое время, и прерывать процесс на "
 "полпути нельзя: не отключайте телефон."
 
-#: pocketarch-installer:8983
+#: pocketarch-installer:9085
 msgid "Make smaller"
 msgstr "Уменьшить"
 
-#: pocketarch-installer:8988 pocketarch-installer:9057
+#: pocketarch-installer:9090 pocketarch-installer:9159
 msgid "System in GiB"
 msgstr "Система в GiB"
 
-#: pocketarch-installer:8991
+#: pocketarch-installer:9093
 msgid "Data in GiB"
 msgstr "Данные в GiB"
 
-#: pocketarch-installer:9000
+#: pocketarch-installer:9102
 msgid "Adding a place"
 msgstr "Добавление места"
 
-#: pocketarch-installer:9002
+#: pocketarch-installer:9104
 msgid "The new place is ready"
 msgstr "Новое место готово"
 
-#: pocketarch-installer:9002
+#: pocketarch-installer:9104
 msgid "You can now install or move a system there."
 msgstr "Теперь туда можно установить или переместить систему."
 
-#: pocketarch-installer:9004
+#: pocketarch-installer:9106
 msgid "The new partitions are empty and do not touch anything else."
 msgstr "Новые разделы пусты и ничего больше не затрагивают."
 
-#: pocketarch-installer:9005
+#: pocketarch-installer:9107
 msgid "Add"
 msgstr "Добавить"
 
-#: pocketarch-installer:9017
+#: pocketarch-installer:9119
 msgid ""
 "Places on the phone itself and a system instead of Volla OS overwrite these "
 "partitions."
 msgstr ""
 "Места в самом телефоне и система вместо Volla OS перезаписывают эти разделы."
 
-#: pocketarch-installer:9025
+#: pocketarch-installer:9127
 msgid "Install on the phone itself"
 msgstr "Установить на сам телефон"
 
-#: pocketarch-installer:9026
+#: pocketarch-installer:9128
 msgid ""
 "Replaces Volla OS with a system from an image file. It then starts without a "
 "memory card, from storage that is much faster. All data of Volla OS is "
@@ -3582,23 +3623,23 @@ msgstr ""
 "Заменяет Volla OS системой из файла образа. Она затем запускается без карты "
 "памяти, из гораздо более быстрой памяти. Все данные Volla OS удаляются."
 
-#: pocketarch-installer:9058
+#: pocketarch-installer:9160
 msgid "The rest of the storage is for your data."
 msgstr "Остальная память предназначена для ваших данных."
 
-#: pocketarch-installer:9060 pocketarch-installer:9125
+#: pocketarch-installer:9162 pocketarch-installer:9227
 msgid "I have a backup and accept the loss"
 msgstr "У меня есть резервная копия, потерю данных принимаю"
 
-#: pocketarch-installer:9061 pocketarch-installer:9126
+#: pocketarch-installer:9163 pocketarch-installer:9228
 msgid "All data of Volla OS on this phone will be erased."
 msgstr "Все данные Volla OS на этом телефоне будут удалены."
 
-#: pocketarch-installer:9072 pocketarch-installer:9135
+#: pocketarch-installer:9174 pocketarch-installer:9237
 msgid "Nothing was changed: the switch was not turned on."
 msgstr "Ничего не изменено: переключатель не был включён."
 
-#: pocketarch-installer:9082
+#: pocketarch-installer:9184
 #, python-brace-format
 msgid ""
 "The phone is restarting. Without a memory card it starts the new system. "
@@ -3609,7 +3650,7 @@ msgstr ""
 "картой выберите в меню загрузки «{title}»: теперь этот пункт запускает новую "
 "систему, как бы он ни назывался. Остальные пункты не меняются."
 
-#: pocketarch-installer:9086
+#: pocketarch-installer:9188
 msgid ""
 "The phone is restarting. Without a memory card it starts the new system. "
 "With one, choose the entry for the system inside the phone in the boot menu, "
@@ -3621,16 +3662,16 @@ msgstr ""
 "первый: теперь он запускает новую систему, как бы он ни назывался. Остальные "
 "пункты не меняются."
 
-#: pocketarch-installer:9089
+#: pocketarch-installer:9191
 msgid "Installing on the phone"
 msgstr "Установка на телефон"
 
-#: pocketarch-installer:9093
+#: pocketarch-installer:9195
 #, python-brace-format
 msgid "Replace Volla OS with {name}?"
 msgstr "Заменить Volla OS на {name}?"
 
-#: pocketarch-installer:9094
+#: pocketarch-installer:9196
 msgid ""
 "Volla OS can no longer start, and all its data is erased. The way back is a "
 "backup of it, or the Volla OS package. The bootloader and the partition "
@@ -3640,15 +3681,15 @@ msgstr ""
 "назад: её резервная копия или пакет Volla OS. Загрузчик и таблица разделов "
 "не меняются, как и системы на карте памяти."
 
-#: pocketarch-installer:9096
+#: pocketarch-installer:9198
 msgid "Replace Volla OS"
 msgstr "Заменить Volla OS"
 
-#: pocketarch-installer:9103
+#: pocketarch-installer:9205
 msgid "Places on the phone itself"
 msgstr "Места на самом телефоне"
 
-#: pocketarch-installer:9104
+#: pocketarch-installer:9206
 msgid ""
 "An experiment. This takes room from Volla OS and erases all its data. The "
 "boot menu stays on the memory card, so it is needed for these systems too."
@@ -3657,36 +3698,36 @@ msgstr ""
 "удаляет все данные этой системы. Меню загрузки остаётся на карте памяти, "
 "поэтому она нужна и для этих систем."
 
-#: pocketarch-installer:9107
+#: pocketarch-installer:9209
 msgid "Make places on the phone"
 msgstr "Создать места на телефоне"
 
-#: pocketarch-installer:9107
+#: pocketarch-installer:9209
 #, python-brace-format
 msgid "Up to {size} can be taken from Volla OS."
 msgstr "У Volla OS можно забрать до {size}."
 
-#: pocketarch-installer:9118
+#: pocketarch-installer:9220
 msgid "How many places"
 msgstr "Сколько мест"
 
-#: pocketarch-installer:9120
+#: pocketarch-installer:9222
 msgid "System in GiB, each"
 msgstr "Система в GiB, на место"
 
-#: pocketarch-installer:9123
+#: pocketarch-installer:9225
 msgid "Data in GiB, each"
 msgstr "Данные в GiB, на место"
 
-#: pocketarch-installer:9142
+#: pocketarch-installer:9244
 msgid "Making places on the phone"
 msgstr "Создание мест на телефоне"
 
-#: pocketarch-installer:9144
+#: pocketarch-installer:9246
 msgid "The places are ready"
 msgstr "Места готовы"
 
-#: pocketarch-installer:9145
+#: pocketarch-installer:9247
 msgid ""
 "Volla OS will be formatted when you write the original back. Check that it "
 "starts before you install anything."
@@ -3694,11 +3735,11 @@ msgstr ""
 "Volla OS будет отформатирована, когда вы запишете оригинал обратно. "
 "Проверьте, что она запускается, прежде чем что-либо устанавливать."
 
-#: pocketarch-installer:9148
+#: pocketarch-installer:9250
 msgid "Make places on the phone?"
 msgstr "Создать места на телефоне?"
 
-#: pocketarch-installer:9149
+#: pocketarch-installer:9251
 msgid ""
 "An experiment: it is not known yet whether Volla OS and its updates get "
 "along with this. All data of Volla OS is erased. The app saves the partition "
@@ -3710,61 +3751,61 @@ msgstr ""
 "сначала сохраняет таблицу разделов и может вернуть её отсюда, но данные не "
 "вернутся. Сначала сделайте резервную копию всего, что вам нужно."
 
-#: pocketarch-installer:9152
+#: pocketarch-installer:9254
 msgid "Make places"
 msgstr "Создать места"
 
-#: pocketarch-installer:9157
+#: pocketarch-installer:9259
 #, python-brace-format
 msgid "Unfinished swap: {titles}"
 msgstr "Незавершённый обмен: {titles}"
 
-#: pocketarch-installer:9170
+#: pocketarch-installer:9272
 msgid "Putting a system back"
 msgstr "Возврат системы"
 
-#: pocketarch-installer:9172
+#: pocketarch-installer:9274
 msgid "The system is back"
 msgstr "Система возвращена"
 
-#: pocketarch-installer:9172
+#: pocketarch-installer:9274
 msgid "Restart the phone and check that it starts."
 msgstr "Перезагрузите телефон и проверьте, что она запускается."
 
-#: pocketarch-installer:9173
+#: pocketarch-installer:9275
 #, python-brace-format
 msgid "Put {name} back?"
 msgstr "Вернуть {name}?"
 
-#: pocketarch-installer:9174
+#: pocketarch-installer:9276
 msgid "What is on its partitions now will be overwritten."
 msgstr "Всё, что сейчас находится в её разделах, будет перезаписано."
 
-#: pocketarch-installer:9174 pocketarch-installer:9190
+#: pocketarch-installer:9276 pocketarch-installer:9292
 msgid "Put back"
 msgstr "Вернуть"
 
-#: pocketarch-installer:9178
+#: pocketarch-installer:9280
 msgid "Partition table from before the places on the phone"
 msgstr "Таблица разделов до создания мест на телефоне"
 
-#: pocketarch-installer:9184
+#: pocketarch-installer:9286
 msgid "Putting the partition table back"
 msgstr "Возврат таблицы разделов"
 
-#: pocketarch-installer:9186
+#: pocketarch-installer:9288
 msgid "The partition table is back"
 msgstr "Таблица разделов возвращена"
 
-#: pocketarch-installer:9187
+#: pocketarch-installer:9289
 msgid "Volla OS will be formatted when you write the original back."
 msgstr "Volla OS будет отформатирована, когда вы вернёте оригинал."
 
-#: pocketarch-installer:9188
+#: pocketarch-installer:9290
 msgid "Put the partition table back?"
 msgstr "Вернуть таблицу разделов?"
 
-#: pocketarch-installer:9189
+#: pocketarch-installer:9291
 msgid ""
 "The places on the phone and the systems on them are gone afterwards, and "
 "Volla OS is formatted once more."
@@ -3772,23 +3813,23 @@ msgstr ""
 "После этого места на телефоне и системы на них исчезнут, а Volla OS будет "
 "отформатирована ещё раз."
 
-#: pocketarch-installer:9195
+#: pocketarch-installer:9297
 #, python-brace-format
 msgid "Kept in {dir}"
 msgstr "Хранится в {dir}"
 
-#: pocketarch-installer:9197
+#: pocketarch-installer:9299
 #, python-brace-format
 msgid "Finished swap, kept in {dir}"
 msgstr "Завершённый обмен, сохранён в {dir}"
 
-#: pocketarch-installer:9227 pocketarch-installer:9430
-#: pocketarch-installer:9568 pocketarch-installer:10072
-#: pocketarch-installer:10644
+#: pocketarch-installer:9329 pocketarch-installer:9532
+#: pocketarch-installer:9670 pocketarch-installer:10174
+#: pocketarch-installer:10746
 msgid "Cancelled"
 msgstr "Отменено"
 
-#: pocketarch-installer:9228
+#: pocketarch-installer:9330
 msgid ""
 "The boot menu still shows what it showed before. The partition that was "
 "being written may be incomplete, and a copy on this PC stays."
@@ -3796,7 +3837,7 @@ msgstr ""
 "Меню загрузки показывает то же, что и раньше. Записываемый раздел может быть "
 "неполным, а копия остаётся на этом PC."
 
-#: pocketarch-installer:9231
+#: pocketarch-installer:9333
 #, python-brace-format
 msgid ""
 "{error}\n"
@@ -3809,75 +3850,75 @@ msgstr ""
 "Меню загрузки меняется только на последнем шаге, поэтому в нём пока всё по-"
 "прежнему."
 
-#: pocketarch-installer:9243
+#: pocketarch-installer:9345
 msgid "When you are done"
 msgstr "Когда закончите"
 
-#: pocketarch-installer:9266 pocketarch-installer:9316
+#: pocketarch-installer:9368 pocketarch-installer:9418
 msgid "Back to Volla OS or Ubuntu Touch"
 msgstr "Вернуться к Volla OS или Ubuntu Touch"
 
-#: pocketarch-installer:9266
+#: pocketarch-installer:9368
 msgid "How a phone with PocketArch gets its system from before back"
 msgstr "Как вернуть на телефон с PocketArch прежнюю систему"
 
-#: pocketarch-installer:9279
+#: pocketarch-installer:9381
 msgid "Earlier phones and backups"
 msgstr "Прежние телефоны и резервные копии"
 
-#: pocketarch-installer:9295
+#: pocketarch-installer:9397
 msgid "No earlier phones"
 msgstr "Прежних телефонов нет"
 
-#: pocketarch-installer:9296
+#: pocketarch-installer:9398
 msgid ""
 "Phones this app was connected to, and phones it has backups of, appear here."
 msgstr ""
 "Здесь появляются телефоны, которые уже подключались к этому приложению, и "
 "телефоны, резервные копии которых у него есть."
 
-#: pocketarch-installer:9299
+#: pocketarch-installer:9401
 msgid "Their backups, also without a connection"
 msgstr "Их резервные копии, также без подключения"
 
-#: pocketarch-installer:9322
+#: pocketarch-installer:9424
 msgid "Choose a backup"
 msgstr "Выберите резервную копию"
 
-#: pocketarch-installer:9323
+#: pocketarch-installer:9425
 msgid ""
 "It goes back to where it was made. Nothing is erased before you confirm it."
 msgstr ""
 "Она возвращается туда, где была сделана. Ничего не удаляется, пока вы не "
 "подтвердите."
 
-#: pocketarch-installer:9326
+#: pocketarch-installer:9428
 #, python-brace-format
 msgid "{where} · backup of {date}"
 msgstr "{where} · резервная копия от {date}"
 
-#: pocketarch-installer:9327 pocketarch-installer:10317
-#: pocketarch-installer:10480
+#: pocketarch-installer:9429 pocketarch-installer:10419
+#: pocketarch-installer:10582
 msgid "Inside the phone"
 msgstr "В самом телефоне"
 
-#: pocketarch-installer:9327 pocketarch-installer:10314
+#: pocketarch-installer:9429 pocketarch-installer:10416
 msgid "On the memory card"
 msgstr "На карту памяти"
 
-#: pocketarch-installer:9352 pocketarch-installer:9455
-#: pocketarch-installer:9476
+#: pocketarch-installer:9454 pocketarch-installer:9557
+#: pocketarch-installer:9578
 #, python-brace-format
 msgid "Back to {system}"
 msgstr "Назад к {system}"
 
-#: pocketarch-installer:9355 pocketarch-installer:9385
-#: pocketarch-installer:9458
+#: pocketarch-installer:9457 pocketarch-installer:9487
+#: pocketarch-installer:9560
 #, python-brace-format
 msgid "Write {system} back"
 msgstr "Записать {system} обратно"
 
-#: pocketarch-installer:9359 pocketarch-installer:9462
+#: pocketarch-installer:9461 pocketarch-installer:9564
 msgid ""
 "Nothing is erased before you confirm it. The rescue system only runs while "
 "it is needed."
@@ -3885,11 +3926,11 @@ msgstr ""
 "Ничего не удаляется, пока вы не подтвердите. Аварийная система работает, "
 "только пока она нужна."
 
-#: pocketarch-installer:9362 pocketarch-installer:9465
+#: pocketarch-installer:9464 pocketarch-installer:9567
 msgid "Copy what you still need"
 msgstr "Скопируйте то, что ещё нужно"
 
-#: pocketarch-installer:9363
+#: pocketarch-installer:9465
 msgid ""
 "Writing it back replaces what is on the memory card now, PocketArch "
 "included. Copy what you still need to this computer first."
@@ -3897,23 +3938,23 @@ msgstr ""
 "Запись заменит то, что сейчас на карте памяти, включая PocketArch. Сначала "
 "скопируйте на этот компьютер то, что ещё нужно."
 
-#: pocketarch-installer:9372
+#: pocketarch-installer:9474
 msgid "No memory card in the phone"
 msgstr "В телефоне нет карты памяти"
 
-#: pocketarch-installer:9373
+#: pocketarch-installer:9475
 msgid ""
 "Put the card in and restart the phone into the rescue system, or go back."
 msgstr ""
 "Вставьте карту и перезапустите телефон в аварийную систему или вернитесь "
 "назад."
 
-#: pocketarch-installer:9376 pocketarch-installer:9505
+#: pocketarch-installer:9478 pocketarch-installer:9607
 #, python-brace-format
 msgid "The backup of {system}"
 msgstr "Резервная копия {system}"
 
-#: pocketarch-installer:9377
+#: pocketarch-installer:9479
 #, python-brace-format
 msgid ""
 "Made on {date}, on the memory card. These partitions of the card are written "
@@ -3921,26 +3962,26 @@ msgid ""
 msgstr ""
 "Сделана {date} на карте памяти. Эти разделы карты записываются обратно."
 
-#: pocketarch-installer:9382 pocketarch-installer:9515
+#: pocketarch-installer:9484 pocketarch-installer:9617
 msgid "With much data this takes a long time. Keep the phone connected."
 msgstr ""
 "При большом объёме данных это займёт много времени. Не отключайте телефон."
 
-#: pocketarch-installer:9383 pocketarch-installer:9516
-#: pocketarch-installer:10496
+#: pocketarch-installer:9485 pocketarch-installer:9618
+#: pocketarch-installer:10598
 msgid "I have copied what I still need"
 msgstr "Я скопировал всё, что ещё нужно"
 
-#: pocketarch-installer:9384
+#: pocketarch-installer:9486
 msgid "What is on these partitions now is erased."
 msgstr "То, что сейчас на этих разделах, будет удалено."
 
-#: pocketarch-installer:9386 pocketarch-installer:9527
+#: pocketarch-installer:9488 pocketarch-installer:9629
 #, python-brace-format
 msgid "Write {system} back?"
 msgstr "Записать {system} обратно?"
 
-#: pocketarch-installer:9387
+#: pocketarch-installer:9489
 #, python-brace-format
 msgid ""
 "What is on these partitions of the memory card now is erased. {system} comes "
@@ -3949,21 +3990,21 @@ msgstr ""
 "То, что сейчас на этих разделах карты памяти, будет удалено. {system} "
 "вернётся в том виде, в каком была {date}. Это нельзя отменить."
 
-#: pocketarch-installer:9390 pocketarch-installer:9531
+#: pocketarch-installer:9492 pocketarch-installer:9633
 msgid "Erase and write back"
 msgstr "Удалить и записать обратно"
 
-#: pocketarch-installer:9401 pocketarch-installer:9536
+#: pocketarch-installer:9503 pocketarch-installer:9638
 #, python-brace-format
 msgid "Writing {system} back"
 msgstr "Запись {system} обратно"
 
-#: pocketarch-installer:9424
+#: pocketarch-installer:9526
 #, python-brace-format
 msgid "{system} is back on the memory card"
 msgstr "{system} снова на карте памяти"
 
-#: pocketarch-installer:9425
+#: pocketarch-installer:9527
 msgid ""
 "Now the phone leaves the rescue system: it gets back what the rescue system "
 "replaced and starts as before."
@@ -3971,11 +4012,11 @@ msgstr ""
 "Теперь телефон выходит из аварийной системы: он получает обратно то, что "
 "заменила аварийная система, и запускается как прежде."
 
-#: pocketarch-installer:9426
+#: pocketarch-installer:9528
 msgid "Leave the rescue system"
 msgstr "Выйти из аварийной системы"
 
-#: pocketarch-installer:9431
+#: pocketarch-installer:9533
 msgid ""
 "A partition that was being written may be incomplete: write the backup back "
 "once more before you use the card."
@@ -3983,12 +4024,12 @@ msgstr ""
 "Раздел, который записывался, может быть неполным: запишите резервную копию "
 "обратно ещё раз, прежде чем пользоваться картой."
 
-#: pocketarch-installer:9434 pocketarch-installer:9574
+#: pocketarch-installer:9536 pocketarch-installer:9676
 #, python-brace-format
 msgid "{system} was not written back"
 msgstr "{system} не записана обратно"
 
-#: pocketarch-installer:9466
+#: pocketarch-installer:9568
 #, python-brace-format
 msgid ""
 "Writing {system} back erases PocketArch on the phone with all its files. "
@@ -3997,15 +4038,15 @@ msgstr ""
 "Запись {system} обратно удаляет PocketArch с телефона со всеми файлами. "
 "Сначала скопируйте на этот компьютер то, что ещё нужно."
 
-#: pocketarch-installer:9482
+#: pocketarch-installer:9584
 msgid "Checking the backup…"
 msgstr "Проверка резервной копии…"
 
-#: pocketarch-installer:9500
+#: pocketarch-installer:9602
 msgid "This backup cannot go back"
 msgstr "С этой резервной копией вернуться нельзя"
 
-#: pocketarch-installer:9506
+#: pocketarch-installer:9608
 #, python-brace-format
 msgid ""
 "Made on {date}, while {system} was inside the phone. These partitions are "
@@ -4014,28 +4055,28 @@ msgstr ""
 "Сделана {date}, когда {system} была в телефоне. Эти разделы записываются "
 "обратно."
 
-#: pocketarch-installer:9511
+#: pocketarch-installer:9613
 msgid "Without your data from then"
 msgstr "Без ваших тогдашних данных"
 
-#: pocketarch-installer:9512
+#: pocketarch-installer:9614
 #, python-brace-format
 msgid ""
 "Unlocking the bootloader had erased it. {system} starts as on its first day."
 msgstr ""
 "Разблокировка загрузчика удалила их. {system} запускается как в первый день."
 
-#: pocketarch-installer:9517 pocketarch-installer:10497
+#: pocketarch-installer:9619 pocketarch-installer:10599
 #, python-brace-format
 msgid "{Name} is erased with all its data."
 msgstr "Будет удалено вместе со всеми данными: {Name}."
 
-#: pocketarch-installer:9518
+#: pocketarch-installer:9620
 #, python-brace-format
 msgid "Erase {name} and write {system} back"
 msgstr "Удалить {name} и записать {system} обратно"
 
-#: pocketarch-installer:9528
+#: pocketarch-installer:9630
 #, python-brace-format
 msgid ""
 "{Name} and everything on it is erased: apps, files and settings. {system} "
@@ -4044,18 +4085,18 @@ msgstr ""
 "{Name} и всё на нём будет удалено: приложения, файлы и настройки. {system} "
 "вернётся в том виде, в каком была {date}. Это нельзя отменить."
 
-#: pocketarch-installer:9563
+#: pocketarch-installer:9665
 #, python-brace-format
 msgid "{system} is back"
 msgstr "{system} вернулась"
 
-#: pocketarch-installer:9564
+#: pocketarch-installer:9666
 #, python-brace-format
 msgid "The phone is starting {system}; the first start can take a few minutes."
 msgstr ""
 "Телефон запускает {system}; первый запуск может занять несколько минут."
 
-#: pocketarch-installer:9569
+#: pocketarch-installer:9671
 msgid ""
 "The phone still starts the rescue system. A partition that was being written "
 "may be incomplete: write the backup back once more before you use the phone."
@@ -4064,8 +4105,8 @@ msgstr ""
 "может быть неполным: запишите резервную копию обратно ещё раз, прежде чем "
 "пользоваться телефоном."
 
-#: pocketarch-installer:9572 pocketarch-installer:10075
-#: pocketarch-installer:10649
+#: pocketarch-installer:9674 pocketarch-installer:10177
+#: pocketarch-installer:10751
 #, python-brace-format
 msgid ""
 "{error}\n"
@@ -4076,14 +4117,14 @@ msgstr ""
 "\n"
 "На телефоне ещё аварийная система, поэтому можно попробовать снова."
 
-#: pocketarch-installer:9587 pocketarch-installer:10187
+#: pocketarch-installer:9689 pocketarch-installer:10289
 msgid ""
 "On the phone, open Settings → About phone and tap “Build number” seven times."
 msgstr ""
 "На телефоне откройте Настройки → О телефоне и семь раз нажмите «Номер "
 "сборки»."
 
-#: pocketarch-installer:9588
+#: pocketarch-installer:9690
 msgid ""
 "Open Settings → System → Developer options and turn on “OEM unlocking” and "
 "“USB debugging”."
@@ -4091,7 +4132,7 @@ msgstr ""
 "Откройте Настройки → Система → Для разработчиков и включите «Заводская "
 "разблокировка» и «Отладка по USB»."
 
-#: pocketarch-installer:9589
+#: pocketarch-installer:9691
 msgid ""
 "Connect the phone to this computer with a USB-C cable and allow USB "
 "debugging on the phone."
@@ -4099,122 +4140,122 @@ msgstr ""
 "Подключите телефон к этому компьютеру кабелем USB-C и разрешите на телефоне "
 "отладку по USB."
 
-#: pocketarch-installer:9617
+#: pocketarch-installer:9719
 msgid "Connect"
 msgstr "Подключение"
 
-#: pocketarch-installer:9617
+#: pocketarch-installer:9719
 msgid "Check"
 msgstr "Проверка"
 
-#: pocketarch-installer:9617 pocketarch-installer:9858
-#: pocketarch-installer:10007
+#: pocketarch-installer:9719 pocketarch-installer:9960
+#: pocketarch-installer:10109
 msgid "Download"
 msgstr "Загрузить"
 
-#: pocketarch-installer:9771
+#: pocketarch-installer:9873
 msgid "Image of PocketArch"
 msgstr "Образ PocketArch"
 
-#: pocketarch-installer:9811 pocketarch-installer:9815
+#: pocketarch-installer:9913 pocketarch-installer:9917
 #, python-brace-format
 msgid "PocketArch {version}"
 msgstr "PocketArch {version}"
 
-#: pocketarch-installer:9816 pocketarch-installer:10370
+#: pocketarch-installer:9918 pocketarch-installer:10472
 msgid "PocketArch"
 msgstr "PocketArch"
 
-#: pocketarch-installer:9824
+#: pocketarch-installer:9926
 msgid "Checking the image… A compressed one takes a few minutes."
 msgstr "Проверка образа… Сжатый образ проверяется несколько минут."
 
-#: pocketarch-installer:9830
+#: pocketarch-installer:9932
 msgid "Pause"
 msgstr "Приостановить"
 
-#: pocketarch-installer:9837
+#: pocketarch-installer:9939
 #, python-brace-format
 msgid "{size}, ready"
 msgstr "{size}, готово"
 
-#: pocketarch-installer:9839
+#: pocketarch-installer:9941
 msgid "Other file…"
 msgstr "Другой файл…"
 
-#: pocketarch-installer:9844
+#: pocketarch-installer:9946
 msgid "Looking for the newest version…"
 msgstr "Поиск новейшей версии…"
 
-#: pocketarch-installer:9846
+#: pocketarch-installer:9948
 #, python-brace-format
 msgid "Paused: {done} of {total}"
 msgstr "Приостановлено: {done} из {total}"
 
-#: pocketarch-installer:9849
+#: pocketarch-installer:9951
 msgid "Resume"
 msgstr "Продолжить"
 
-#: pocketarch-installer:9854
+#: pocketarch-installer:9956
 #, python-brace-format
 msgid "The download did not finish: {error}"
 msgstr "Загрузка не завершилась: {error}"
 
-#: pocketarch-installer:9855
+#: pocketarch-installer:9957
 #, python-brace-format
 msgid "{size} to download, from {host}"
 msgstr "{size} для загрузки с {host}"
 
-#: pocketarch-installer:9858 pocketarch-installer:10137
+#: pocketarch-installer:9960 pocketarch-installer:10239
 msgid "Try again"
 msgstr "Попробовать снова"
 
-#: pocketarch-installer:9863
+#: pocketarch-installer:9965
 msgid "No download is offered right now"
 msgstr "Сейчас загрузка недоступна"
 
-#: pocketarch-installer:9863
+#: pocketarch-installer:9965
 msgid "none published yet"
 msgstr "пока ничего не опубликовано"
 
-#: pocketarch-installer:9865
+#: pocketarch-installer:9967
 msgid "Choose a file…"
 msgstr "Выбрать файл…"
 
-#: pocketarch-installer:9875
+#: pocketarch-installer:9977
 #, python-brace-format
 msgid "{done} of {total}"
 msgstr "{done} из {total}"
 
-#: pocketarch-installer:9887 pocketarch-installer:10468
+#: pocketarch-installer:9989 pocketarch-installer:10570
 msgid "Install PocketArch"
 msgstr "Установить PocketArch"
 
-#: pocketarch-installer:9901
+#: pocketarch-installer:10003
 msgid "Systems, boot menu, backups and the rescue system"
 msgstr "Системы, меню загрузки, резервные копии и аварийная система"
 
-#: pocketarch-installer:9943
+#: pocketarch-installer:10045
 msgid "paused"
 msgstr "пауза"
 
-#: pocketarch-installer:9952 pocketarch-installer:10636
+#: pocketarch-installer:10054 pocketarch-installer:10738
 msgid "PocketArch is installed"
 msgstr "PocketArch установлен"
 
-#: pocketarch-installer:9953
+#: pocketarch-installer:10055
 msgid "You can disconnect the phone."
 msgstr "Телефон можно отключить."
 
-#: pocketarch-installer:9957
+#: pocketarch-installer:10059
 msgid "Installing… The progress is on the page in front."
 msgstr "Идёт установка… Ход установки виден на открытой странице."
 
-#: pocketarch-installer:9962
+#: pocketarch-installer:10064
 msgid "Restoring the previous start… The progress is on the page in front."
 msgstr "Восстанавливается прежний запуск… Ход виден на открытой странице."
 
-#: pocketarch-installer:9972
+#: pocketarch-installer:10074
 msgid ""
 "PocketArch cannot be installed on this phone yet. Unlocking its bootloader, "
 "backups and Motorola firmware are under Advanced."
@@ -4222,11 +4263,11 @@ msgstr ""
 "PocketArch пока нельзя установить на этот телефон. Разблокировка загрузчика, "
 "резервные копии и прошивка Motorola находятся в разделе «Дополнительно»."
 
-#: pocketarch-installer:9974 pocketarch-installer:10089
+#: pocketarch-installer:10076 pocketarch-installer:10191
 msgid "Advanced…"
 msgstr "Дополнительно…"
 
-#: pocketarch-installer:9980
+#: pocketarch-installer:10082
 msgid ""
 "PocketArch is made for the Volla Phone Plinius and Plinius Plus only. "
 "Backups of this phone are under Advanced, in the menu at the top right."
@@ -4234,19 +4275,19 @@ msgstr ""
 "PocketArch создан только для Volla Phone Plinius и Plinius Plus. Резервные "
 "копии этого телефона — в разделе «Дополнительно», в меню справа вверху."
 
-#: pocketarch-installer:9989
+#: pocketarch-installer:10091
 msgid "The phone cannot be used yet"
 msgstr "Телефон пока нельзя использовать"
 
-#: pocketarch-installer:10010 pocketarch-installer:10285
+#: pocketarch-installer:10112 pocketarch-installer:10387
 msgid "Choose an image file…"
 msgstr "Выбрать файл образа…"
 
-#: pocketarch-installer:10022
+#: pocketarch-installer:10124
 msgid "Start as before"
 msgstr "Запускать как раньше"
 
-#: pocketarch-installer:10023
+#: pocketarch-installer:10125
 msgid ""
 "Until PocketArch is installed, the phone starts only the rescue system. To "
 "leave without installing, the app writes back what the rescue system "
@@ -4256,15 +4297,15 @@ msgstr ""
 "Чтобы выйти без установки, приложение возвращает то, что заменила аварийная "
 "система, и возвращает меню загрузки к прежнему виду."
 
-#: pocketarch-installer:10025
+#: pocketarch-installer:10127
 msgid "Restore the previous start…"
 msgstr "Восстановить прежний запуск…"
 
-#: pocketarch-installer:10030
+#: pocketarch-installer:10132
 msgid "Restore the previous start?"
 msgstr "Восстановить прежний запуск?"
 
-#: pocketarch-installer:10031
+#: pocketarch-installer:10133
 msgid ""
 "PocketArch is not installed. The phone restarts and starts what it started "
 "before the rescue system."
@@ -4272,27 +4313,27 @@ msgstr ""
 "PocketArch не будет установлен. Телефон перезагрузится и запустит то, что "
 "запускал до аварийной системы."
 
-#: pocketarch-installer:10032
+#: pocketarch-installer:10134
 msgid "Restore the previous start"
 msgstr "Восстановить прежний запуск"
 
-#: pocketarch-installer:10039
+#: pocketarch-installer:10141
 msgid "Restoring the previous start"
 msgstr "Восстановление прежнего запуска"
 
-#: pocketarch-installer:10064
+#: pocketarch-installer:10166
 msgid "The phone starts as before"
 msgstr "Телефон запускается как раньше"
 
-#: pocketarch-installer:10065
+#: pocketarch-installer:10167
 msgid "The rescue system is gone. You can disconnect the phone."
 msgstr "Аварийной системы больше нет. Телефон можно отключить."
 
-#: pocketarch-installer:10068
+#: pocketarch-installer:10170
 msgid "The rescue system is still there"
 msgstr "Аварийная система всё ещё там"
 
-#: pocketarch-installer:10069
+#: pocketarch-installer:10171
 msgid ""
 "The original it replaced was not found. Choose it on the next page, as a "
 "file."
@@ -4300,23 +4341,23 @@ msgstr ""
 "Оригинал, который она заменила, не найден. Выберите его как файл на "
 "следующей странице."
 
-#: pocketarch-installer:10072
+#: pocketarch-installer:10174
 msgid "The phone still holds the rescue system."
 msgstr "На телефоне ещё аварийная система."
 
-#: pocketarch-installer:10074
+#: pocketarch-installer:10176
 msgid "The previous start was not restored"
 msgstr "Прежний запуск не восстановлен"
 
-#: pocketarch-installer:10088
+#: pocketarch-installer:10190
 msgid "Back to Volla OS or Ubuntu Touch…"
 msgstr "Вернуться к Volla OS или Ubuntu Touch…"
 
-#: pocketarch-installer:10103
+#: pocketarch-installer:10205
 msgid "Continue to the installation"
 msgstr "Перейти к установке"
 
-#: pocketarch-installer:10104
+#: pocketarch-installer:10206
 msgid ""
 "For the installation the phone restarts into the rescue system of this app. "
 "Nothing is erased without asking you first."
@@ -4324,11 +4365,11 @@ msgstr ""
 "Для установки телефон перезагрузится в аварийную систему этого приложения. "
 "Ничего не будет удалено без вашего согласия."
 
-#: pocketarch-installer:10107 pocketarch-installer:10110
+#: pocketarch-installer:10209 pocketarch-installer:10212
 msgid "Check the phone"
 msgstr "Проверить телефон"
 
-#: pocketarch-installer:10108
+#: pocketarch-installer:10210
 msgid ""
 "Click “Check the phone” below. The phone restarts a few times for this; "
 "nothing is erased without asking you first."
@@ -4336,41 +4377,41 @@ msgstr ""
 "Нажмите ниже «Проверить телефон». Телефон несколько раз перезагрузится; "
 "ничего не будет удалено без вашего согласия."
 
-#: pocketarch-installer:10111
+#: pocketarch-installer:10213
 msgid "Volla Phone Plinius"
 msgstr "Volla Phone Plinius"
 
-#: pocketarch-installer:10111
+#: pocketarch-installer:10213
 msgid "Phone model"
 msgstr "Модель телефона"
 
-#: pocketarch-installer:10112 pocketarch-installer:10118
+#: pocketarch-installer:10214 pocketarch-installer:10220
 msgid "Checked after the click below"
 msgstr "Проверяется после нажатия кнопки ниже"
 
-#: pocketarch-installer:10115
+#: pocketarch-installer:10217
 msgid ""
 "Unlocking it erases all data on the phone. Copy what you still need first."
 msgstr ""
 "Разблокировка удаляет все данные на телефоне. Сначала скопируйте то, что ещё "
 "нужно."
 
-#: pocketarch-installer:10185
+#: pocketarch-installer:10287
 msgid "Turn on OEM unlocking"
 msgstr "Включите заводскую разблокировку"
 
-#: pocketarch-installer:10186
+#: pocketarch-installer:10288
 msgid ""
 "On the phone, then continue here. The phone restarts into the bootloader by "
 "itself."
 msgstr ""
 "На телефоне, затем продолжите здесь. Телефон сам перезагрузится в загрузчик."
 
-#: pocketarch-installer:10193
+#: pocketarch-installer:10295
 msgid "Restarting into the bootloader"
 msgstr "Перезагрузка в загрузчик"
 
-#: pocketarch-installer:10199
+#: pocketarch-installer:10301
 msgid ""
 "The system on the phone does not let the app restart it. Please start the "
 "bootloader by hand."
@@ -4378,23 +4419,23 @@ msgstr ""
 "Система на телефоне не даёт приложению перезагрузить его. Запустите "
 "загрузчик вручную."
 
-#: pocketarch-installer:10214
+#: pocketarch-installer:10316
 msgid "The bootloader does not answer as expected"
 msgstr "Загрузчик отвечает не так, как ожидалось"
 
-#: pocketarch-installer:10215
+#: pocketarch-installer:10317
 msgid "Restart the phone into the bootloader and connect it again."
 msgstr "Перезагрузите телефон в загрузчик и подключите его снова."
 
-#: pocketarch-installer:10217
+#: pocketarch-installer:10319
 msgid "Starting the rescue system"
 msgstr "Запуск аварийной системы"
 
-#: pocketarch-installer:10228
+#: pocketarch-installer:10330
 msgid "OEM unlocking is still off"
 msgstr "Заводская разблокировка ещё выключена"
 
-#: pocketarch-installer:10229
+#: pocketarch-installer:10331
 msgid ""
 "It is turned on in Volla OS. The phone restarts into it, then this page "
 "shows what to do."
@@ -4402,11 +4443,11 @@ msgstr ""
 "Она включается в Volla OS. Телефон перезагрузится в неё, затем эта страница "
 "покажет, что делать."
 
-#: pocketarch-installer:10230
+#: pocketarch-installer:10332
 msgid "Restart into Volla OS"
 msgstr "Перезагрузить в Volla OS"
 
-#: pocketarch-installer:10234
+#: pocketarch-installer:10336
 msgid ""
 "PocketArch needs it. Unlocking erases all data on the phone: apps, photos, "
 "messages and accounts."
@@ -4414,15 +4455,15 @@ msgstr ""
 "Это нужно для PocketArch. Разблокировка удаляет все данные на телефоне: "
 "приложения, фото, сообщения и аккаунты."
 
-#: pocketarch-installer:10238
+#: pocketarch-installer:10340
 msgid "Unlock and erase…"
 msgstr "Разблокировать и стереть…"
 
-#: pocketarch-installer:10281
+#: pocketarch-installer:10383
 msgid "Download PocketArch"
 msgstr "Загрузка PocketArch"
 
-#: pocketarch-installer:10282
+#: pocketarch-installer:10384
 msgid ""
 "The phone is ready. Once PocketArch is downloaded and checked, it goes on by "
 "itself."
@@ -4430,11 +4471,11 @@ msgstr ""
 "Телефон готов. Как только PocketArch будет загружен и проверен, всё "
 "продолжится само."
 
-#: pocketarch-installer:10313
+#: pocketarch-installer:10415
 msgid "Where should PocketArch go?"
 msgstr "Куда установить PocketArch?"
 
-#: pocketarch-installer:10315
+#: pocketarch-installer:10417
 #, python-brace-format
 msgid ""
 "Recommended. {Name} stays inside the phone, and at each start a menu lets "
@@ -4443,7 +4484,7 @@ msgstr ""
 "Рекомендуется. {Name} остаётся в телефоне, а при каждом запуске меню "
 "позволяет выбрать."
 
-#: pocketarch-installer:10318
+#: pocketarch-installer:10420
 #, python-brace-format
 msgid ""
 "Replaces {name}: everything on it is erased. PocketArch then starts without "
@@ -4452,16 +4493,16 @@ msgstr ""
 "Заменяет то, что сейчас в телефоне ({name}): всё будет удалено. Затем "
 "PocketArch запускается без карты памяти и быстрее."
 
-#: pocketarch-installer:10328
+#: pocketarch-installer:10430
 msgid "Look again"
 msgstr "Проверить снова"
 
-#: pocketarch-installer:10340
+#: pocketarch-installer:10442
 msgid ""
 "There is no free space on the card. Choose what PocketArch should replace:"
 msgstr "На карте нет свободного места. Выберите, что заменит PocketArch:"
 
-#: pocketarch-installer:10359
+#: pocketarch-installer:10461
 #, python-brace-format
 msgid ""
 "No memory card found. Put one of {size} or more into the phone, then look "
@@ -4470,7 +4511,7 @@ msgstr ""
 "Карта памяти не найдена. Вставьте в телефон карту на {size} или больше и "
 "повторите поиск."
 
-#: pocketarch-installer:10362
+#: pocketarch-installer:10464
 #, python-brace-format
 msgid ""
 "The memory card is too small: PocketArch needs {need} or more, this one has "
@@ -4478,7 +4519,7 @@ msgid ""
 msgstr ""
 "Карта памяти слишком мала: PocketArch нужно {need} или больше, у этой {size}."
 
-#: pocketarch-installer:10365
+#: pocketarch-installer:10467
 msgid ""
 "There is no free space on the card, and none of its systems can be replaced. "
 "Setting it up anew would erase everything on it; that is under Advanced in "
@@ -4487,24 +4528,24 @@ msgstr ""
 "На карте нет свободного места, и ни одну из её систем нельзя заменить. "
 "Подготовка карты заново удалит всё; это в разделе «Дополнительно» в меню."
 
-#: pocketarch-installer:10371
+#: pocketarch-installer:10473
 msgid "Change"
 msgstr "Изменить"
 
-#: pocketarch-installer:10382 pocketarch-installer:10421
+#: pocketarch-installer:10484 pocketarch-installer:10523
 msgid "Language"
 msgstr "Язык"
 
-#: pocketarch-installer:10421
+#: pocketarch-installer:10523
 msgid "The keyboard follows it. Settings on the phone change both later."
 msgstr ""
 "Клавиатура следует за ним. Позже оба можно изменить в настройках телефона."
 
-#: pocketarch-installer:10432 pocketarch-installer:10434
+#: pocketarch-installer:10534 pocketarch-installer:10536
 msgid "PIN"
 msgstr "PIN-код"
 
-#: pocketarch-installer:10433
+#: pocketarch-installer:10535
 msgid ""
 "PocketArch asks for it on the lock screen. Choose 4 to 12 digits and keep it "
 "in mind."
@@ -4512,64 +4553,64 @@ msgstr ""
 "PocketArch запрашивает его на экране блокировки. Выберите от 4 до 12 цифр и "
 "запомните их."
 
-#: pocketarch-installer:10434
+#: pocketarch-installer:10536
 msgid "Repeat PIN"
 msgstr "Повторите PIN-код"
 
-#: pocketarch-installer:10462
+#: pocketarch-installer:10564
 msgid "Choose above where PocketArch should go."
 msgstr "Выберите выше, куда установить PocketArch."
 
-#: pocketarch-installer:10464
+#: pocketarch-installer:10566
 msgid "Choose above what PocketArch should replace."
 msgstr "Выберите выше, что заменит PocketArch."
 
-#: pocketarch-installer:10466 pocketarch-installer:10487
+#: pocketarch-installer:10568 pocketarch-installer:10589
 msgid "This takes up to an hour. Keep the phone connected."
 msgstr "Это займёт до часа. Не отключайте телефон."
 
-#: pocketarch-installer:10468
+#: pocketarch-installer:10570
 msgid "Erase and install PocketArch"
 msgstr "Удалить и установить PocketArch"
 
-#: pocketarch-installer:10488
+#: pocketarch-installer:10590
 #, python-brace-format
 msgid "Erase {name} and install"
 msgstr "Удалить всё ({name}) и установить"
 
-#: pocketarch-installer:10513
+#: pocketarch-installer:10615
 #, python-brace-format
 msgid "Back up {name} first"
 msgstr "Сначала сохраните: {name}"
 
-#: pocketarch-installer:10514
+#: pocketarch-installer:10616
 msgid "That is the way back. The backup is kept on this computer."
 msgstr "Это путь назад. Резервная копия хранится на этом компьютере."
 
-#: pocketarch-installer:10517
+#: pocketarch-installer:10619
 #, python-brace-format
 msgid "Back up {name}"
 msgstr "Сохранить: {name}"
 
-#: pocketarch-installer:10522
+#: pocketarch-installer:10624
 #, python-brace-format
 msgid "{Name} is backed up"
 msgstr "Сохранено: {Name}"
 
-#: pocketarch-installer:10522
+#: pocketarch-installer:10624
 msgid "On this computer"
 msgstr "На этом компьютере"
 
-#: pocketarch-installer:10531 pocketarch-installer:10534
+#: pocketarch-installer:10633 pocketarch-installer:10636
 msgid "Into the free space"
 msgstr "В свободное место"
 
-#: pocketarch-installer:10531
+#: pocketarch-installer:10633
 #, python-brace-format
 msgid "{size} on the card are unused. Nothing on the card is erased."
 msgstr "{size} на карте не используются. На карте ничего не удаляется."
 
-#: pocketarch-installer:10534
+#: pocketarch-installer:10636
 #, python-brace-format
 msgid ""
 "{system} for PocketArch and {data} for your files. Nothing on the card is "
@@ -4578,26 +4619,26 @@ msgstr ""
 "{system} для PocketArch и {data} для ваших файлов. На карте ничего не "
 "удаляется."
 
-#: pocketarch-installer:10543
+#: pocketarch-installer:10645
 #, python-brace-format
 msgid "{title} and its files on the card are erased."
 msgstr "{title} и его файлы на карте будут удалены."
 
-#: pocketarch-installer:10544
+#: pocketarch-installer:10646
 #, python-brace-format
 msgid "The personal files of {title} are there as well and are erased too."
 msgstr "Там же лежат личные файлы {title}; они тоже будут удалены."
 
-#: pocketarch-installer:10546
+#: pocketarch-installer:10648
 #, python-brace-format
 msgid "Instead of {title}"
 msgstr "Вместо {title}"
 
-#: pocketarch-installer:10548
+#: pocketarch-installer:10650
 msgid "Erase the memory card and set it up anew"
 msgstr "Очистить карту памяти и подготовить заново"
 
-#: pocketarch-installer:10549
+#: pocketarch-installer:10651
 #, python-brace-format
 msgid ""
 "Everything on the card is erased. {system} for PocketArch and about {data} "
@@ -4606,19 +4647,19 @@ msgstr ""
 "Всё на карте будет удалено. {system} для PocketArch и около {data} для ваших "
 "файлов."
 
-#: pocketarch-installer:10568
+#: pocketarch-installer:10670
 msgid "Erase and install?"
 msgstr "Удалить и установить?"
 
-#: pocketarch-installer:10568
+#: pocketarch-installer:10670
 msgid "Erase and install"
 msgstr "Удалить и установить"
 
-#: pocketarch-installer:10586
+#: pocketarch-installer:10688
 msgid "Installing PocketArch"
 msgstr "Установка PocketArch"
 
-#: pocketarch-installer:10619
+#: pocketarch-installer:10721
 #, python-brace-format
 msgid ""
 "Done restarts the phone, and PocketArch starts. The first start takes a few "
@@ -4631,7 +4672,7 @@ msgstr ""
 "есть карта памяти, его меню загрузки само запускает «{title}»: этот пункт "
 "теперь запускает PocketArch, как бы он ни назывался."
 
-#: pocketarch-installer:10624
+#: pocketarch-installer:10726
 msgid ""
 "Done restarts the phone, and PocketArch starts. The first start takes a few "
 "minutes; unlock it with your PIN."
@@ -4639,7 +4680,7 @@ msgstr ""
 "«Готово» перезапускает телефон, и запускается PocketArch. Первый запуск "
 "занимает несколько минут; разблокируйте его своим PIN-кодом."
 
-#: pocketarch-installer:10627
+#: pocketarch-installer:10729
 #, python-brace-format
 msgid ""
 "Done restarts the phone. At every start a menu shows for five seconds, then "
@@ -4652,7 +4693,7 @@ msgstr ""
 "телефоне: {name}, как бы он ни назывался. Первый запуск PocketArch занимает "
 "несколько минут; разблокируйте его своим PIN-кодом."
 
-#: pocketarch-installer:10632
+#: pocketarch-installer:10734
 #, python-brace-format
 msgid ""
 "Done restarts the phone. At every start a menu shows for five seconds, then "
@@ -4665,11 +4706,11 @@ msgstr ""
 "обычно первый, запускает {name}. Первый запуск PocketArch занимает несколько "
 "минут; разблокируйте его своим PIN-кодом."
 
-#: pocketarch-installer:10639
+#: pocketarch-installer:10741
 msgid "Almost done"
 msgstr "Почти готово"
 
-#: pocketarch-installer:10640
+#: pocketarch-installer:10742
 msgid ""
 "PocketArch is installed, but the phone still holds the rescue system: the "
 "original it replaced was not found on the update server. Choose it on the "
@@ -4679,7 +4720,7 @@ msgstr ""
 "который она заменила, не найден на сервере обновлений. Выберите его как файл "
 "на следующей странице."
 
-#: pocketarch-installer:10645
+#: pocketarch-installer:10747
 msgid ""
 "The boot menu still shows what it showed before. Start again when you are "
 "ready."
@@ -4687,36 +4728,36 @@ msgstr ""
 "Меню загрузки показывает то же, что и раньше. Начните снова, когда будете "
 "готовы."
 
-#: pocketarch-installer:10648
+#: pocketarch-installer:10750
 msgid "PocketArch was not installed"
 msgstr "PocketArch не установлен"
 
-#: pocketarch-installer:10703
+#: pocketarch-installer:10805
 msgid "Earlier phones and backups…"
 msgstr "Прежние телефоны и резервные копии…"
 
-#: pocketarch-installer:10704
+#: pocketarch-installer:10806
 msgid "Inspect image file…"
 msgstr "Изучить файл образа…"
 
-#: pocketarch-installer:10705
+#: pocketarch-installer:10807
 msgid "Search again"
 msgstr "Искать снова"
 
-#: pocketarch-installer:10706
+#: pocketarch-installer:10808
 msgid "Check the tools"
 msgstr "Проверить инструменты"
 
-#: pocketarch-installer:10707
+#: pocketarch-installer:10809
 #, python-brace-format
 msgid "About {name}"
 msgstr "О программе {name}"
 
-#: pocketarch-installer:10755
+#: pocketarch-installer:10857
 msgid "Connect the phone"
 msgstr "Подключите телефон"
 
-#: pocketarch-installer:10757
+#: pocketarch-installer:10859
 msgid ""
 "Connect the Volla Phone Plinius to this computer with a USB-C cable. The app "
 "finds it by itself."
@@ -4724,19 +4765,19 @@ msgstr ""
 "Подключите Volla Phone Plinius к этому компьютеру кабелем USB-C. Приложение "
 "найдёт его само."
 
-#: pocketarch-installer:10787
+#: pocketarch-installer:10889
 msgid "The app needs a few programs"
 msgstr "Приложению нужно несколько программ"
 
-#: pocketarch-installer:10788
+#: pocketarch-installer:10890
 msgid "Please provide what is missing here, then check again."
 msgstr "Установите здесь то, чего не хватает, и проверьте снова."
 
-#: pocketarch-installer:10794
+#: pocketarch-installer:10896
 msgid "How to provide them"
 msgstr "Как их установить"
 
-#: pocketarch-installer:10796
+#: pocketarch-installer:10898
 msgid ""
 "The Flatpak brings these programs along, so it seems to be damaged. Please "
 "install it again."
@@ -4744,15 +4785,15 @@ msgstr ""
 "Flatpak содержит эти программы, значит, он, похоже, повреждён. Установите "
 "его заново."
 
-#: pocketarch-installer:10799
+#: pocketarch-installer:10901
 msgid "Run this in a terminal:"
 msgstr "Выполните это в терминале:"
 
-#: pocketarch-installer:10800
+#: pocketarch-installer:10902
 msgid "Command"
 msgstr "Команда"
 
-#: pocketarch-installer:10802
+#: pocketarch-installer:10904
 msgid ""
 "Install them with your system's package manager, or use the Flatpak of this "
 "app, which brings them along."
@@ -4760,46 +4801,46 @@ msgstr ""
 "Установите их менеджером пакетов вашей системы или используйте Flatpak этого "
 "приложения, в котором они уже есть."
 
-#: pocketarch-installer:10804
+#: pocketarch-installer:10906
 msgid "Check again"
 msgstr "Проверить снова"
 
-#: pocketarch-installer:10828
+#: pocketarch-installer:10930
 msgid "Is USB debugging on?"
 msgstr "Отладка по USB включена?"
 
-#: pocketarch-installer:10828
+#: pocketarch-installer:10930
 msgid "How to turn it on"
 msgstr "Как её включить"
 
-#: pocketarch-installer:10845
+#: pocketarch-installer:10947
 msgid "A phone with PocketArch"
 msgstr "Телефон с PocketArch"
 
-#: pocketarch-installer:10846
+#: pocketarch-installer:10948
 msgid ""
 "To back up the phone or to install, start its bootloader as shown below."
 msgstr ""
 "Чтобы сделать резервную копию телефона или установить систему, запустите его "
 "загрузчик, как описано ниже."
 
-#: pocketarch-installer:10848
+#: pocketarch-installer:10950
 msgid "A phone in the USB network"
 msgstr "Телефон в USB-сети"
 
-#: pocketarch-installer:10849
+#: pocketarch-installer:10951
 msgid "Log in with the user name and password of its system to continue."
 msgstr "Войдите с именем пользователя и паролем его системы, чтобы продолжить."
 
-#: pocketarch-installer:10853
+#: pocketarch-installer:10955
 msgid "locked"
 msgstr "заблокирован"
 
-#: pocketarch-installer:10871
+#: pocketarch-installer:10973
 msgid "Found"
 msgstr "Найдено"
 
-#: pocketarch-installer:10897
+#: pocketarch-installer:10999
 #, python-brace-format
 msgid ""
 "A phone is connected, but this user may not open it over USB. Install the "
@@ -4808,7 +4849,7 @@ msgstr ""
 "Телефон подключён, но этому пользователю нельзя открывать его по USB. "
 "Установите пакет {package} и подключите телефон снова."
 
-#: pocketarch-installer:10899
+#: pocketarch-installer:11001
 msgid ""
 "A phone is connected, but this user may not open it over USB. It needs udev "
 "rules for Android devices."
@@ -4816,7 +4857,7 @@ msgstr ""
 "Телефон подключён, но этому пользователю нельзя открывать его по USB. Нужны "
 "правила udev для устройств Android."
 
-#: pocketarch-installer:10921
+#: pocketarch-installer:11023
 msgid ""
 "In the bootloader the app starts its own rescue system, which backs up the "
 "phone and installs PocketArch."
@@ -4824,27 +4865,27 @@ msgstr ""
 "В загрузчике приложение запускает собственную аварийную систему, которая "
 "создаёт резервную копию телефона и устанавливает PocketArch."
 
-#: pocketarch-installer:10932
+#: pocketarch-installer:11034
 msgid "User name"
 msgstr "Имя пользователя"
 
-#: pocketarch-installer:10934
+#: pocketarch-installer:11036
 msgid "Password"
 msgstr "Пароль"
 
-#: pocketarch-installer:10943
+#: pocketarch-installer:11045
 msgid "This user name is not valid."
 msgstr "Недопустимое имя пользователя."
 
-#: pocketarch-installer:10956
+#: pocketarch-installer:11058
 msgid "Login failed. Check the user name and password."
 msgstr "Не удалось войти. Проверьте имя пользователя и пароль."
 
-#: pocketarch-installer:10967
+#: pocketarch-installer:11069
 msgid "Log in to the phone"
 msgstr "Вход на телефон"
 
-#: pocketarch-installer:10968
+#: pocketarch-installer:11070
 msgid ""
 "Use the user name and password of the system on the phone. The password is "
 "only kept while this app is running."
@@ -4852,37 +4893,37 @@ msgstr ""
 "Используйте имя пользователя и пароль системы на телефоне. Пароль хранится, "
 "только пока работает это приложение."
 
-#: pocketarch-installer:10970
+#: pocketarch-installer:11072
 msgid "Log in"
 msgstr "Войти"
 
-#: pocketarch-installer:10994
+#: pocketarch-installer:11096
 msgid "Storage location for backups"
 msgstr "Место хранения резервных копий"
 
-#: pocketarch-installer:11013
+#: pocketarch-installer:11115
 msgid "Inspect image file"
 msgstr "Изучить файл образа"
 
-#: pocketarch-installer:11025
+#: pocketarch-installer:11127
 #, python-brace-format
 msgid "Content: {kind}"
 msgstr "Содержимое: {kind}"
 
-#: pocketarch-installer:11026
+#: pocketarch-installer:11128
 #, python-brace-format
 msgid "File size: {size}"
 msgstr "Размер файла: {size}"
 
-#: pocketarch-installer:11028
+#: pocketarch-installer:11130
 msgid "The file is compressed with zstd."
 msgstr "Файл сжат с помощью zstd."
 
-#: pocketarch-installer:11037
+#: pocketarch-installer:11139
 msgid "All tools work."
 msgstr "Все инструменты работают."
 
-#: pocketarch-installer:11043
+#: pocketarch-installer:11145
 msgid "Back up and flash Volla and FuriLabs phones."
 msgstr "Резервное копирование и прошивка телефонов Volla и FuriLabs."
 

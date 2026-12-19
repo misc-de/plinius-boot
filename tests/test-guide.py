@@ -1427,6 +1427,11 @@ check("seen in the other slot does not count", app.known_init_boot(cfg, "S1", "a
 check("the installed one only for a system of this app", app.known_init_boot({"phone_system": {"S1": installed}},
                                                                              "S1", "b", "ubuntu") is None)
 check("Android needs none of them", app.known_init_boot(cfg, "S1", "b", "android") is None)
+seen_android = {"init_boot_seen": {"S1": dict(seen, android=True)}}
+check("one the app read from Android counts for Android and an unreadable system, never for Linux",
+      app.known_init_boot(seen_android, "S1", "b", "android")[3] == "seen"
+      and app.known_init_boot(seen_android, "S1", "b", "unknown")[3] == "seen"
+      and app.known_init_boot(seen_android, "S1", "b", "linux") is None)
 
 
 class RescueAccess:
@@ -1561,9 +1566,29 @@ check("the init_boot of the running system is kept with its checksum",
       descriptor == [16, "sha256", "", hashlib.sha256(b"ANDROID!12345678").hexdigest()]
       and cfg["init_boot_seen"]["S9"]["slot"] == "b" and cfg["init_boot_seen"]["S9"]["init_boot"] == descriptor
       and any(source == "running-system" for source, _path in app.candidates("S9", "init_boot")))
-check("Android and the rescue system need nothing", app.remember_init_boot(
-    types.SimpleNamespace(linux.__dict__ | {"mode": "adb"}), {}) is None and app.remember_init_boot(
+check("read from Linux: marked as not Android", cfg["init_boot_seen"]["S9"]["android"] is False)
+check("the rescue system needs nothing", app.remember_init_boot(
     types.SimpleNamespace(linux.__dict__ | {"rescue": True}), {}) is None)
+
+
+class AndroidRootAccess(LinuxAccess):
+    """Android with Magisk: its partitions are under /dev/block/by-name."""
+    root = "su -c "
+
+    def run_root(self, script, timeout=60):
+        return super().run_root(script.replace("/dev/block/by-name/", "/dev/disk/by-partlabel/"), timeout)
+
+    def reader(self, path, size):
+        assert path == "/dev/block/by-name/init_boot_b"
+        return super().reader("/dev/disk/by-partlabel/init_boot_b", size)
+
+
+cfg_android = {}
+check("Android with root: its (patched) init_boot is kept too, marked as Android's", app.remember_init_boot(
+    types.SimpleNamespace(linux.__dict__ | {"mode": "adb", "access": AndroidRootAccess()}), cfg_android) == descriptor
+      and cfg_android["init_boot_seen"]["S9"]["android"] is True)
+check("Android without root: nothing", app.remember_init_boot(
+    types.SimpleNamespace(linux.__dict__ | {"mode": "adb", "access": types.SimpleNamespace(root=None)}), {}) is None)
 check("without root nothing is read", app.remember_init_boot(
     types.SimpleNamespace(linux.__dict__ | {"access": types.SimpleNamespace(root=None)}), {}) is None)
 check("nothing while the rescue system sits in init_boot",
@@ -1594,6 +1619,9 @@ class WaitingBootloader:
         self.flashed, self.rebooted = [], []
 
     def load(self):
+        pass
+
+    def ask_sizes(self, names):
         pass
 
     def flash(self, name, path):
@@ -1715,7 +1743,8 @@ class FlashAccess(WaitingBootloader):
 real_ramdisk = app.rescue_ramdisk_data
 app.rescue_ramdisk_data = lambda serial="", accent="": b"the rescue system " + app.RESCUE_MARK
 flashing = types.SimpleNamespace(access=FlashAccess(), serial="P1", info={},
-                                 profile=types.SimpleNamespace(rescue_partition="init_boot", ota_index=""))
+                                 profile=types.SimpleNamespace(rescue_partition="init_boot", ota_index="",
+                                                               back_from_rescue=False))
 menu_cfg = {"boot_menu": {"P1": {"menu": True, "default_own": False, "default": "rom1.conf"}}}
 app.flash_rescue(flashing, menu_cfg, lambda text: None)
 check("writing the rescue system keeps what the boot menu started", flashing.access.flashed == ["init_boot_b"]
@@ -2304,7 +2333,7 @@ ctwo = next(p for p in app.PROFILES if p.id == "motorola-ctwo")
 check("the Ultra by its model, its device name and in the bootloader",
       app.find_profile({"model": "motorola edge 50 ultra"}) is ctwo and app.find_profile({"codename": "ctwo"}) is ctwo
       and app.find_profile({"model": "motorola edge 50"}) is None and ctwo.unlock == "motorola"
-      and not ctwo.rescue_partition)
+      and ctwo.rescue_partition == "init_boot" and not ctwo.ota_index)
 check("the others are unlocked the usual way", all(p.unlock == "" for p in app.PROFILES if p is not ctwo))
 # "fastboot boot" on the Ultra starts the kernel sent along with the ramdisk of init_boot: Android, not the rescue system
 check("the rescue system from memory: not on the Ultra, on the others and on unknown phones",
@@ -2411,6 +2440,24 @@ try:
 except app.Failed as e:
     check("declined on the phone: the app stops waiting", "declined" in str(e) and clock[0] >= 180)
 
+# Motorola's "getvar all" lists no partition sizes; the app asks for the ones it needs, on every load again
+fb = app.FastbootAccess("ZY1")
+asked = fastboot_answers({
+    ("getvar", "all"): (0, "", "(bootloader) product: ctwo\n(bootloader) securestate: flashing_unlocked\n"
+                               "all: listed above\n"),
+    ("getvar", "partition-size:init_boot_a"): (0, "", "partition-size:init_boot_a: 0x0000000000800000\n"),
+    ("getvar", "partition-size:boot_a"): (0, "", "(bootloader) partition-size:boot_a: 0x6000000\nOKAY\n")})
+fb.load()
+fb.ask_sizes(["init_boot_a", "boot_a", "gone", "../x", "init_boot_a"])
+check("sizes asked one by one, names that are no partition names never",
+      fb.sizes == {"init_boot_a": 8 << 20, "boot_a": 0x6000000} and fb.asked == {"init_boot_a", "boot_a", "gone"}
+      and ("getvar", "partition-size:../x") not in asked)
+asked.clear()
+fb.load()
+check("asked again on the next load", fb.sizes == {"init_boot_a": 8 << 20, "boot_a": 0x6000000}
+      and ("getvar", "partition-size:gone") in asked and fb.can_write)
+check("a listed size is not asked again", app.FastbootAccess.asked == frozenset())
+
 # fastbootd: Motorola's bootloader refuses a changed boot partition, fastbootd takes it
 fb = app.FastbootAccess("ZY1")
 fb.vars, fb.sizes = {"is-userspace": "no"}, {"init_boot_a": 8 << 20}
@@ -2468,6 +2515,160 @@ try:
 except app.Failed as e:
     check("fastbootd that never comes", "fastbootd" in str(e) and clock[0] >= 180)
 app.fastboot_devices = real_devices
+
+
+# The Ultra: the rescue system goes into init_boot and the original back, both through fastbootd
+class MotoBootloader:
+    """Motorola's bootloader: refuses changed boot partitions, fastbootd takes them."""
+
+    def __init__(self, fastbootd_size=8 << 20):
+        self.vars, self.sizes = {"current-slot": "a", "unlocked": "yes"}, {"init_boot_a": 8 << 20}
+        self.userspace, self.fastbootd_size, self.flashed, self.rebooted = False, fastbootd_size, [], []
+
+    def load(self):
+        pass
+
+    def ask_sizes(self, names):
+        pass
+
+    def wait_userspace(self, timeout=180):
+        self.userspace, self.sizes = True, {"init_boot_a": self.fastbootd_size}
+
+    def flash(self, name, path):
+        self.flashed.append((name, self.userspace))
+        text = b"OKAY" if self.userspace else b"(bootloader) Preflash validation failed\nFAILED (remote: '')"
+        return types.SimpleNamespace(communicate=lambda timeout=0: (text, b""), returncode=0 if self.userspace else 1)
+
+    def reboot(self, target=""):
+        self.rebooted.append(target)
+
+
+moto, said = MotoBootloader(), []
+check("fastboot_flash: refused by the bootloader, written from fastbootd",
+      app.fastboot_flash(moto, "init_boot_a", "/x.img", said.append) == (True, "OKAY")
+      and moto.flashed == [("init_boot_a", False), ("init_boot_a", True)] and said == ["Restarting into fastbootd…"])
+moto.flashed.clear()
+moto.flash = lambda name, path: types.SimpleNamespace(
+    communicate=lambda timeout=0: (b"Preflash validation failed", b""), returncode=1)
+check("refused in fastbootd too: no second restart", app.fastboot_flash(moto, "init_boot_a", "/x.img", said.append)[0]
+      is False and said == ["Restarting into fastbootd…"])
+try:
+    app.fastboot_flash(MotoBootloader(fastbootd_size=4 << 20), "init_boot_a", "/x.img", said.append)
+    check("fastbootd shows another size: nothing written", False)
+except app.Failed as e:
+    check("fastbootd shows another size: nothing written", "differently" in str(e))
+
+real_ramdisk = app.rescue_ramdisk_data
+app.rescue_ramdisk_data = lambda serial="", accent="": b"the rescue system " + app.RESCUE_MARK
+template = bytearray(4096)
+template[:8] = b"ANDROID!"
+struct.pack_into("<I", template, 40, 4)
+app.keep_candidate("M1", "init_boot", "running-system", bytes(template) + b"magisk ramdisk")
+ultra = types.SimpleNamespace(access=MotoBootloader(), serial="M1", info={},
+                              profile=next(p for p in app.PROFILES if p.id == "motorola-ctwo"))
+cfg_ultra = {}
+app.flash_rescue(ultra, cfg_ultra, lambda text: None)
+check("the Ultra: the rescue system into init_boot of the active slot (from fastbootd if refused), then a restart",
+      ultra.access.flashed == [("init_boot_a", False), ("init_boot_a", True)] and ultra.access.rebooted == [""]
+      and cfg_ultra["rescue_in"]["M1"]["partition"] == "init_boot_a"
+      and cfg_ultra["rescue_in"]["M1"]["back_from_rescue"] is True)
+check("the Plinius keeps its way back through the bootloader", "back_from_rescue" not in menu_cfg["rescue_in"]["P1"])
+app.rescue_ramdisk_data = real_ramdisk
+magisk = bytes(template) + b"magisk ramdisk"
+cfg_ultra["rescue_in"]["M1"]["expected"] = [len(magisk), "sha256", "", hashlib.sha256(magisk).hexdigest()]
+back = MotoBootloader()
+try:
+    app.write_original(types.SimpleNamespace(serial="M1", mode="fastboot", access=back), cfg_ultra, (magisk, "x"),
+                       lambda text: None)
+    check("the Ultra in the bootloader: the original is not written there", False)
+except app.Failed as e:
+    check("the Ultra in the bootloader: the original is not written there", "Start the phone" in str(e)
+          and not back.flashed and "M1" in cfg_ultra["rescue_in"])
+
+
+class UltraRescue:
+    """The rescue system on the Ultra: writes partitions itself, then restarts into the bootloader."""
+
+    def __init__(self, read_back=None):
+        self.written, self.rebooted, self.read_back = {}, [], read_back
+
+    def writer(self, path):
+        written = self.written
+
+        class Writer:
+            returncode = 0
+
+            def communicate(self, data, timeout=0):
+                written[path] = data
+                return b"", b""
+        return Writer()
+
+    def run_root(self, script, timeout=60):
+        path = script.split()[-3]
+        data = self.read_back if self.read_back is not None else self.written.get(path, b"")
+        return 0, hashlib.sha256(data).hexdigest() + "  -\n", ""
+
+    def reboot(self, target=""):
+        self.rebooted.append(target)
+
+
+real_fastboot, real_fastboot_access, real_restore_menu = app.fastboot_devices, app.FastbootAccess, app.restore_boot_menu
+app.fastboot_devices, app.restore_boot_menu = lambda: ["M1"], lambda device, config, pending, step: None
+back = MotoBootloader()
+app.FastbootAccess = lambda serial: back
+inside, said = UltraRescue(), []
+app.write_original(types.SimpleNamespace(serial="M1", mode="ssh", rescue=True, access=inside), cfg_ultra,
+                   (magisk, "x"), said.append)
+check("the Ultra: the original goes back from the rescue system, read back, then the bootloader starts the phone",
+      inside.written == {"/dev/disk/by-partlabel/init_boot_a": magisk} and inside.rebooted == ["bootloader"]
+      and not back.flashed and back.rebooted == [""] and "M1" not in cfg_ultra["rescue_in"]
+      and said[0] == "Writing the original init_boot_a…")
+for inside, words in ((UltraRescue(read_back=b"something else"), "reads back differently"), (None, "timeout")):
+    cfg_ultra["rescue_in"]["M1"] = {"partition": "init_boot_a", "back_from_rescue": True, "expected": [
+        len(magisk), "sha256", "", hashlib.sha256(magisk).hexdigest()]}
+    if inside is None:
+        inside = UltraRescue()
+
+        class Stuck:
+            returncode = None
+
+            def communicate(self, data=None, timeout=0):
+                if data is not None:
+                    raise subprocess.TimeoutExpired("ssh", timeout)
+                self.returncode = -9
+                return b"", b""
+
+            def kill(self):
+                pass
+        inside.writer = lambda path: Stuck()
+    try:
+        app.write_original(types.SimpleNamespace(serial="M1", mode="ssh", rescue=True, access=inside), cfg_ultra,
+                           (magisk, "x"), said.append)
+        check(f"the Ultra: {words}, the rescue system stays", False)
+    except app.Failed as e:
+        check(f"the Ultra: {words}, the rescue system stays", words in str(e) and not inside.rebooted
+              and "M1" in cfg_ultra["rescue_in"])
+app.fastboot_devices, app.FastbootAccess, app.restore_boot_menu = real_fastboot, real_fastboot_access, real_restore_menu
+back = MotoBootloader()
+cfg_ultra["rescue_in"]["M1"] = {"partition": "init_boot_a", "expected": [len(magisk), "sha256", "",
+                                                                         hashlib.sha256(magisk).hexdigest()]}
+app.write_original(types.SimpleNamespace(serial="M1", mode="fastboot", access=back), cfg_ultra, (magisk, "x"),
+                   lambda text: None)
+check("an original the bootloader refuses goes back from fastbootd, then the phone starts",
+      back.flashed == [("init_boot_a", False), ("init_boot_a", True)] and back.rebooted == [""]
+      and "M1" not in cfg_ultra["rescue_in"])
+back = MotoBootloader()
+back.flash = lambda name, path: types.SimpleNamespace(communicate=lambda timeout=0: (b"FAILED (remote: 'no')", b""),
+                                                      returncode=1)
+cfg_ultra["rescue_in"]["M1"] = {"partition": "init_boot_a", "expected": [len(magisk), "sha256", "",
+                                                                         hashlib.sha256(magisk).hexdigest()]}
+try:
+    app.write_original(types.SimpleNamespace(serial="M1", mode="fastboot", access=back), cfg_ultra, (magisk, "x"),
+                       lambda text: None)
+    check("the original refused: the rescue system stays remembered", False)
+except app.Failed as e:
+    check("the original refused: the rescue system stays remembered", "no" in str(e) and "M1" in cfg_ultra["rescue_in"]
+          and not os.path.exists(os.path.join(app.cache_dir(), "original.img")))
 
 # Partitions of a Qualcomm phone
 check("the modem's file system and Motorola's factory data are device identity",
@@ -2684,10 +2885,12 @@ if app.Gdk.Display.get_default() is not None and os.environ.get("GDK_BACKEND") =
     moto_page.unlock_code.set_text("ABCD")
     check("not with half of it", not unlock_button.get_sensitive())
     shown = texts(app.RescuePage(moto_win, app.Device("fastboot:ZY1", "fastboot", MotoAccess("yes"),
-                                                      {"codename": "ctwo", "serial": "ZY1"})))
-    check("an unlocked Ultra: its firmware, why there is no rescue system, nothing to unlock",
-          {"Motorola firmware", "Choose firmware folder…", app.NO_MEMORY_RESCUE} <= shown
-          and "Start rescue system" not in shown and "Unlock data" not in shown)
+                                                      {"codename": "ctwo", "serial": "ZY1", "slot": "a"})))
+    check("an unlocked Ultra: its firmware, the rescue system in init_boot_a, nothing to unlock",
+          {"Motorola firmware", "Choose firmware folder…", "Start rescue system"} <= shown
+          and any("read from the running system" in t and "init_boot_a" in t for t in shown)
+          and not any("update server" in t for t in shown)
+          and app.NO_MEMORY_RESCUE not in shown and "Unlock data" not in shown)
     # The guided installation and the phone's page: the Ultra by its name, the way to what works for it
     in_android = app.Device("adb:ultra", "adb", WayBackAccess(), {"serial": "ZY1", "model": "motorola edge 50 ultra",
                                                                   "codename": "ctwo", "verified_boot": "orange"})

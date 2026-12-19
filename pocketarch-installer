@@ -198,7 +198,7 @@ if zstd is None:
 APP_ID = "eu.pocketarch.Installer"
 # A proper name, not translated
 APP_NAME = "PocketArch Installer"
-VERSION = "0.53"
+VERSION = "0.54"
 HERE = os.path.dirname(os.path.realpath(__file__))
 # Data lies next to the bin folder: /usr/share for the package, ~/.local/share after install.sh,
 # /app/share in the Flatpak
@@ -368,14 +368,17 @@ class Profile:
     packages (LineageOS updater format), where the original of that partition comes from.
     unlock: "motorola" if the bootloader takes a code from Motorola's website (see motorola_unlock).
     memory_rescue: False if "fastboot boot" keeps the ramdisk of the init_boot partition and ignores the one
-    sent along, so the rescue system cannot start from memory (start_rescue)."""
+    sent along, so the rescue system cannot start from memory (start_rescue).
+    back_from_rescue: the original goes back to rescue_partition from inside the rescue system, because
+    neither the bootloader (it refuses a patched init_boot) nor fastbootd (it starts with the ramdisk of
+    init_boot, which is the rescue system then) can write it (see write_original)."""
 
     def __init__(self, id, name, compatibles=(), codenames=(), models=(), rescue_partition="", ota_index="",
-                 unlock="", memory_rescue=True):
+                 unlock="", memory_rescue=True, back_from_rescue=False):
         self.id, self.name = id, name
         self.compatibles, self.codenames, self.models = compatibles, codenames, models
         self.rescue_partition, self.ota_index, self.unlock = rescue_partition, ota_index, unlock
-        self.memory_rescue = memory_rescue
+        self.memory_rescue, self.back_from_rescue = memory_rescue, back_from_rescue
 
     def matches(self, info):
         compatible = info.get("compatible", "").split()
@@ -401,9 +404,11 @@ PROFILES = (
     # Qualcomm SM8635, A/B, no memory card. Android says model "motorola edge 50 ultra", device "ctwo"; the
     # bootloader says product "ctwo". It writes boot partitions only from fastbootd and is unlocked with a code
     # from Motorola. "fastboot boot" starts the kernel sent along, but with the ramdisk of init_boot: the
-    # rescue system sent with it never runs, the phone starts Android.
+    # rescue system sent with it never runs, the phone starts Android. So it goes into init_boot as on the
+    # Plinius Plus. fastbootd starts with that ramdisk too: with the rescue system in init_boot it starts the
+    # rescue system, and the bootloader refuses a patched original (Magisk), so it goes back from there.
     Profile("motorola-ctwo", "Motorola Edge 50 Ultra", codenames=("ctwo",), models=("edge 50 ultra",),
-            unlock="motorola", memory_rescue=False),
+            rescue_partition="init_boot", unlock="motorola", memory_rescue=False, back_from_rescue=True),
 )
 
 
@@ -1687,6 +1692,8 @@ class FastbootAccess:
 
     mode = "fastboot"
     can_read = False
+    # Partitions whose size is asked one by one (see ask_sizes), again on every load
+    asked = frozenset()
 
     def __init__(self, serial):
         self.serial = serial
@@ -1736,6 +1743,23 @@ class FastbootAccess:
             state = unlocked_from(self.vars.get("securestate", ""))
             if state:
                 self.vars["unlocked"] = state
+        for name in sorted(self.asked - set(self.sizes)):
+            self.query_size(name)
+
+    def query_size(self, name):
+        _rc, out, err = run(self.fb("getvar", "partition-size:" + name), timeout=10)
+        m = re.search(rf"^(?:\(bootloader\)\s*)?partition-size:{re.escape(name)}:\s*(0x[0-9a-fA-F]+)\s*$",
+                      out + err, re.M)
+        if m:
+            self.sizes[name] = int(m.group(1), 16)
+
+    def ask_sizes(self, names):
+        """Sizes of these partitions, where "getvar all" lists none (Motorola's bootloader answers only
+        "getvar partition-size:NAME"): asked one by one now and on every load from then on."""
+        for name in names:
+            if valid_name(name) and name not in self.sizes:
+                self.asked = self.asked | {name}
+                self.query_size(name)
 
     # Only on an explicit "yes": without an answer the state is unknown
     can_write = property(lambda self: self.vars.get("unlocked") == "yes")
@@ -2902,6 +2926,7 @@ def flash_rescue(device, config, step):
         raise Failed(_("The bootloader is locked."))
     device.info["slot"] = access.vars.get("current-slot", "")
     partition = rescue_partition(device)
+    access.ask_sizes([partition])
     if partition not in access.sizes:
         raise Failed(_("This phone has no partition {name}.").format(name=partition))
     # Any init_boot of this phone serves as the template, the one with the newest patch level (os_version,
@@ -2928,13 +2953,32 @@ def flash_rescue(device, config, step):
     # started by itself until now, as the app last read the card: leaving the rescue system sets that again
     config.setdefault("rescue_in", {})[serial] = {"partition": partition,
                                                   "menu_before": dict(config.get("boot_menu", {}).get(serial) or {})}
+    # The rescue system does not know which phone it runs on: the way back is decided now
+    if device.profile.back_from_rescue:
+        config["rescue_in"][serial]["back_from_rescue"] = True
     save_config(config)
     step(_("Writing the rescue system to {name}…").format(name=partition))
-    proc = access.flash(partition, out)
-    output = proc.communicate(timeout=180)[0].decode(errors="replace")
-    if proc.returncode != 0:
+    ok, output = fastboot_flash(access, partition, out, step)
+    if not ok:
         raise Failed(_("fastboot could not write {name}: {error}").format(name=partition, error=output.strip()))
     access.reboot()
+
+
+def fastboot_flash(access, name, path, step, timeout=180):
+    """(ok, output) of "fastboot flash". Where the bootloader refuses a boot partition that differs from its
+    build (Motorola, see PREFLASH_REFUSED), the phone restarts into fastbootd, which takes it."""
+    proc = access.flash(name, path)
+    output = proc.communicate(timeout=timeout)[0].decode(errors="replace")
+    if proc.returncode != 0 and PREFLASH_REFUSED in output and not access.userspace:
+        size = access.sizes.get(name)
+        step(_("Restarting into fastbootd…"))
+        access.wait_userspace()
+        if access.sizes.get(name) != size:
+            raise Failed(_("fastbootd shows {name} differently from the bootloader. Nothing was written to it.")
+                         .format(name=name))
+        proc = access.flash(name, path)
+        output = proc.communicate(timeout=timeout)[0].decode(errors="replace")
+    return proc.returncode == 0, output
 
 
 def write_original(device, config, original, step, start=True):
@@ -2953,7 +2997,11 @@ def write_original(device, config, original, step, start=True):
     if any(mark in data for mark in RESCUE_MARKS):
         raise Failed(_("The image to write back is this app's rescue system, not the original. Nothing was "
                        "written."))
+    from_rescue = bool(pending.get("back_from_rescue"))
     if device.mode == "fastboot":
+        if from_rescue:
+            raise Failed(_("This phone's bootloader cannot write the original back. Start the phone: it starts the "
+                           "rescue system, and the app writes the original back from there. Nothing was written."))
         access = device.access
     else:
         # The card can be written only here, in the rescue system. A card that fails here keeps its menu; the
@@ -2962,6 +3010,8 @@ def write_original(device, config, original, step, start=True):
             restore_boot_menu(device, config, pending, step)
         except Failed as e:
             step(_("The boot menu stays as it is: {error}").format(error=e))
+        if from_rescue:
+            write_in_rescue(device.access, partition, data, step)
         step(_("Restarting into the bootloader…"))
         device.access.reboot("bootloader")
         deadline = time.monotonic() + 120
@@ -2972,28 +3022,53 @@ def write_original(device, config, original, step, start=True):
             time.sleep(2)
         access = FastbootAccess(serial)
     access.load()
+    access.ask_sizes([partition])
     slot = access.vars.get("current-slot", "")
     if access.vars.get("unlocked") != "yes" or (slot and not partition.endswith("_" + slot)) \
             or access.sizes.get(partition, 0) < len(data):
         raise Failed(_("The phone in the bootloader is not in the expected state (slot {slot}, partition "
                        "{name}). Nothing was written.").format(slot=slot or "–", name=partition))
-    out = os.path.join(cache_dir(), "original.img")
-    if os.path.lexists(out):
-        os.remove(out)
-    with create_private(out) as f:
-        f.write(data)
-    step(_("Writing the original {name}…").format(name=partition))
-    proc = access.flash(partition, out)
-    output = proc.communicate(timeout=180)[0].decode(errors="replace")
-    os.remove(out)
-    if proc.returncode != 0:
-        raise Failed(_("fastboot could not write {name}: {error}").format(name=partition, error=output.strip()))
+    if not from_rescue:
+        out = os.path.join(cache_dir(), "original.img")
+        if os.path.lexists(out):
+            os.remove(out)
+        with create_private(out) as f:
+            f.write(data)
+        step(_("Writing the original {name}…").format(name=partition))
+        try:
+            ok, output = fastboot_flash(access, partition, out, step)
+        finally:
+            os.remove(out)
+        if not ok:
+            raise Failed(_("fastboot could not write {name}: {error}").format(name=partition, error=output.strip()))
     format_userdata_if_needed(access, config, serial, step)
     del config["rescue_in"][serial]
     save_config(config)
     if start:
         step(_("Starting the phone…"))
         access.reboot()
+
+
+def write_in_rescue(access, partition, data, step):
+    """Write the original to partition from inside the rescue system and read it back after dropping the
+    caches (see Profile.back_from_rescue)."""
+    path = phone_partition(partition)
+    step(_("Writing the original {name}…").format(name=partition))
+    proc = access.writer(path)
+    try:
+        _out, err = proc.communicate(data, timeout=180)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.communicate()
+        err = b"timeout"
+    if proc.returncode != 0:
+        raise Failed(_("The original {name} could not be written: {error}").format(
+            name=partition, error=clean_text(err.decode(errors="replace") or proc.returncode, 300)))
+    out = run_checked(access, f"echo 3 > /proc/sys/vm/drop_caches; head -c {len(data)} {path} | sha256sum", 120,
+                      _("Writing the original {name}…").format(name=partition))
+    if out.split()[:1] != [hashlib.sha256(data).hexdigest()]:
+        raise Failed(_("The original {name} reads back differently. The rescue system stays; try once more.")
+                     .format(name=partition))
 
 
 def restart_phone(device):
@@ -3533,6 +3608,8 @@ def run_restore(job, backup, entries, device):
     # the UI's list may come from an earlier state or from a different phone.
     job.report(0, 1, _("Reading the partition list…"))
     check_identity(device)
+    if fastboot:
+        access.ask_sizes([e["name"] for e in entries])
     targets = {p.name: p for p in device.load_parts(reload=True)}
     if not same_model(backup, device):
         raise Failed(_("This backup belongs to a {backup}, but the connected phone is a {device}.")
@@ -4703,10 +4780,14 @@ def known_init_boot(config, serial, slot, kind):
     """Hash descriptor of the init_boot of the system inside the phone as this app last saw it, or None:
     read from the running system before it restarted into the bootloader (config "init_boot_seen", see
     remember_init_boot), or written by this app when it installed Plinius there (config "phone_system").
-    The newer one counts; the latter only for a system of this app (kind "plinius")."""
+    The newer one counts; the latter only for a system of this app (kind "plinius"). What the app read from
+    Android (with root, see remember_init_boot) counts only for Android, what it read from Linux never for
+    Android: that one would stop it from starting."""
     found = []
     seen = config.get("init_boot_seen", {}).get(serial)
-    if isinstance(seen, dict) and seen.get("slot") == slot and kind in ("plinius", "linux", "ubuntu", "unknown"):
+    if isinstance(seen, dict) and seen.get("slot") == slot and kind in ("plinius", "linux", "ubuntu", "unknown",
+                                                                         "android") and \
+            (kind == "unknown" or (kind == "android") == bool(seen.get("android"))):
         found.append((seen.get("time", 0), seen.get("init_boot")))
     own = config.get("phone_system", {}).get(serial)
     if isinstance(own, dict) and kind == "plinius":
@@ -4718,15 +4799,18 @@ def known_init_boot(config, serial, slot, kind):
 def remember_init_boot(device, config):
     """Before a running Linux system of the phone restarts into the bootloader, where the rescue system may
     take its init_boot: that init_boot as it is now, kept with its checksum, so that leaving the rescue
-    system writes exactly this back (see expected_original). Volla OS needs nothing: its vbmeta names its
-    init_boot. Quietly nothing without root or a known slot, and nothing where init_boot is not the running
-    system's: while this app's rescue system sits there, for a system started from the memory card, which
-    does not use it, and for an image that is this app's rescue system."""
+    system writes exactly this back (see expected_original). Android with root counts too: its init_boot is
+    then usually a patched one (Magisk) that its vbmeta does not name. Quietly nothing without root or a known
+    slot, and nothing where init_boot is not the running system's: while this app's rescue system sits there,
+    for a system started from the memory card, which does not use it, and for an image that is this app's
+    rescue system."""
     access, serial, slot = device.access, device.serial, device.info.get("slot")
-    if device.mode != "ssh" or device.rescue or not serial or slot not in ("a", "b") or \
+    if device.mode not in ("ssh", "adb") or device.rescue or not serial or slot not in ("a", "b") or \
             getattr(access, "root", None) is None or pending_rescue(config, serial):
         return None
     path = phone_partition("init_boot_" + slot)
+    if device.mode == "adb":
+        path = path.replace("/dev/disk/by-partlabel/", "/dev/block/by-name/")
     try:
         cmdline = run_checked(access, "cat /proc/cmdline", 30, _("Reading the partition table"))
         # A system on the card names its partitions there: systempart=, or datapart= alone for one in rootfs.img
@@ -4742,7 +4826,8 @@ def remember_init_boot(device, config):
         return None
     keep_candidate(serial, "init_boot", "running-system", data)
     descriptor = [size, "sha256", "", hashlib.sha256(data).hexdigest()]
-    config.setdefault("init_boot_seen", {})[serial] = {"slot": slot, "time": int(time.time()), "init_boot": descriptor}
+    config.setdefault("init_boot_seen", {})[serial] = {"slot": slot, "time": int(time.time()), "init_boot": descriptor,
+                                                       "android": device.mode == "adb"}
     save_config(config)
     return descriptor
 
@@ -6941,12 +7026,18 @@ class RescuePage(Adw.NavigationPage):
         if again:
             group = Adw.PreferencesGroup(description=_("Or start the rescue system once more, for example for "
                                                        "another backup."))
-        else:
+        elif self.device.profile and self.device.profile.ota_index:
             group = Adw.PreferencesGroup(title=_("Rescue system"), description=_(
                 "This phone's bootloader cannot start a system from memory. The rescue system is therefore written "
                 "to {name} until you are done, and the app writes the original back afterwards. It takes the "
                 "original from the update server or a file you choose, and only if it matches the checksum the "
                 "phone expects.").format(name=partition))
+        else:
+            group = Adw.PreferencesGroup(title=_("Rescue system"), description=_(
+                "This phone's bootloader cannot start a system from memory. The rescue system is therefore written "
+                "to {name} until you are done, and the app writes the original back afterwards: the one it read "
+                "from the running system before it restarted into the bootloader, or a file you choose, and only "
+                "if it matches the checksum the phone expects.").format(name=partition))
         self.flash_status = row("")
         self.flash_status.add_prefix(Adw.Spinner())
         self.flash_status.set_visible(False)
@@ -7139,7 +7230,10 @@ class RescuePage(Adw.NavigationPage):
         def response(rid):
             if rid != "restart":
                 return
-            in_thread(lambda: self.device.access.reboot(target), lambda *_a: False)
+            d, config = self.device, self.win.config
+            # The rescue system may take init_boot then: what it held goes back afterwards
+            in_thread(lambda: ((remember_init_boot(d, config) if target == "bootloader" else None),
+                               d.access.reboot(target)), lambda *_a: False)
             self.win.back_to_phone(self.device)
             self.win.toast(_("The phone is restarting"))
 
@@ -7464,7 +7558,15 @@ class BackupPage(Adw.NavigationPage):
         # Nothing is selectable until this phone's list is there (otherwise the old selection would apply)
         self.show_entries(device, _("Reading the partition list…"))
         self.summary.set_label(_("Reading the partition list…"))
-        in_thread(device.load_parts, done)
+        names = [e["name"] for e in self.backup.entries]
+
+        def read():
+            if device.mode != "fastboot":
+                return device.load_parts()
+            device.access.ask_sizes(names)
+            return device.load_parts(reload=True)
+
+        in_thread(read, done)
 
     def show_entries(self, device, blocked_all=None):
         items = []

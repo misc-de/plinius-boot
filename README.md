@@ -204,15 +204,21 @@ What its page does, as the phone behaved:
   may do nothing outside Google Chrome or Chromium), and takes the code from Motorola's mail for
   `fastboot oem unlock`. The phone asks once more and erases itself. Its bootloader knows no `unlocked`
   variable; the app reads `securestate` (`flashing_unlocked`, `oem_locked`).
-- **Restoring:** its bootloader refuses a boot partition that differs from its build ("Preflash validation
-  failed"). The app then restarts it into fastbootd and writes from there.
+- **Restoring:** its bootloader lists no partition sizes in `getvar all`; the app asks for those of the
+  backup's partitions one by one. It refuses a boot partition that differs from its build ("Preflash
+  validation failed"); the app then restarts it into fastbootd and writes from there.
 - **Firmware:** an unpacked Motorola package (the folder with `flashfile.xml`) is written step by step as the
   factory does, after every file's MD5 matches. Only the steps such packages hold are run, never an older
   Android than the phone has (its boot chain refuses that), and if the phone drops off USB in between, the
   whole list runs once more from the start.
-- **Backups** come from Android with root (Magisk): `fastboot boot` on this phone starts the kernel sent along
-  with the ramdisk of its own `init_boot`, so the rescue system cannot run from memory. The partition list
-  leaves out the whole UFS units that Qualcomm lists by name (`sda` … `sdf`, one of them with `userdata`).
+- **Backups** come from Android with root (Magisk) or from the rescue system. `fastboot boot` on this phone
+  starts the kernel sent along with the ramdisk of its own `init_boot`, so the rescue system cannot run from
+  memory: as on the Plinius Plus it goes into `init_boot` of the active slot. fastbootd starts with that
+  ramdisk as well, so while the rescue system is there only the rescue system itself can write the original
+  back: it does, reads it back, and the phone restarts through the bootloader. Before restarting Android with
+  root into the bootloader the app reads its `init_boot` (with Magisk not the one `vbmeta` names) and writes
+  exactly that back. The partition list leaves out the whole UFS units that Qualcomm lists by name (`sda` …
+  `sdf`, one of them with `userdata`).
 
 If the PC's kernel log shows the USB link failing during a backup, restore or firmware (a port shut down for
 interference, "EMI"), the error names the cable and the port as the likely cause.
