@@ -180,6 +180,9 @@ check("kept per phone: no menu without a card or without boot entries, whether i
 listed = app.parse_partitions("P\tcard-p2\t/dev/mmcblk0p2\t1048576\t-\tmmcblk0\tsd\t\n"
                               "P\tabm_settings\t/dev/mmcblk0p1\t4096\t-\tmmcblk0\tsd\t\n"
                               "P\tboot_a\t/dev/sdc12\t4096\t-\tsdc\tintern\t\n")
+huge = app.parse_partitions("P\tuserdata\t/dev/block/sde33\t1951047680\t-\tsde\tintern\t\n")
+check("sizes come in units of 512 bytes, so a terabyte never wraps in Android's 32-bit shell",
+      huge[0].size == 1951047680 * 512 and listed[0].size == 1048576 * 512)
 check("unnamed partitions of the card are backed up with it", [(p.name, p.group) for p in listed] == [
     ("card-p2", app.SDCARD), ("abm_settings", app.SDCARD), ("boot_a", app.BOOT)])
 check("where an entry is", app.entry_internal(by_file["real.conf"]) and not app.entry_internal(ut)
@@ -2295,5 +2298,416 @@ check("a folder under the new name is never overwritten",
       (moving / "data/plinius-boot/new").exists() and not (moving / "data/pocketarch-installer/new").exists())
 app.CONFIG_HOME, app.DATA_HOME = real_homes
 shutil.rmtree(moving)
+
+# The Motorola Edge 50 Ultra (ctwo): what its Android, bootloader and fastbootd say, taken from the phone
+ctwo = next(p for p in app.PROFILES if p.id == "motorola-ctwo")
+check("the Ultra by its model, its device name and in the bootloader",
+      app.find_profile({"model": "motorola edge 50 ultra"}) is ctwo and app.find_profile({"codename": "ctwo"}) is ctwo
+      and app.find_profile({"model": "motorola edge 50"}) is None and ctwo.unlock == "motorola"
+      and not ctwo.rescue_partition)
+check("the others are unlocked the usual way", all(p.unlock == "" for p in app.PROFILES if p is not ctwo))
+# "fastboot boot" on the Ultra starts the kernel sent along with the ramdisk of init_boot: Android, not the rescue system
+check("the rescue system from memory: not on the Ultra, on the others and on unknown phones",
+      not app.memory_rescue(types.SimpleNamespace(profile=ctwo))
+      and app.memory_rescue(types.SimpleNamespace(profile=next(p for p in app.PROFILES if p.id == "furilabs-flx1")))
+      and app.memory_rescue(types.SimpleNamespace(profile=None)))
+try:
+    app.start_rescue(types.SimpleNamespace(profile=ctwo), {}, ("/boot.img", None, None))
+    check("the Ultra never gets it sent", False)
+except app.Failed as e:
+    check("the Ultra never gets it sent", str(e) == app.NO_MEMORY_RESCUE)
+check("securestate says it on a Motorola", app.unlocked_from("flashing_unlocked") == "yes"
+      and app.unlocked_from("oem_locked") == "no" and app.unlocked_from("flashing_locked") == "no"
+      and app.unlocked_from("") == "" and app.unlocked_from("unknown") == "")
+
+real_run = app.run
+
+
+def fastboot_answers(answers):
+    """app.run answering fastboot commands from answers: {args after the serial: (rc, out, err)}."""
+    asked = []
+
+    def fake_run(cmd, input=None, timeout=30, env=None):
+        asked.append(tuple(cmd[3:]))
+        return answers.get(tuple(cmd[3:]), (1, "", "FAILED (remote: 'unknown command')"))
+    app.run = fake_run
+    return asked
+
+
+getvar_all = ("(bootloader) product: ctwo\n(bootloader) securestate: {state}\n(bootloader) current-slot: a\n"
+              "(bootloader) is-userspace: no\n(bootloader) ro.build.fingerprint[0]: motorola/ctwo_geuw/ctwo:17/A17\n"
+              "(bootloader) ro.build.fingerprint[1]: 1SUVH.42-20-1/36e2a-a4560:user/r\n"
+              "(bootloader) partition-size:boot_a: 0x6000000\nall: Done!\n")
+for state, unlocked in (("flashing_unlocked", "yes"), ("oem_locked", "no")):
+    fastboot_answers({("getvar", "all"): (0, "", getvar_all.format(state=state))})
+    fb = app.FastbootAccess("ZY1")
+    fb.load()
+    check(f"fastboot: {state} is unlocked {unlocked}", fb.vars["unlocked"] == unlocked
+          and fb.can_write == (unlocked == "yes") and not fb.userspace and fb.sizes == {"boot_a": 0x6000000})
+check("in the bootloader the Ultra is known by its product", app.find_profile(fb.info()) is ctwo)
+fastboot_answers({("getvar", "all"): (0, "", "(bootloader) unlocked: yes\n(bootloader) securestate: oem_locked\n")})
+fb.load()
+check("a bootloader's own word on unlocked comes first", fb.vars["unlocked"] == "yes")
+fastboot_answers({("getvar", "securestate"): (0, "", "securestate: flashing_unlocked\nFinished.\n"),
+                  ("getvar", "product"): (0, "", "product: ctwo\n")})
+fb.load()
+check("without getvar all, securestate on its own", fb.vars["unlocked"] == "yes" and fb.vars["product"] == "ctwo")
+asked = fastboot_answers({("getvar", "unlocked"): (1, "", "getvar:unlocked FAILED (remote: '(bootloader) unlocked: not found')\n"),
+                          ("getvar", "securestate"): (0, "", "securestate: flashing_unlocked\n")})
+check("asked again: “unlocked: not found”, then securestate", fb.unlocked()
+      and asked == [("getvar", "unlocked"), ("getvar", "securestate")])
+fastboot_answers({("getvar", "unlocked"): (0, "", "unlocked: no\n")})
+check("an explicit no stays no", not fb.unlocked())
+fastboot_answers({})
+check("no answer at all is not unlocked", not fb.unlocked())
+
+# The unlock data as the bootloader gives it out (these values are made up): five lines after the header
+unlock_out = ("(bootloader) Unlock data:\n(bootloader) 3A25450800000000#5A59323200000000\n"
+              "(bootloader) 0000000000000000000000000#7E4A\n(bootloader) 0000000000000000000000000000000\n"
+              "(bootloader) 00000000000000000000000000000#0\n(bootloader) 1234567890ABCDEF0000000000000000\n"
+              "OKAY [  0.051s]\nFinished. Total time: 0.051s\n")
+data = app.parse_unlock_data(unlock_out)
+check("the unlock data: the lines joined, without prefix", data.startswith("3A25450800000000#5A5932")
+      and data.endswith("#01234567890ABCDEF0000000000000000") and "(" not in data and data.count("#") == 3)
+check("an answer without the data gives none", app.parse_unlock_data("(bootloader) use \"oem get_unlock_data\"\n") == ""
+      and app.parse_unlock_data("(bootloader) Unlock data:\n(bootloader) only text, no fields\n") == "")
+fb = app.FastbootAccess("ZY1")
+asked = fastboot_answers({("oem", "get_unlock_data"): (0, "", unlock_out)})
+check("read from the bootloader", app.motorola_unlock_data(fb) == data and asked == [("oem", "get_unlock_data")])
+fastboot_answers({})
+try:
+    app.motorola_unlock_data(fb)
+    check("no data is an error", False)
+except app.Failed as e:
+    check("no data is an error", "unlock data" in str(e))
+check("a code as pasted from the mail", app.clean_unlock_code(" ABCD1234EFGH\n5678IJKL ") == "ABCD1234EFGH5678IJKL"
+      and app.clean_unlock_code("too short") == "" and app.clean_unlock_code("ABCD-1234-EFGH-5678") == ""
+      and app.clean_unlock_code(None) == "")
+said = []
+asked = fastboot_answers({("oem", "unlock", "ABCD1234EFGH5678IJKL"): (0, "", "OKAY\n"),
+                          ("getvar", "securestate"): (0, "", "securestate: flashing_unlocked\n")})
+app.motorola_unlock(types.SimpleNamespace(access=fb), "ABCD1234EFGH5678IJKL ", said.append)
+check("unlocking with the code: the question on the phone, then the bootloader asked; no fastboot -w",
+      "UNLOCK THE BOOTLOADER" in said[0] and ("oem", "unlock", "ABCD1234EFGH5678IJKL") in asked
+      and ("-w",) not in asked and not any("Volume down and confirm" in s for s in said))
+for code, answers, words in (("nonsense", {}, "not a code"),
+                             ("ABCD1234EFGH5678IJKL", {("oem", "unlock", "ABCD1234EFGH5678IJKL"):
+                                                       (1, "", "(bootloader) Invalid unlock code\nFAILED\n")}, "Invalid")):
+    fastboot_answers(answers)
+    try:
+        app.motorola_unlock(types.SimpleNamespace(access=fb), code, said.append)
+        check(f"refused: {words}", False)
+    except app.Failed as e:
+        check(f"refused: {words}", words in str(e))
+real_sleep, real_monotonic = app.time.sleep, app.time.monotonic
+clock = [0.0]
+app.time.sleep = lambda s: clock.__setitem__(0, clock[0] + s)
+app.time.monotonic = lambda: clock[0]
+fastboot_answers({("oem", "unlock", "ABCD1234EFGH5678IJKL"): (0, "", "OKAY\n"),
+                  ("getvar", "securestate"): (0, "", "securestate: oem_locked\n")})
+try:
+    app.motorola_unlock(types.SimpleNamespace(access=fb), "ABCD1234EFGH5678IJKL", said.append)
+    check("declined on the phone: the app stops waiting", False)
+except app.Failed as e:
+    check("declined on the phone: the app stops waiting", "declined" in str(e) and clock[0] >= 180)
+
+# fastbootd: Motorola's bootloader refuses a changed boot partition, fastbootd takes it
+fb = app.FastbootAccess("ZY1")
+fb.vars, fb.sizes = {"is-userspace": "no"}, {"init_boot_a": 8 << 20}
+flashed = []
+
+
+def fake_flash(results):
+    def flash(name, path):
+        ok, text = results.pop(0)
+        flashed.append((name, fb.userspace))
+        return subprocess.Popen(["sh", "-c", f"printf '%s\\n' \"$1\"; exit {0 if ok else 1}", "sh", text],
+                                stdout=subprocess.PIPE)
+    fb.flash = flash
+
+
+def to_fastbootd(timeout=180):
+    fb.vars, fb.sizes = {"is-userspace": "yes"}, {"init_boot_a": 8 << 20}
+
+
+fake_flash([(False, "(bootloader) Preflash validation failed\nFAILED (remote: '')"), (True, "OKAY")])
+fb.wait_userspace = to_fastbootd
+steps, job = [], app.Job(Quiet())
+app.fastboot_write(job, fb, "init_boot_a", "/x.img", 8 << 20, steps.append)
+check("refused by the bootloader: written again from fastbootd", flashed == [("init_boot_a", False), ("init_boot_a", True)]
+      and steps == ["Restarting into fastbootd…", "Writing init_boot_a"])
+flashed.clear()
+fake_flash([(True, "OKAY")])
+app.fastboot_write(job, fb, "init_boot_a", "/x.img", 8 << 20, steps.append)
+check("in fastbootd it is written right away", flashed == [("init_boot_a", True)])
+for results, size, words in (([(False, "Preflash validation failed")], 8 << 20, "could not write"),
+                             ([(False, "Preflash validation failed")], 4 << 20, "differently"),
+                             ([(False, "FAILED (remote: 'partition not found')")], 8 << 20, "could not write")):
+    fb.vars = {"is-userspace": "no"}
+    fake_flash(results + [(False, "Preflash validation failed")])
+    try:
+        app.fastboot_write(job, fb, "init_boot_a", "/x.img", size, steps.append)
+        check(f"stops: {words}", False)
+    except app.Failed as e:
+        check(f"stops: {words}", words in str(e))
+real_devices = app.fastboot_devices
+seen = iter([[], ["ZY1"], ["ZY1"]])
+app.fastboot_devices = lambda: next(seen)
+loads = iter([{"is-userspace": "no"}, {"is-userspace": "yes"}])
+fb = app.FastbootAccess("ZY1")
+fb.load = lambda: setattr(fb, "vars", next(loads))
+asked = fastboot_answers({("reboot", "fastboot"): (0, "", "")})
+fb.wait_userspace()
+check("to fastbootd: restart, then wait until it answers as fastbootd", asked == [("reboot", "fastboot")]
+      and fb.userspace)
+app.fastboot_devices = lambda: []
+clock[0] = 0.0
+try:
+    fb.wait_userspace()
+    check("fastbootd that never comes", False)
+except app.Failed as e:
+    check("fastbootd that never comes", "fastbootd" in str(e) and clock[0] >= 180)
+app.fastboot_devices = real_devices
+
+# Partitions of a Qualcomm phone
+check("the modem's file system and Motorola's factory data are device identity",
+      all(app.group_of(n) == app.UNIQUE for n in ("modemst1", "modemst2", "fsg_a", "fsc", "persist", "prodpersist",
+                                                   "utags", "utagsBackup", "hw", "devinfo")))
+check("the boot chain needs a confirmation, devinfo too (it holds the unlock state)",
+      all(app.is_critical(n) for n in ("xbl_a", "xbl_config_b", "abl_a", "tz_b", "hyp_a", "keymaster_a",
+                                       "devinfo", "uefisecapp_b")) and not app.is_critical("boot_a")
+      and not app.is_critical("modem_a"))
+check("the partition list skips whole UFS units", "/sys/class/block/$dev/partition" in app.LIST_SCRIPT)
+
+# Motorola firmware: flashfile.xml as in the package for Android 17 (steps shortened)
+fw_dir = tmp / "firmware"
+fw_dir.mkdir()
+files = {"gpt.bin": b"gpt", "bootloader.img": b"bootloader", "boot.img": b"ANDROID!boot",
+         "super.img_sparsechunk.0": b"super 0", "super.img_sparsechunk.1": b"super 1"}
+for name, content in files.items():
+    (fw_dir / name).write_bytes(content)
+
+
+def flashfile(steps, model="ctwo_g", version="ctwo_g-user 17 A171SUVH.42-20-1 36e2a-a4560 release-keys MW-534M"):
+    md5 = {n: hashlib.md5(c).hexdigest() for n, c in files.items()}
+    lines = "".join(f'    <step operation="{op}" ' + " ".join(f'{k}="{v}"' for k, v in a.items()) +
+                    (f' filename="{a2}" MD5="{md5.get(a2, "0" * 32)}"' if a2 else "") + "/>\n"
+                    for op, a, a2 in steps)
+    (fw_dir / "flashfile.xml").write_text(
+        f'<?xml version="1.0" ?>\n<flashing>\n  <header>\n    <phone_model model="{model}"/>\n'
+        f'    <software_version version="{version}"/>\n  </header>\n  <steps interface="AP">\n{lines}  </steps>\n'
+        '</flashing>\n')
+
+
+package_steps = [("getvar", {"var": "max-sparse-size"}, ""), ("oem", {"var": "fb_mode_set"}, ""),
+                 ("flash", {"partition": "partition"}, "gpt.bin"), ("flash", {"partition": "bootloader"}, "bootloader.img"),
+                 ("flash", {"partition": "boot"}, "boot.img"), ("flash", {"partition": "super"}, "super.img_sparsechunk.0"),
+                 ("flash", {"partition": "super"}, "super.img_sparsechunk.1"), ("erase", {"partition": "userdata"}, ""),
+                 ("oem", {"var": "fb_mode_clear"}, ""), ("oem", {"var": "config unset cmdl"}, "")]
+flashfile(package_steps)
+firmware = app.read_flashfile(str(fw_dir))
+check("the package: model, Android, steps without getvar", firmware.model == "ctwo_g" and firmware.android == 17
+      and len(firmware.steps) == 9 and firmware.steps[0] == ("oem", "", ["fb_mode_set"], "", "")
+      and firmware.steps[-1] == ("oem", "", ["config", "unset", "cmdl"], "", "") and firmware.erases_data
+      and firmware.size == sum(len(c) for c in files.values()) and "A171SUVH" in firmware.version)
+for steps, words in (([("oem", {"var": "unlock 1234"}, "")] + package_steps, "does not run"),
+                     ([("flash", {"partition": "boot"}, "../boot.img")], "does not run"),
+                     ([("flash", {"partition": "boot"}, "missing.img")], "missing"),
+                     ([("format", {"partition": "userdata"}, "")], "does not run"),
+                     ([("erase", {"partition": "userdata"}, "")], "writes nothing")):
+    flashfile(steps)
+    try:
+        app.read_flashfile(str(fw_dir))
+        check(f"refused: {steps[0][0]} {words}", False)
+    except app.Failed as e:
+        check(f"refused: {steps[0][0]} {words}", words in str(e))
+for model, version, words in (("ctwo_g", "something else", "does not name"), ("../x", None, "does not name")):
+    flashfile(package_steps, model, version or "ctwo_g-user 17 X")
+    try:
+        app.read_flashfile(str(fw_dir))
+        check(f"refused: {words}", False)
+    except app.Failed as e:
+        check(f"refused: {words}", words in str(e))
+(fw_dir / "flashfile.xml").write_text("<flashing><header>")
+try:
+    app.read_flashfile(str(fw_dir))
+    check("a broken flashfile.xml", False)
+except app.Failed as e:
+    check("a broken flashfile.xml", "no Motorola firmware" in str(e))
+try:
+    app.read_flashfile(str(tmp / "nowhere"))
+    check("a folder without it", False)
+except app.Failed as e:
+    check("a folder without it", "no Motorola firmware" in str(e))
+flashfile(package_steps)
+
+check("Android of the phone from the bootloader's fingerprint",
+      app.phone_android({"ro.build.fingerprint[1]": "H.61-25-5/7fd1bb", "ro.build.fingerprint[0]": "motorola/ctwo_geuw/ctwo:16/W1UVS36"}) == 16
+      and app.phone_android({"ro.build.fingerprint": "motorola/ctwo_geuw/ctwo:17/A"}) == 17
+      and app.phone_android({}) is None)
+phone = app.FastbootAccess("ZY1")
+phone_vars = {"product": "ctwo", "unlocked": "yes", "is-userspace": "no",
+              "ro.build.fingerprint[0]": "motorola/ctwo_geuw/ctwo:17/A171SUVH"}
+for change, words in (({}, ""), ({"product": "ctwo_plus"}, "is for ctwo_g"), ({"product": ""}, "is for"),
+                      ({"unlocked": "no"}, "locked"), ({"is-userspace": "yes"}, "fastbootd"),
+                      ({"ro.build.fingerprint[0]": "motorola/ctwo_geuw/ctwo:18/B"}, "Going back is not possible"),
+                      ({"ro.build.fingerprint[0]": "garbled"}, "cannot rule out")):
+    phone.vars = dict(phone_vars, **change)
+    problem = app.firmware_problem(firmware, phone)
+    check(f"firmware onto the phone: {words or 'fine'}", (words in problem) if words else problem == "")
+phone.vars = dict(phone_vars, **{"ro.build.fingerprint[0]": "motorola/ctwo_geuw/ctwo:16/W1UVS36"})
+check("from 16 to 17 is fine", app.firmware_problem(firmware, phone) == "")
+
+
+class FirmwarePhone(app.FastbootAccess):
+    """A bootloader that writes nothing: fastboot is a shell script that answers from a list of steps."""
+    def __init__(self, failures):
+        super().__init__("ZY1")
+        self.failures, self.ran, self.rebooted = failures, [], []
+
+    def load(self):
+        self.vars = dict(phone_vars)
+
+    def fb(self, *args):
+        self.ran.append(args[0] if args[0] != "flash" else f"flash {args[1]} {os.path.basename(args[2])}")
+        text = self.failures.pop(self.ran[-1], None)
+        return ["sh", "-c", f"printf '%s\\n' \"$1\"; exit {1 if text else 0}", "sh", text or "OKAY"]
+
+    def reboot(self, target=""):
+        self.rebooted.append(target)
+
+
+fw_phone = FirmwarePhone({})
+app.fastboot_devices = lambda: ["ZY1"]
+app.run_firmware(app.Job(Quiet()), types.SimpleNamespace(access=fw_phone), firmware)
+check("the package in order, then the phone starts", fw_phone.ran == [
+    "oem", "flash partition gpt.bin", "flash bootloader bootloader.img", "flash boot boot.img",
+    "flash super super.img_sparsechunk.0", "flash super super.img_sparsechunk.1", "erase", "oem", "oem"]
+      and fw_phone.rebooted == [""])
+fw_phone = FirmwarePhone({"flash super super.img_sparsechunk.0": "ERROR: usb_write failed with status e00002ed\n"
+                                                                  "submit_urb(0) failed: No such device"})
+app.run_firmware(app.Job(Quiet()), types.SimpleNamespace(access=fw_phone), firmware)
+check("dropped off USB in super: once more from the start", fw_phone.ran.count("flash partition gpt.bin") == 2
+      and fw_phone.ran[-1] == "oem" and len(fw_phone.ran) == 5 + 9 and fw_phone.rebooted == [""])
+for failures, words in (({"flash bootloader bootloader.img": "(bootloader) Preflash validation failed"}, "older"),
+                        ({"erase": "FAILED (remote: 'not allowed')"}, "stopped at “erase userdata”"),
+                        ({"flash boot boot.img": "No such device", "flash partition gpt.bin": "No such device"},
+                         "stopped at “flash boot”")):
+    fw_phone = FirmwarePhone(failures)
+    try:
+        app.run_firmware(app.Job(Quiet()), types.SimpleNamespace(access=fw_phone), firmware)
+        check(f"firmware stops: {words}", False)
+    except app.Failed as e:
+        check(f"firmware stops: {words}", words in str(e) and fw_phone.rebooted == [])
+fw_phone = FirmwarePhone({"flash boot boot.img": "No such device"})
+app.fastboot_devices = lambda: []
+clock[0] = 0.0
+try:
+    app.run_firmware(app.Job(Quiet()), types.SimpleNamespace(access=fw_phone), firmware)
+    check("a phone that does not come back", False)
+except app.Failed as e:
+    check("a phone that does not come back", "did not come back" in str(e))
+app.fastboot_devices = real_devices
+(fw_dir / "boot.img").write_bytes(b"ANDROID!changed")
+fw_phone = FirmwarePhone({})
+try:
+    app.run_firmware(app.Job(Quiet()), types.SimpleNamespace(access=fw_phone), firmware)
+    check("a changed file stops it before anything is written", False)
+except app.Failed as e:
+    check("a changed file stops it before anything is written", "boot.img does not match" in str(e) and fw_phone.ran == [])
+fw_phone.load = lambda: setattr(fw_phone, "vars", dict(phone_vars, unlocked="no"))
+try:
+    app.run_firmware(app.Job(Quiet()), types.SimpleNamespace(access=fw_phone), firmware)
+    check("locked: nothing written", False)
+except app.Failed as e:
+    check("locked: nothing written", "Nothing was written" in str(e) and fw_phone.ran == [])
+
+# A USB link that fails: the PC's kernel log names it, and the error then names cable and port
+log = {"text": ""}
+app.run = lambda cmd, input=None, timeout=30, env=None: (0, log["text"], "") if cmd[0] == "journalctl" else (1, "", "")
+log["text"] = "usb 2-1: new SuperSpeed Plus Gen 2x1 USB device\nusb3-port2: disabled by hub (EMI?), re-enabling...\n"
+check("interference in the log", app.usb_trouble(0) and app.usb_trouble(0, disconnects=False))
+log["text"] = "usb 2-1: USB disconnect, device number 14\n"
+check("a disconnect counts only where the app does not restart the phone itself",
+      app.usb_trouble(0) and not app.usb_trouble(0, disconnects=False))
+log["text"] = ""
+check("a quiet log", not app.usb_trouble(0))
+app.run = lambda cmd, input=None, timeout=30, env=None: (1, "", "No journal files were opened")
+check("a log that cannot be read says nothing", not app.usb_trouble(0))
+
+
+@app.usb_watched(disconnects=True)
+def broken_transfer():
+    """Reads."""
+    raise app.Failed("Reading abl_b failed: the data is incomplete")
+
+
+log["text"] = "usb 2-1: USB disconnect, device number 14\n"
+app.run = lambda cmd, input=None, timeout=30, env=None: (0, log["text"], "")
+try:
+    broken_transfer()
+except app.Failed as e:
+    check("the error names cable and port", str(e).startswith("Reading abl_b") and app.CABLE_HINT in str(e)
+          and broken_transfer.__name__ == "broken_transfer" and broken_transfer.__doc__ == "Reads.")
+log["text"] = ""
+try:
+    broken_transfer()
+except app.Failed as e:
+    check("without trouble in the log it stays as it is", str(e) == "Reading abl_b failed: the data is incomplete")
+app.run = real_run
+app.time.sleep, app.time.monotonic = real_sleep, real_monotonic
+
+# The Ultra's pages, on the display of their own (see the way back above)
+if app.Gdk.Display.get_default() is not None and os.environ.get("GDK_BACKEND") == "broadway":
+    real_thread, app.in_thread = app.in_thread, sync
+    # The Motorola in its bootloader: the unlock data, Motorola's website and the code; unlocked, its firmware
+    class MotoAccess(app.FastbootAccess):
+        def __init__(self, unlocked):
+            super().__init__("ZY1")
+            self.vars = {"product": "ctwo", "unlocked": unlocked, "is-userspace": "no"}
+
+        def oem(self, *args, timeout=30):
+            return 0, unlock_out
+
+    moto_win = types.SimpleNamespace(config={"backup_dir": str(store)}, scanner=scanner, nav=nav)
+    locked = app.Device("fastboot:ZY1", "fastboot", MotoAccess("no"), {"codename": "ctwo", "serial": "ZY1"})
+    moto_page = app.RescuePage(moto_win, locked)
+    shown = texts(moto_page)
+    check("a locked Ultra: the unlock data, Motorola's website, the code; no firmware yet",
+          {"Unlock data", data, "Open Motorola's website", "Code from Motorola's mail"} <= shown
+          and "Motorola firmware" not in shown and not any("Volume down and confirm with Power" in t for t in shown)
+          and locked.key not in scanner.busy)
+    unlock_button = find(moto_page, app.Adw.ButtonRow, "Unlock bootloader…")
+    check("unlocking waits for the code", not unlock_button.get_sensitive())
+    moto_page.unlock_code.set_text(" ABCD1234EFGH5678IJKL")
+    check("with a code it can start", unlock_button.get_sensitive())
+    moto_page.unlock_code.set_text("ABCD")
+    check("not with half of it", not unlock_button.get_sensitive())
+    shown = texts(app.RescuePage(moto_win, app.Device("fastboot:ZY1", "fastboot", MotoAccess("yes"),
+                                                      {"codename": "ctwo", "serial": "ZY1"})))
+    check("an unlocked Ultra: its firmware, why there is no rescue system, nothing to unlock",
+          {"Motorola firmware", "Choose firmware folder…", app.NO_MEMORY_RESCUE} <= shown
+          and "Start rescue system" not in shown and "Unlock data" not in shown)
+    # The guided installation and the phone's page: the Ultra by its name, the way to what works for it
+    in_android = app.Device("adb:ultra", "adb", WayBackAccess(), {"serial": "ZY1", "model": "motorola edge 50 ultra",
+                                                                  "codename": "ctwo", "verified_boot": "orange"})
+    shown = texts(app.InstallPage(win, in_android))
+    check("the installation names the Ultra and leads to Advanced, no Plinius words",
+          {"Motorola Edge 50 Ultra", "Advanced…"} <= shown and "This is not a Volla Phone Plinius" not in shown
+          and any("cannot be installed on this phone yet" in t for t in shown))
+    pages.clear()
+    find(app.InstallPage(win, in_android), app.Adw.ButtonRow, "Advanced…").emit("activated")
+    check("its button opens the phone's page", isinstance(pages.pop(), app.PhonePage))
+    shown = texts(app.PhonePage(win, in_android))
+    check("the phone's page: the Ultra, its unlocked bootloader, the way to unlocking and firmware",
+          {"Motorola Edge 50 Ultra", "The bootloader is unlocked", "Rescue system and bootloader"} <= shown
+          and "This is not a Volla Phone Plinius" not in shown
+          and any("Motorola firmware" in t for t in shown))
+    flx = app.Device("adb:flx", "adb", WayBackAccess(), {"serial": "F1", "compatible": "furilabs,flx1"})
+    check("another phone keeps the old words", "This is not a Volla Phone Plinius" in texts(app.InstallPage(win, flx)))
+    app.in_thread = real_thread
+else:
+    print("  skipped: the pages of the Ultra (no gtk4-broadwayd)")
+
 
 print("All guide checks passed")

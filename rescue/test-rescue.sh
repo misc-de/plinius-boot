@@ -267,11 +267,17 @@ assert a != b, "the screen did not change in 2 s"
 ' "$out/screen-1.ppm" "$out/screen-2.ppm" "$accent_hex" || die "screen wrong, see $out/screen-1.png"
 ok "logo in #${accent_hex:-1793d1} on the screen and the status line changes (screen-1.png, screen-2.png)"
 
+# Qualcomm phones also name their whole UFS units in by-name (sda, ... with userdata inside): never a partition
+on_phone ln -s /dev/vda /dev/disk/by-partlabel/vda
 list=$(on_phone sh < "$out/list.sh")
-for p in "nvdata.*$((1 << 20))" "boot_a.*$((4 << 20))" "super.*$((8 << 20))"; do
-	grep -qP "^P\t$p" <<< "$list" || die "partition list lacks $p: $list"
+# Sizes in units of 512 bytes (see LIST_SCRIPT)
+for p in "nvdata\t[^\t]+\t$((1 << 11))" "boot_a\t[^\t]+\t$((4 << 11))" "super\t[^\t]+\t$((8 << 11))"; do
+	grep -qP "^P\t$p\t" <<< "$list" || die "partition list lacks $p: $list"
 done
-ok "partition list of the app (nvdata, boot_a, super)"
+grep -qP "^P\tvda\t" <<< "$list" && die "the whole disk is listed as a partition: $list"
+grep -qP "^T\tvda\t" <<< "$list" || die "the start of the disk is missing: $list"
+on_phone rm /dev/disk/by-partlabel/vda
+ok "partition list of the app (nvdata, boot_a, super), a whole disk under its own name left out"
 [[ $(on_phone head -c 1048576 /dev/disk/by-partlabel/nvdata | sha256sum) == "$(sha256sum < "$out/nvdata")" ]] ||
 	die "nvdata reads back wrong"
 ok "reading nvdata"

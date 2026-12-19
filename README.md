@@ -2,8 +2,8 @@
 
 A GTK4/libadwaita app for the PC that installs PocketArch on a Volla Phone Plinius in one go: onto the
 memory card next to Volla OS, or instead of Volla OS, and leads back to Volla OS or Ubuntu Touch. Under **Advanced** it detects a phone connected
-over USB-C, backs up its partitions and flashes them, unlocks its bootloader and starts a rescue system on it. It supports the Volla Phone Plinius (Plus) and the FuriLabs FLX1/FLX1s; other
-phones with GPT partition names are handled as "unknown phone".
+over USB-C, backs up its partitions and flashes them, unlocks its bootloader and starts a rescue system on it. It supports the Volla Phone Plinius (Plus) and the FuriLabs FLX1/FLX1s, and under **Advanced** the
+Motorola Edge 50 Ultra (see below); other phones with GPT partition names are handled as "unknown phone".
 
 fastboot cannot read partitions, so the app can boot a small **rescue system** on the phone. It
 reaches the phone over the USB network and mounts nothing, which makes a backup consistent and lets
@@ -192,6 +192,30 @@ as it was. A swap that stops goes on where it stopped.
 **Backups** shows only the backups of this phone, newest first, and the storage location. "Create backup…"
 leads to the list of all partitions, where you choose what to save. Starting the rescue system, unlocking the
 bootloader and writing an original back are on Systems, under "Rescue system and bootloader".
+
+## Motorola Edge 50 Ultra
+
+The Edge 50 Ultra (`ctwo`) is known under **Advanced**; the installation of PocketArch itself is not there yet.
+The installation page names the phone and leads there, its Systems tab to "Rescue system and bootloader".
+What its page does, as the phone behaved:
+
+- **Unlocking:** its bootloader takes a code from Motorola. The page reads the unlock data from the
+  bootloader (`fastboot oem get_unlock_data`, the lines joined) to copy, opens Motorola's website (its button
+  may do nothing outside Google Chrome or Chromium), and takes the code from Motorola's mail for
+  `fastboot oem unlock`. The phone asks once more and erases itself. Its bootloader knows no `unlocked`
+  variable; the app reads `securestate` (`flashing_unlocked`, `oem_locked`).
+- **Restoring:** its bootloader refuses a boot partition that differs from its build ("Preflash validation
+  failed"). The app then restarts it into fastbootd and writes from there.
+- **Firmware:** an unpacked Motorola package (the folder with `flashfile.xml`) is written step by step as the
+  factory does, after every file's MD5 matches. Only the steps such packages hold are run, never an older
+  Android than the phone has (its boot chain refuses that), and if the phone drops off USB in between, the
+  whole list runs once more from the start.
+- **Backups** come from Android with root (Magisk): `fastboot boot` on this phone starts the kernel sent along
+  with the ramdisk of its own `init_boot`, so the rescue system cannot run from memory. The partition list
+  leaves out the whole UFS units that Qualcomm lists by name (`sda` … `sdf`, one of them with `userdata`).
+
+If the PC's kernel log shows the USB link failing during a backup, restore or firmware (a port shut down for
+interference, "EMI"), the error names the cable and the port as the likely cause.
 
 ## Access paths
 
